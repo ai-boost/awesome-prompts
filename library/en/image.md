@@ -1,6 +1,6 @@
 # Image & Design (1/6)
 
-928 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+952 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/image.md) · [中文](../zh/image.md)
 
@@ -947,6 +947,18 @@ Rules: no people, faces, text, signs with words, or logos; no cars, crowds, or m
 
 ```text
 Start from the step 2 image "Whitewashed Aegean Cliffside Village with a Blue-Domed Chapel at Sunset" as the exact first frame, and animate it into a calm ${duration:6}-second cinematic shot. Keep the white cube houses with blue doors on the left, the blue-domed chapel at the top-left, the winding stone stairway with magenta bougainvillea, the dark cliff, the calm deep blue sea, the sun just above the horizon, the colors, and the style exactly as in the image. The camera makes a slow, smooth push-in and gentle drift toward the village and the stone stairway, ending close on a lit doorway with warm wall lanterns and bougainvillea beside the steps. The small white ferry glides slowly to the right across the sea, leaving its thin wake. Sunlight glitters on the water, the clouds drift slightly, and more windows and lamps begin to glow warm in the village. The shot ends warm, peaceful, and romantic in the golden evening light. Natural, realistic motion, no people, no cuts, no text. Soft sound of gentle waves, a light sea breeze, and distant evening calm.
+```
+
+</details>
+
+<details><summary><b>Aerial View of Colorful Salt Ponds</b></summary>
+
+```text
+A top-down aerial photograph of salt evaporation ponds on a flat coastal plain, taken straight down from high above. The ponds form an irregular patchwork of rectangles and trapezoids separated by thin pale earthen dikes and narrow straight channels. Each pond is a different color depending on its salinity and the microorganisms in the brine: deep turquoise and teal near the sea side, then mint green, mustard yellow, coral pink, rose and finally a vivid magenta-red in the most concentrated pools, with a few bright white crusts of crystallized salt.
+
+Fine textures are visible up close: ripples on the water, salt crystals building up along the edges, tyre tracks and a single narrow dirt road running along one dike, and small white heaps of harvested salt at one corner. A thin strip of dark blue sea and pale sand fills one edge of the frame.
+
+Soft high-noon light with a slight haze, no harsh shadows, saturated but natural colors, crisp detail across the whole frame like a high-resolution drone photo. The composition reads as an abstract color-field painting while staying clearly photographic. No people, no vehicles, no buildings in focus, no text, labels or map overlays. Square 1:1.
 ```
 
 </details>
@@ -2089,6 +2101,29 @@ Setting: An open pumpkin patch with dry, yellow autumn grass covering the ground
 Lighting & Atmosphere: Golden hour with soft, warm, diffused natural light and no harsh facial shadows. The sky is dramatic with large blue-gray autumn clouds, while a vivid yellow-orange sunset glow breaks through the horizon. Cozy fall vibes, autumn aesthetic, relaxed, slightly melancholic yet warm and comforting.
 
 Camera: Eye-level perspective of a seated person, creating an intimate viewpoint. The woman is positioned slightly right of center. Deep enough depth of field keeps her in sharp focus while the background remains recognizable with a soft natural blur. The color palette contrasts warm orange and brown autumn tones with cool gray skies.
+```
+
+</details>
+
+<details><summary><b>Autumn Stream Image-to-Video Animation</b></summary>
+
+```text
+Use the attached still (step 1: a photorealistic photograph of a clear mountain stream in an autumn forest, water flowing over mossy stones into a quiet pool, red maple leaves floating on the dark water and a few falling, crimson and gold trees leaning over the banks, thin mist and soft sun rays in the background) as the exact first frame and animate it into an 8-second, 16:9 cinematic shot. Keep every element as it is in the still: the stones and moss, the shape of the stream and the small cascades, the trees, the mist and the light.
+
+Motion (0-8 s):
+- 0-3 s: the water flows naturally over the stones and down the small cascades; the floating maple leaves on the pool drift slowly and turn gently with the current; soft ripples spread where the cascade meets the pool.
+- 3-6 s: a light breeze moves the branches overhead; three or four red leaves detach and spiral down slowly, one landing on the pool and starting to drift; the sun rays brighten slightly as the mist moves.
+- 6-8 s: the breeze calms, the leaves keep drifting downstream past the mossy stones, a last leaf twirls down into the frame.
+
+Camera: locked-off tripod shot with a very slow, subtle push in toward the pool (about 3 percent); no cuts, no fast moves; the stones, trunks and banks stay solid and still.
+
+Ambient motion: thin mist drifting slowly between the trunks, tiny sparkles of light on the moving water, a few leaves trembling on the branches.
+
+Lighting and mood: soft, cool morning light with warm autumn colors, calm and meditative.
+
+Sound: off (silent clip).
+
+Avoid: people, animals, leaves changing color or multiplying, leaves falling like a storm, water freezing or flowing backwards, stones moving or morphing, sudden light changes, time-lapse, text.
 ```
 
 </details>
@@ -4225,6 +4260,14 @@ Avoid the look of modern high-definition digital fashion photography. No plastic
 
 </details>
 
+<details><summary><b>Candid Selfie in a White Range Rover</b></summary>
+
+```text
+This candid, unedited smartphone selfie shows the man from the attached reference photograph, which remains the sole authority for his facial structure, jaw width, nose geometry, eye shape and spacing, apparent age, natural asymmetry, skin undertone, hairline, temple recession, hair density, and beard and mustache distribution. Captured handheld near the front-left A-pillar with the Xiaomi 15 Ultra front camera at f/2.0 and about a 90-degree field of view, the framing has a slight handheld tilt, everyday cropping, natural wide-angle perspective, and his camera-holding arm leaving the frame coherently. His unchanged 193 cm, 72 kg lean build sits with relaxed shoulders, slight forward lean, marginally lowered chin, and unforced expression, wearing a fitted black merino wool turtleneck following his actual contours with natural tension, creases, subtle collar pilling, and slightly uneven collar alignment. His unretouched skin keeps irregular pores, tonal variation, forehead and nose sheen, mild under-eye darkness, natural redness, fine lip lines, neck stubble, and reference-consistent shaving irritation, while his hair keeps its original density, growth direction, separated strands, and flyaways, and his eyes hold realistic moisture and source-consistent catchlights. He sits in the slightly reclined, Saudi-market left-hand-drive driver's seat of a white 2022 Range Rover Sport parked in Park beside a concrete curb at about 10:40 PM with engine off and cluster unlit, the unfastened seatbelt resting over beige leather with bolster wear, stitching, compression creases, and faint dust on upper trim, with the white exterior side mirror with light dust outside the driver's window. Through the side and rear windows, a Saudi street shows parked cars with dusty windshields, distant pedestrians walking away, utility boxes, facade-mounted air-conditioning units, partially closed shop shutters, buildings, distant city lights, and faint dust haze. Cool LED streetlight spill, faint warm cabin light, and subtle phone-screen light create consistent soft shadows, restrained window reflections, and natural leather and wool responses while preserving his undertone. The whole photograph shares one smartphone pipeline with restrained HDR, slightly clipped streetlights, subtle low-light noise, face-focused sharpness, slight peripheral softness, minimal motion softness, faint edge distortion and chromatic aberration, and understated compression in darker areas, without reshaped features, altered proportions, smoothed skin, synthetic hair or fabric, artificial bokeh, studio lighting, duplicated people or vehicles, malformed anatomy, visible phone, distorted steering or dashboard geometry, fabricated Arabic text, or advertisement-style polish.
+```
+
+</details>
+
 <details><summary><b>Candid Street Photo at Golden Hour</b></summary>
 
 ```text
@@ -5728,97 +5771,6 @@ Rules:
 - Ensure designs are appropriate for all ages.
 - Avoid overly complex patterns that may be frustrating for children.
 - Include a variety of themes to cater to different interests.
-```
-
-</details>
-
-<details><summary><b>Comic Book Team Illustration</b></summary>
-
-```text
-{
-  "colors": {
-    "color_temperature": "neutral",
-    "contrast_level": "medium",
-    "dominant_palette": [
-      "blue",
-      "red",
-      "pale yellow",
-      "black",
-      "blonde"
-    ]
-  },
-  "composition": {
-    "camera_angle": "medium shot",
-    "depth_of_field": "shallow",
-    "focus": "A group of four people",
-    "framing": "The subjects are arranged in a diagonal line leading from the background to the foreground, with the foremost character taking up the right side of the frame."
-  },
-  "description_short": "A comic book style illustration of four young people in matching uniforms, standing in a line and looking towards the left with serious expressions.",
-  "environment": {
-    "location_type": "outdoor",
-    "setting_details": "The background is a simple color gradient, suggesting an open sky with no other discernible features.",
-    "time_of_day": "unknown",
-    "weather": "clear"
-  },
-  "lighting": {
-    "intensity": "moderate",
-    "source_direction": "unknown",
-    "type": "ambient"
-  },
-  "mood": {
-    "atmosphere": "Unified and determined",
-    "emotional_tone": "serious"
-  },
-  "narrative_elements": {
-    "character_interactions": "The four individuals stand together as a cohesive unit, sharing a common gaze and purpose, indicating they are a team or part of the same organization.",
-    "environmental_storytelling": "The stark, minimalist background emphasizes the characters, their expressions, and their unity, suggesting that their internal state and group dynamic are the central focus of the scene.",
-    "implied_action": "The characters appear to be standing at attention or observing something off-panel, suggesting they are either about to embark on a mission or are facing a significant event."
-  },
-  "objects": [
-    "Blazers",
-    "Collared shirts",
-    "Uniforms"
-  ],
-  "people": {
-    "ages": [
-      "teenager",
-      "young adult"
-    ],
-    "clothing_style": "Uniform consisting of blue blazers with a yellow 'T' insignia on the pocket, worn over red collared shirts.",
-    "count": "4",
-    "genders": [
-      "male",
-      "female"
-    ]
-  },
-  "prompt": "A comic book panel illustration of four young team members standing in a line. They all wear matching uniforms: blue blazers with a yellow 'T' logo over red shirts. The person in the foreground has short, dark, wavy hair and a determined expression. Behind them are a blonde woman, and two young men with dark hair. They all look seriously towards the left against a simple gradient sky of pale yellow and green. The art style is defined by clean line work and a muted color palette, creating a serious, unified mood.",
-  "style": {
-    "art_style": "comic book",
-    "influences": [
-      "Indie comics",
-      "Amerimanga"
-    ],
-    "medium": "illustration"
-  },
-  "technical_tags": [
-    "line art",
-    "illustration",
-    "comic art",
-    "character design",
-    "group portrait",
-    "flat colors"
-  ],
-  "use_case": "Training data for comic book art style recognition or character illustration generation.",
-  "uuid": "1dac4e3f-b9dd-45de-9710-c4d685931446"
-}
-```
-
-</details>
-
-<details><summary><b>Confident Nighttime OOTD Portrait</b></summary>
-
-```text
-A full-body vertical nighttime photograph of a young woman with a slim hourglass figure and long wavy light brown hair with blonde highlights. She is wearing a tight white short-sleeve crop top and blue skinny jeans, holding a small silver metallic handbag in her left hand. She stands in an outdoor parking lot, body turned to the side in a three-quarter profile, looking back over her shoulder directly at the camera with a subtle confident smile. Behind her is a black Jeep Wrangler with a spare tire cover displaying the 'Jeep' logo in white, and a grey car parked to the right. The ground is dark asphalt with white parking lines. Overhead streetlights cast a cool white glow, illuminating her figure against the dark night sky. Shot with a smartphone camera, 24mm lens, flash or strong fill light on the subject, realistic lighting, casual social media aesthetic, 'outfit of the night' vibe, high quality, sharp focus on the subject.
 ```
 
 </details>

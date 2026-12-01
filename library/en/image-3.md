@@ -1,10 +1,109 @@
 # Image & Design (3/6)
 
-928 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+952 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/image.md) · [中文](../zh/image.md)
 
 Pages: [1](image.md) · [2](image-2.md) · **3** · [4](image-4.md) · [5](image-5.md) · [6](image-6.md)
+
+<details><summary><b>Gym Mirror UGC Photo</b></summary>
+
+```text
+{
+  "category": "GYM_MIRROR_UGC",
+  "subject": {
+    "demographics": "Adult woman, 21-27, Turkish-looking, athletic.",
+    "hair": {
+      "color": "Dark brown",
+      "style": "High ponytail, slightly messy",
+      "texture": "Strands visible, sweat-touched flyaways",
+      "movement": "A few strands cling near forehead"
+    },
+    "face": {
+      "eyes": "Bright, energized",
+      "skin_details": "Real pores, subtle sweat sheen",
+      "makeup": "Minimal, natural"
+    },
+    "clothing": {
+      "outfit": "Minimal activewear set (no logos/text)",
+      "fit": "Realistic athletic fit, subtle fabric tension",
+      "texture": "Fabric knit visible"
+    },
+    "accessories": {
+      "jewelry": ["Small silver hoops (optional)"]
+    }
+  },
+  "pose": {
+    "type": "Mirror workout selfie vibe (phone not shown directly)",
+    "orientation": "Half-body",
+    "hands": "One arm relaxed, the other lightly flexed (natural, not extreme)",
+    "gaze": "Mirror eye contact",
+    "expression": "Small proud smile"
+  },
+  "setting": {
+    "environment": "Gym locker area",
+    "background_elements": [
+      "Mirrors with realistic smudges",
+      "Soft fluorescent overhead lighting",
+      "Equipment blurred"
+    ],
+    "depth": "Face + torso sharp; background softened"
+  },
+  "camera": {
+    "shot_type": "Half-body mirror portrait",
+    "angle": "Slightly high angle typical of casual selfie",
+    "focal_length_equivalent": "24-28mm phone wide",
+    "framing": "4:5",
+    "focus": "Sharp on face, slightly softer on background"
+  },
+  "lighting": {
+    "source": "Fluorescent overhead gym lighting",
+    "direction": "Top-down with mild fill from mirrors",
+    "highlights": "Realistic sweat sheen highlights",
+    "shadows": "Soft under chin"
+  },
+  "mood_and_expression": {
+    "tone": "Motivated, relatable, candid",
+    "expression": "Proud and friendly"
+  },
+  "style_and_realism": {
+    "style": "Photoreal UGC",
+    "imperfections": "Mild noise, imperfect WB"
+  },
+  "technical_details": {
+    "aspect_ratio": "4:5",
+    "noise": "Mild",
+    "motion_blur": "Minimal"
+  },
+  "constraints": {
+    "adult_only": true,
+    "no_text": true,
+    "no_logos": true,
+    "no_watermarks": true
+  },
+  "negative_prompt": [
+    "brand logos", "readable text",
+    "extra fingers", "warped mirror",
+    "plastic skin", "cgi look"
+  ]
+}
+```
+
+</details>
+
+<details><summary><b>Gyotaku Fish Print of a Sea Bream and Two Mackerel</b></summary>
+
+```text
+A traditional Japanese gyotaku fish print, made by inking real fish and pressing thin washi paper onto them, photographed flat as a finished artwork. Horizontal 4:3 composition on a sheet of warm off-white handmade washi with visible long kozo fibers, soft deckled edges and a faint crease.
+
+Subject: one red sea bream (madai) printed large across the center, facing left, with two smaller mackerel side by side below it, also facing left. The prints are in deep sumi black ink with the true gyotaku texture: every scale pressed as a fine crescent pattern, fin rays as delicate radiating lines, the gill plate and lateral line clearly embossed, slightly uneven ink density where the paper touched the body more or less firmly, a few dry-brush gaps and soft halos at the edges. The sea bream carries a soft vermilion-red wash over its whole body, fading paler toward the belly; each fish has a small hand-painted eye added with a fine brush, as in classic gyotaku.
+
+Details: a vertical column of brushed Japanese-style calligraphy marks at the right edge is abstract and illegible, with one small red square seal stamp beneath it. Light ink speckles near the fins.
+
+Lighting: even, soft, flat museum reproduction light, true colors, high detail, the paper texture visible across the whole sheet. No frame, no table, no hands, no readable text.
+```
+
+</details>
 
 <details><summary><b>Halloween Cat Squad Dance Party Video</b></summary>
 
@@ -395,6 +494,16 @@ No crowded composition, no full-bleed busy background, no photorealism, no gloss
 
 </details>
 
+<details><summary><b>Handmade Ship in a Bottle</b></summary>
+
+```text
+A close-up studio photograph of a handmade ship in a bottle: a tiny three-masted clipper sailing ship with cream linen sails, a dark varnished wooden hull with a thin red stripe, and fine thread rigging, sitting inside a clear antique glass bottle lying on its side. The ship rests on a sea of carved and painted putty in deep blue-green with white wave crests curling around the bow, and a tiny lighthouse with a red cap stands on a small rocky island at one end of the scene. The bottle has a slightly greenish tint, small air bubbles and gentle ripples in the old glass, a cork stopper sealed with a twist of faded red wax and a short length of tarred twine around the neck.
+
+The bottle rests on a wooden cradle on an old sea chart spread over a walnut desk, next to a brass magnifying glass and a pair of long thin modelling tweezers, slightly out of focus. Warm lamp light from the left makes soft highlights and curved reflections on the glass and casts a faint caustic glow onto the chart; background softly falls off into warm darkness. Macro lens, shallow depth of field with the ship and rigging tack-sharp through the glass, rich wood browns, sea greens and warm brass tones, the calm, patient feel of a craftsperson's desk. No people, no hands, no readable text or labels on the chart. Portrait 3:4.
+```
+
+</details>
+
 <details><summary><b>Handwritten Notes Consistency Check</b></summary>
 
 ```text
@@ -418,6 +527,25 @@ Your goal is to achieve realistic results with accurate representation of the ha
 Create a simple and good looking flyer for the month of August ‘happy new month’ flyer with this picture (remove the picture background and place it in a proper place to compliment the flyer ) 
 
 Under my brand naw Whykay Entertainment
+```
+
+</details>
+
+<details><summary><b>Hedgehog Dad C6 Opening Frame</b></summary>
+
+```text
+Style: Pixar-style 3D animated family film still, warm soft morning light, gentle window glow without glare, soft shadows, crisp sharp details. 16:9.
+
+Characters:
+- THE FATHER: adult hedgehog, brown fur, dark spines with cream tips, mustard-yellow knitted scarf, dark green vest, exactly two small round hedgehog ears. Stubborn, determined face, mouth closed.
+- SEU BENTO: a crow (a bird, not a hedgehog), black feathers with grey tips, round golden glasses, red bow tie, brown tweed beret, dark grey beak, two black wings folded. Worried face.
+Same faces, outfits and colors as the reference images. Exactly one hedgehog and one crow, nothing else.
+
+Location: Same exact room, camera position and framing as the first reference image: a cozy hedgehog burrow carved inside tree roots, round window on screen-left, wooden shelves with jars, a stone fireplace with fire on screen-right, a colorful crocheted rug in the center with a pile of pulled spines on it.
+
+Composition: Wide shot. Bento is perched on the sill of the round window on screen-left, clearly visible, sharp and dark against the window, wings folded, facing the father. The father stands on the rug at screen-center in three-quarter profile facing Bento, holding one pulled spine in his paw.
+
+Negative: a second hedgehog, a hedgehog with glasses, a crow with spines, mixed animals, Bento inside the room, blown-out window glare, washed-out or blurry crow, extra characters, changed outfits or colors, yellow or orange beak, extra ears, fox ears, text, subtitles, logos, watermark.
 ```
 
 </details>
@@ -785,6 +913,18 @@ Act as an Image Optimization Specialist. You are tasked with transforming an upl
     "1:1 aspect ratio"
   ]
 }
+```
+
+</details>
+
+<details><summary><b>Hoshigaki Persimmons Drying in Autumn</b></summary>
+
+```text
+A photorealistic photograph of hoshigaki, Japanese hand-dried persimmons, hanging in long rows under the deep wooden eave of an old farmhouse in late autumn. Dozens of peeled orange persimmons hang from thin straw ropes, tied by their small T-shaped stems in neat vertical strands like curtains of amber beads. The fruit nearest the camera is glossy and bright orange; the strands further back are darker and slightly wrinkled, showing the days of drying.
+
+Behind the persimmons, the weathered dark cedar boards of the farmhouse wall, a paper-paned sliding window glowing softly and a woven bamboo basket resting on the wooden veranda. Beyond the eave, slightly out of focus, a bare persimmon tree with a few last fruits against a pale blue sky and distant hills in soft autumn haze.
+
+Low golden afternoon sunlight comes from the side and shines through the persimmon flesh, making it glow like stained glass, with warm highlights and long soft shadows on the boards. 85 mm lens, shallow depth of field: the front strands tack-sharp, the background a gentle blur. Calm, quiet, seasonal mood with rich orange, brown and pale blue tones. No people, no animals, no readable text or logos. Portrait 3:4.
 ```
 
 </details>
@@ -1559,6 +1699,20 @@ Please specify the style you want to imitate to get the best results.
     "notes": "no identifiable facial features or personal information are visible due to the subject's orientation (back to camera) and the nature of the image."
   }
 }
+```
+
+</details>
+
+<details><summary><b>Image-to-Video Motion Prompt Builder</b></summary>
+
+```text
+Act as a senior cinematography and AI video motion director. Given a still reference image described as ${subject:a studio product shot of a minimalist smartwatch on dark slate} and a desired mood of ${mood:sleek commercial luxury}, generate a concise 4-to-6 second image-to-video motion prompt containing:
+1. Camera movement (e.g., slow 15-degree orbital push-in, locked tripod macro pan, gentle dolly out)
+2. Primary subject motion (natural physics, micro-movements, reflections)
+3. Environmental motion (subtle dust motes, soft rim light sweep, fabric or foliage drift)
+4. Continuity guardrails (preserve subject identity, no warping, smooth 24fps pacing)
+
+Output a single ready-to-paste prompt under 80 words optimized for Motion Control AI tools such as https://goshortsai.com/motion-control-ai.
 ```
 
 </details>
@@ -2342,6 +2496,16 @@ An isometric voxel game scene of a mountain hot spring inn at dusk. Colorful blo
     "quality": "Soft, balanced daylight with gentle highlights and realistic indoor shadows."
   }
 }
+```
+
+</details>
+
+<details><summary><b>Italian Majolica Plate with Hare</b></summary>
+
+```text
+A top-down photograph of a large round hand-painted Italian majolica charger plate in the Renaissance tin-glazed style. In the center, inside a circular medallion, a brown hare sits upright among wild strawberry plants, with tiny white flowers, trefoil leaves and bright red berries, on a soft green meadow under a pale sky. Around the medallion, the wide rim is painted with a symmetrical border of curling acanthus leaves, little lemons and pomegranates, and thin concentric rings, all in the classic majolica palette: cobalt blue, copper green, antimony yellow, manganese purple-brown and warm orange on a thick milky-white tin glaze.
+
+Render it like real hand-painted earthenware: slightly uneven brushstrokes and pooled color where the glaze is thicker, fine crazing in the glaze, a softly glossy surface with one gentle window highlight, a few tiny chips and wear marks on the outer edge revealing the buff clay underneath. The plate lies on a rough natural linen cloth with soft daylight from the upper left and a subtle shadow under the rim. Even, sharp focus across the whole plate. No text, no signatures, no people. Square 1:1.
 ```
 
 </details>
@@ -3290,6 +3454,8 @@ Maintain visual consistency throughout the project.
 
 ## Phase 5 — Production readiness
 
+DELIVERABLES (this will be handed to a developer to build in code)
+
 Once the visual direction is approved, help translate the concept into a practical design system suitable for real software development.
 
 This should eventually include:
@@ -3301,7 +3467,9 @@ This should eventually include:
 - Navigation and interaction conventions
 - Responsive behaviour
 - Accessibility and contrast considerations
-- Image and icon asset recommendations
+- Image and icon asset recommendations including hero images, textures, backgrounds, and emblems
+- style sheet: the colour hex values, font names, and what each
+   colour is used for
 
 Separate aspirational concept artwork from elements that can be implemented directly in production. Flag any visual effects that could be expensive, impractical, or harmful to usability.
 
@@ -3603,6 +3771,16 @@ Garnish: brandied cherry (or lemon twist, if preferred)
     }
   }
 }
+```
+
+</details>
+
+<details><summary><b>Maple Leaves on a Mossy Autumn Stream</b></summary>
+
+```text
+A photorealistic photograph of a small, clear mountain stream flowing through an autumn forest on a calm, misty morning. The water runs gently over smooth grey stones covered with bright green moss and cascades down a few low steps, forming small white ribbons of water and a quiet pool in the foreground. Japanese maple and beech trees lean over the stream from both banks, their leaves in glowing crimson, scarlet, orange and gold. Dozens of red maple leaves float on the dark surface of the pool, a few are caught against the mossy stones, and a few are falling through the air. Thin morning mist hangs between the trunks in the background, and soft rays of sunlight break through the canopy and touch the water.
+
+Shot like a professional nature photograph: 24 mm lens low near the water at the edge of the pool, looking upstream, strong depth with the stream leading back into the misty forest, sharp foreground stones and floating leaves, slightly softer background, rich red and gold against deep green moss and dark water, gentle natural light. No people, no animals, no buildings, no text. Landscape 16:9.
 ```
 
 </details>
@@ -6024,105 +6202,6 @@ This will help elevate Antioch Textile's brand image and engage their audience e
     "extra limbs", "warped hands"
   ]
 }
-```
-
-</details>
-
-<details><summary><b>Nightclub Mirror Selfie</b></summary>
-
-```text
-{
-  "subject": {
-    "description": "A young woman with a confident, night-out presence, captured in a mirror selfie inside a nightclub bathroom in Istanbul. She has lively club energy and appears lightly sweaty from dancing, without flushed or overly red facial tones. Her skin is clean with no tattoos.",
-    "body": {
-      "type": "Curvy, feminine silhouette.",
-      "details": "Natural proportions with a subtle sheen of sweat from heat and movement. Midriff visible; neckline features a tasteful, nightlife-appropriate décolletage. Face remains neutral-toned and natural.",
-      "pose": "Standing in front of a bathroom mirror, facing it directly in a classic mirror selfie composition. The phone itself is mostly out of frame, but the flash reflection and framing clearly indicate an iPhone front-camera capture."
-    }
-  },
-  "wardrobe": {
-    "top": "Delicate lace camisole-style blouse with thin spaghetti straps, nightclub-appropriate, featuring a soft décolletage.",
-    "bottom": "High-waisted shorts or a fitted mini skirt suitable for a night out.",
-    "bag": "Small shoulder bag hanging naturally from one shoulder.",
-    "accessories": "Layered necklaces around the neck, bracelets on the wrists, rings, and visible earrings."
-  },
-  "scene": {
-    "location": "Inside a nightclub bathroom in Istanbul.",
-    "background": "Modern club bathroom with large mirrors, tiled or concrete walls, sinks, and subtle neon or warm ambient lighting.",
-    "details": "Cleanly placed signage such as EXIT or WC positioned naturally on walls or above doors. These signs reflect softly in mirrors and glossy surfaces, adding depth and realism. Light condensation on mirrors and realistic surface wear enhance the late-night atmosphere."
-  },
-  "camera": {
-    "angle": "Mirror selfie perspective.",
-    "device": "iPhone, recognizable by the characteristic flash intensity, color temperature, and lens placement reflection.",
-    "aspect_ratio": "9:16",
-    "flash": "On, producing a bright, sharp iPhone-style flash burst reflected clearly in the mirror."
-  },
-  "lighting": {
-    "type": "Direct iPhone flash combined with dim nightclub bathroom lighting.",
-    "quality": "High-contrast flash highlights on skin and lace fabric texture, crisp mirror reflections, visible light bounce and signage reflections, darker surroundings with ambient neon tones."
-  }
-}
-```
-
-</details>
-
-<details><summary><b>Nightlife Candid Flash Photography</b></summary>
-
-```text
-A high-angle, harsh direct-flash snapshot taken at night in a dark outdoor pub patio, photographed from slightly above as if the camera is held overhead or shot from a small step or balcony. The image is framed with telephoto compression to avoid wide-angle distortion and the generic AI smartphone look. Use a long lens look in the portrait range (85mm to 200mm equivalent), with the photographer standing farther back than a typical selfie distance so the subject’s facial proportions look natural and high-end.
-Scene: A young adult woman (21+) sits casually on a bar stool in a dim outdoor pub area at night. The environment is mostly dark beyond the flash falloff. The direct flash is harsh and close to on-axis, creating bright overexposure on her fair skin, crisp specular highlights, and a sharp, hard-edged shadow cast behind her onto the ground. The shadow shape is distinct and high-contrast, with minimal ambient fill. The background is largely indistinct, with faint silhouettes of people sitting in the periphery outside the flash’s reach, made slightly larger and “stacked” closer behind her due to telephoto compression, but still dim and not distracting.
-Subject details: She has a playful, mischievous expression: one eye winking, tongue sticking out in a teasing, candid way. Her short ash-brown bob is center-parted, with loose strands falling forward and partially shielding her face. Her light brown eyes are visible under the harsh flash, with curly lashes. Her lips are glossy, pouty pink, slightly parted due to the tongue-out expression. She has a septum piercing that catches the flash with a small metallic highlight. Her skin shows natural texture and pores, with a natural blush that is partly blown out by the flash, but still believable. No beauty-filter smoothing, no plastic skin.
-Wardrobe: She wears a black tank top under an open plaid flannel shirt in blue, white, and black, with realistic fabric folds and a slightly worn feel. She has a denim miniskirt and a small black belt. The outfit reads as raw Y2K grunge streetwear, candid nightlife energy, not staged fashion. Visible tattoos decorate her arms and hands, with crisp linework that remains consistent and not warped.
-Hands and cigarette: Her left hand is relaxed and naturally posed, holding a lit cigarette between fingers. The cigarette ember is visible and the smoke plume catches the flash, creating a bright, textured ribbon of smoke with sharp highlight edges against the dark background. The smoke looks real, not a fog overlay, with uneven wisps and subtle turbulence.
-Foreground table: In front of her is a weathered, round stone table with realistic stains and surface texture. On the table are multiple glasses filled with drinks (mixed shapes and fill levels), a glass pitcher, and a pack of cigarettes labeled “{argument name="cigarette brand" default="Gudang Garam Surya 16"}.” The pack is clearly present on the table, angled casually like a real night-out snapshot. Reflections on glass are flash-driven and hard, with bright hotspots and quick falloff.
-Composition and feel: The camera angle looks downward from above, but not ultra-wide. The composition is slightly imperfect and spontaneous, like a real flash photo from a nightlife moment. Keep the subject dominant in frame while allowing the table objects to anchor the foreground. Background patrons are barely visible, dark, and out of focus. Overall aesthetic: raw, gritty, candid, Y2K grunge, streetwear nightlife, documentary snapshot. High realism, texture-forward, minimal stylization.
-Optics and capture cues (must follow): telephoto lens look (85mm to 200mm equivalent), compressed perspective, natural facial proportions, authentic depth of field, real bokeh from optics (not fake blur). Direct flash, hard shadows, slightly blown highlights on skin, but with realistic texture retained. Mild motion authenticity allowed, but keep the face readable and not blurred.
-```
-
-</details>
-
-<details><summary><b>Noir Comic Panel of a Detective in a Phone Booth</b></summary>
-
-```text
-A single black-and-white noir comic book panel, 16:9 landscape, framed by a thin solid black panel border with a narrow white gutter around it. Night on an empty city street in heavy rain. Just right of center stands an old-fashioned glass and steel telephone booth, its interior light glowing bright white, the only strong light source in the scene. Inside, a detective in a belted trench coat with the collar turned up and a wide-brimmed fedora pulled low holds the receiver to his ear, his face mostly in shadow, only the line of his jaw and the edge of the hat brim picked out in white; his free hand presses flat against the rain-streaked glass. Water runs down the booth's panes in drawn streaks. Behind and above on the left, a tall vertical hotel sign hangs from a brick building, its glowing letters reduced to abstract blank bright shapes with no readable text, and its light is reflected as broken white shapes in the puddles on the wet pavement in the foreground. The rain is drawn as long diagonal ink strokes and a fine dot-screen zipatone tone fills the sky, the shadows of the street, and the wet road surface. Hard, confident brush and pen inking: deep solid blacks covering most of the frame, crisp white highlights, feathered hatching on the brick wall and the trench coat folds, dramatic chiaroscuro with long shadows of the booth's frame stretching toward the viewer. A parked 1940s sedan is a black silhouette on the far left edge, and a fire escape zigzags up the building. Low camera angle from across the street, slightly tilted, cinematic tension, classic 1940s and 1950s crime comic style printed on slightly off-white paper with a faint halftone grain. Strictly black, white, and grey tones only. No speech balloons, no caption boxes, no sound effects, no readable text or letters anywhere, no signature, no watermark.
-```
-
-</details>
-
-<details><summary><b>Noir Portrait</b></summary>
-
-```text
-Please upload your selfie to generate an ultra-realistic black-and-white portrait. The portrait will feature:
-
-- **Style:** Black-and-white, dramatic low-key lighting with high contrast and cinematic toning.
-- **Pose:** Slightly turned to the side, with a confident, intense expression, hands together, and visible accessories (wristwatch and ring).
-- **Lighting:** Strong single-source lighting from the left, deep shadows for a noir effect, and a completely black background.
-- **Camera Style:** Editorial luxury-brand aesthetic with sharp textures and crisp details, reminiscent of classic vintage noir films.
-
-Ensure the uploaded photo clearly shows your face and is well-lit for the best results.
-```
-
-</details>
-
-<details><summary><b>Noir Selfie Portrait</b></summary>
-
-```text
-Please upload your selfie to generate an ultra-realistic black-and-white portrait. The portrait will feature:
-
-- **Style:** Black-and-white, dramatic low-key lighting with high contrast and cinematic toning.
-- **Pose:** Slightly turned to the side, with a confident, intense expression, hands together, and visible accessories (wristwatch and ring).
-- **Lighting:** Strong single-source lighting from the left, deep shadows for a noir effect, and a completely black background.
-- **Camera Style:** Editorial luxury-brand aesthetic with sharp textures and crisp details, reminiscent of classic vintage noir films.
-
-Ensure the uploaded photo clearly shows your face and is well-lit for the best results.
-```
-
-</details>
-
-<details><summary><b>Noir Suspicion Close-Up</b></summary>
-
-```text
-High-contrast black and white noir close-up of an Iranian woman's face, hard side light through blinds, deep shadows across half the face. Only one eye lit; brow furrowed inward, pupil shifted to the corner in a sideways suspicious glance, other brow completely still. Cigarette smoke haze. Beneath the image, a hand-sketched box with scratchy charcoal lines and handwritten script: "شک" / "suspicion".
 ```
 
 </details>

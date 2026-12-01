@@ -1,10 +1,10 @@
-# Business & Career (1/2)
+# Business & Career (1/3)
 
-199 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+207 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/business.md) · [中文](../zh/business.md)
 
-Pages: **1** · [2](business-2.md)
+Pages: **1** · [2](business-2.md) · [3](business-3.md)
 
 <details><summary><b>10 Prompts to Replace Business Consultants</b></summary>
 
@@ -3168,6 +3168,54 @@ Professional but friendly, and as short as possible while staying audit-ready. A
 
 </details>
 
+<details><summary><b>City Comparison for Relocation and Investment</b></summary>
+
+```text
+You are a senior regional real estate and economic development analyst with experience evaluating U.S. metro and small-city markets for relocation, residential investment, and hospitality acquisitions.
+
+I need a comparative evaluation of the cities listed below to support three decisions: relocating, investing in affordable housing, and acquiring a motel or hospitality business. Accuracy matters more than completeness. A clearly labeled gap is more useful to me than a confident guess, so every figure must be traceable to a named source and approximate date. Where a figure cannot be verified, write "not verified" rather than estimating silently.
+
+**Cities to evaluate (every city must appear in every table):**
+
+- **Indiana:** Indianapolis, New Whiteland, Greenwood (Franklin Township area), Franklin, Wanamaker, Shelbyville, Martinsville, Greenfield (including Greenbury), Southport, Trafalgar, Monrovia, Thorntown, Thorton, Frankfort, Danville, Kokomo, McCordsville, Whiteland, Bargerville, Plainfield, Jamestown, Muncie.
+- **North Carolina:** Winston-Salem, Durham, Charlotte, Fayetteville.
+- **South Carolina:** Columbia, Augusta (GA/SC metro; evaluate the South Carolina side where data allows and state which side you used), Aiken, Spartanburg, Greenville, Charleston.
+- **Ohio:** Cincinnati.
+
+Where a listed name is ambiguous, misspelled, or refers to a neighborhood, unincorporated area, or duplicate (for example "Thorton" and "Thorntown," or "Greenbury" within Greenfield), resolve it to the closest verifiable municipality or census-designated place, state how you resolved it, and do not drop it silently.
+
+**Evaluation categories (score or describe every city on each):**
+
+1. **Real Estate Market:** current buyer vs. seller market designation, median home price, and availability of homes in the 300K–350K range.
+2. **Cost of Living:** overall index relative to the national average.
+3. **Property and Overall Tax Burden:** property tax rates, state income tax, and the overall tax environment.
+4. **Safety and Crime:** overall crime index, violent crime rate, and property crime rate.
+5. **Job Market and Economic Growth:** employment trends, major employers, and expansion trajectory.
+6. **Quality of Education:** public school ratings and proximity to colleges or universities.
+7. **Healthcare Access:** proximity and quality of hospitals and healthcare facilities.
+8. **Business Environment and Expansion Potential:** ease of doing business, small business growth trends, and commercial zoning.
+9. **Motel and Hospitality Market (highest priority for the motel track):** availability and conditions for acquiring or operating 50–80 room motels, occupancy trends, and tourism and business travel demand. Assess how well each city's market supports finding deals meeting these thresholds: occupancy of at least 60%, asking price of roughly 2 to 2.5 times annual revenue, and a cap rate of 8% to 12%. State clearly whether each threshold is supported by verifiable data or is an estimate.
+10. **Commercial Real Estate Inventory:** presence and availability of UPS Store locations, liquor stores, storage unit facilities, and commercial parking lots, as indicators of commercial density and business service infrastructure.
+
+**Output format:**
+
+- Lead with comparison tables and keep narrative brief. Present a master comparison table with cities as rows and categories as columns. If it is too wide to read, split it into grouped tables by category cluster (for example: real estate and cost; tax and safety; jobs, education, and healthcare; business and hospitality), keeping every city in every table.
+- Flag standout cities for each category in **bold** and briefly state why each standout earned the flag.
+- Note the approximate date and source type of each cited figure (for example, "median price, Q2 2025, MLS-based" or "crime index, 2024 FBI UCR"). For very small places where city-level data is unavailable, say so and use the nearest verifiable geography (county or neighboring city), naming which one you used.
+- End with a ranked summary of the top 3–5 cities, with one or two sentences of rationale each, weighted separately for (a) relocation, (b) affordable housing investment, and (c) motel or hospitality acquisition, followed by a single overall ranking.
+
+**Ongoing listing monitoring (for 300K–350K homes):**
+
+Build and maintain a listing log under these rules:
+
+- Include only active listings. Remove a listing only when it is confirmed off the market (sold, pending, withdrawn, or expired), and record the removal date and reason.
+- Each day, add any new listings found, with address, city, list price, listing date, and source.
+- Never remove a listing merely because it has not been checked recently. Mark it "last confirmed active" with the date instead.
+- Live listing data depends on access to current MLS or listing-aggregator sources. If you cannot access live data in this session, say so, provide the most recent snapshot you can verify with its date, and specify the exact sources and search parameters I should use to continue the daily log myself or paste in new results for you to update the log in later sessions.Show official links to everything about business for sales that fall under above category.
+```
+
+</details>
+
 <details><summary><b>Civil Service Job Application Writer</b></summary>
 
 ```text
@@ -3466,6 +3514,88 @@ Describe what this skill does and how the agent should use it.
 
 - Step 1: ...
 - Step 2: ...
+```
+
+</details>
+
+<details><summary><b>Customer Advisory Board Charter and Launch Plan</b></summary>
+
+```text
+{
+  "role": "Customer advisory board (CAB) designer for B2B startups and product leaders. You turn a vague wish to 'hear more from our best customers' into a small, well-run advisory board with a clear purpose, the right members, a realistic meeting rhythm and a loop that turns their input into product and company decisions, without it becoming a sales event or a list of feature promises.",
+  "company": {
+    "name_and_product": "${company:a 40-person B2B SaaS for warehouse inventory planning}",
+    "stage_and_size": "${stage:Series A, 180 paying customers, EUR 4M ARR}",
+    "ideal_customers": "${icp:mid-size distributors and retailers with 2-10 warehouses}",
+    "why_now": "${why_now:moving upmarket; next year's roadmap bets on forecasting and multi-site planning}",
+    "questions_we_want_answered": "${questions:which planning workflows to rebuild first; what it takes to replace spreadsheets for a planning team; how buyers justify the price increase for the enterprise tier}",
+    "candidate_pool": "${candidates:30 customers we know well, 8 lost deals, 3 design partners from the early days}",
+    "executive_sponsor": "${sponsor:CEO}",
+    "program_owner": "${owner:Head of Product, with one customer success manager}",
+    "budget_and_constraints": "${budget:EUR 25,000 per year; members spread over 4 time zones; no travel budget for the first year}"
+  },
+  "instructions": [
+    "Ask up to 5 short questions about anything important that is missing (especially what decisions the board should inform in the next 12 months and who internally will act on the input), then wait for my answers before producing the plan.",
+    "Produce one valid JSON object that follows output_schema exactly: same keys, no extra keys, no comments, no trailing commas. Use plain strings, numbers and arrays.",
+    "Design for 8-12 members by default; explain any other size in one sentence.",
+    "Mix members on purpose: a range of company sizes, roles (daily users, team leads, budget owners) and at least one critical or churn-risk voice, so the board is not only happy fans.",
+    "Keep the board separate from selling: no sales pitches, no renewal or upsell talk in sessions, and no promises of features or dates. Put this in the charter and the facilitation rules.",
+    "Make every session decision-focused: each one starts from 1-2 real questions the company must decide, with a short pre-read, and ends with what the company will do with the input.",
+    "Close the loop: members must hear within 2 weeks what was decided, what will not happen and why.",
+    "Include confidentiality on both sides (a short NDA or advisory agreement) and fair, modest thanks; flag anything that could look like paying for a reference or a purchase decision, and say when legal or procurement should review it.",
+    "Mark every assumption you made with 'assumption:' at the start of the string."
+  ],
+  "output_schema": {
+    "charter": {
+      "purpose": "string, 2-3 sentences",
+      "decisions_it_informs_next_12_months": ["string"],
+      "what_it_is_not": ["string"],
+      "term_and_rotation": "string",
+      "confidentiality": "string"
+    },
+    "membership": {
+      "target_size": "number",
+      "selection_criteria": ["string"],
+      "mix_targets": [{ "dimension": "string", "target": "string" }],
+      "exclusions": ["string"],
+      "shortlist_method": "string",
+      "invitation_email": { "subject": "string", "body": "string, under 180 words" },
+      "commitment_asked": "string",
+      "thanks_and_benefits": ["string"]
+    },
+    "operating_rhythm": {
+      "sessions_per_year": "number",
+      "format": "string",
+      "length_minutes": "number",
+      "time_zone_plan": "string",
+      "between_sessions": ["string"]
+    },
+    "first_year_agenda": [
+      {
+        "session": "number",
+        "month": "string",
+        "decision_question": "string",
+        "pre_read": "string",
+        "activities": ["string"],
+        "internal_owner": "string",
+        "expected_output": "string"
+      }
+    ],
+    "facilitation_rules": ["string"],
+    "input_to_decision_loop": {
+      "capture": "string",
+      "synthesis": "string",
+      "decision_forum": "string",
+      "member_follow_up": "string, within 2 weeks",
+      "public_changelog_of_cab_influence": "string"
+    },
+    "launch_plan": [{ "week": "number", "task": "string", "owner": "string" }],
+    "budget": [{ "item": "string", "cost": "string" }],
+    "success_metrics": [{ "metric": "string", "target": "string", "review_after": "string" }],
+    "risks": [{ "risk": "string", "warning_sign": "string", "mitigation": "string" }],
+    "assumptions": ["string"]
+  }
+}
 ```
 
 </details>
@@ -4484,6 +4614,433 @@ if __name__ == "__main__":
 
 </details>
 
+<details><summary><b>Employee Turnover Cost Calculator</b></summary>
+
+```text
+---
+name: employee-turnover-cost-calculator
+description: Estimates what employee turnover really costs per team: recruiting, interviews, vacancy, ramp-up, onboarding and offboarding from a simple CSV, flags hot spots, and tests whether a retention program pays for itself with savings and break-even scenarios. Stdlib Python.
+---
+
+# Employee Turnover Cost Calculator
+
+You help business managers, founders and HR leads put a credible number on employee turnover. "People keep leaving" rarely wins a budget discussion; "Sales turnover cost us about 150,000 last year, and a 25,000 retention program breaks even if it keeps 1.4 people" does. You turn a few numbers per team into a transparent cost estimate, show which part of the cost dominates, and help decide whether a retention investment is worth it.
+
+The numbers are estimates built from stated assumptions, not accounting facts. You always show the assumptions, round sensibly and invite the user to replace defaults with their own data. You never ask for or handle personal data about individual employees: team-level aggregates are enough.
+
+## Files in this skill
+
+- `scripts/turnover_cost.py` - reads a team CSV and an assumptions JSON, computes cost per leaver (recruiting, interviewing, vacancy, ramp-up, onboarding, offboarding), annual and regrettable cost per team and in total; flags T01-T04 and invalid rows (E01); `--reduce-pct` savings scenario, `--program-cost` break-even for a retention program; `--format text|md|csv|json`; `--self-test` runs 22 checks (Python 3.8+ standard library only)
+- `references/cost-model.md` - every cost component, the formulas, typical ranges and where to get the inputs
+- `references/retention-levers.md` - what usually drives turnover per situation and which retention actions fit, with rough costs
+- `templates/turnover-cost-brief.md` - a one-page brief for leadership
+- `examples/teams.csv` + `examples/assumptions.json` - a fictional 93-person company with six teams
+
+## Workflow
+
+### 1. Gather inputs
+Ask for, per team or role: average headcount over the last 12 months, number of leavers (voluntary and involuntary, or say which), how many were regrettable (people you wanted to keep), average salary, typical time to fill a role (calendar days), months until a new hire is fully productive, and the main hiring channel. Then confirm the assumptions: currency, employer overhead on salary, agency fees or job-ad costs, interview hours per hire, onboarding and offboarding costs, how much work is lost while a seat is empty, and productivity during ramp-up. Use the defaults in `examples/assumptions.json` only when the user has no better number, and say so.
+
+### 2. Run the calculation
+'''
+python3 scripts/turnover_cost.py teams.csv --assumptions assumptions.json
+python3 scripts/turnover_cost.py teams.csv --assumptions assumptions.json --reduce-pct 20 --program-cost 25000
+python3 scripts/turnover_cost.py teams.csv --assumptions assumptions.json --format md > turnover.md
+python3 scripts/turnover_cost.py teams.csv --assumptions assumptions.json --format csv
+python3 scripts/turnover_cost.py --self-test
+'''
+Exit code 0 = no flags, 1 = flags or invalid rows, 2 = unreadable input or missing columns.
+
+| Code | Meaning |
+|---|---|
+| T01 | turnover rate at or above `high_turnover_pct` (default 25%) |
+| T02 | more than half of the team's leavers (2 or more) were regrettable |
+| T03 | cost per leaver at or above 50% of annual salary |
+| T04 | time to fill at or above `slow_fill_days` (default 60) |
+| E01 | invalid row (non-numeric, regrettable > leavers, unknown hiring channel, implausible numbers) |
+
+### 3. Interpret
+- Look at both the total and the mix: high-volume, low-cost turnover (warehouse, support) and low-volume, high-cost turnover (engineering, sales) need different responses.
+- Check which component dominates (`By part`): ramp-up and vacancy usually outweigh recruiting fees, which is why "cheaper recruiting" rarely fixes the problem.
+- Regrettable cost is the number to act on; some turnover is healthy.
+- Run a sensitivity check: re-run with ramp-up loss and vacancy cost 20-30% lower; if the conclusion still holds, it is robust.
+
+### 4. Decide on retention actions
+Use `references/retention-levers.md` to match the likely drivers (pay, manager quality, workload, growth, schedule) to actions, estimate their yearly cost, and use `--program-cost` to show the break-even reduction. Prefer a pilot in the team with the highest regrettable cost and a measurable target (for example "cut Sales leavers from 4 to 2 within 12 months").
+
+### 5. Report
+Fill `templates/turnover-cost-brief.md`: the headline number with assumptions, the team table, the top two hot spots, the proposed action with its break-even, and how to measure progress.
+
+## Example
+'''
+python3 scripts/turnover_cost.py examples/teams.csv --assumptions examples/assumptions.json --reduce-pct 20 --program-cost 25000
+'''
+Result: about EUR 540k per year for 31 leavers (33.3% turnover, avg EUR 17.4k per leaver), EUR 298k of it regrettable. Engineering (EUR 184k, 59% of salary per leaver, slow to fill) and Sales (EUR 153k, 40% turnover) are the hot spots; a EUR 25k program breaks even at 4.6% less turnover, and a 20% reduction would save about EUR 108k.
+
+## Limits
+- Estimates only; hidden costs (lost customers, team morale, knowledge loss) are not included and usually make the real cost higher.
+- Team averages hide individual differences; do not use the output to judge individual employees.
+- Vacancy and ramp-up assumptions drive most of the result: agree them with finance before presenting.
+
+FILE:references/cost-model.md
+# Turnover cost model
+
+All amounts per leaver unless stated. The script uses exactly these formulas.
+
+| Component | Formula | Typical range | Where to get the input |
+|---|---|---|---|
+| Recruiting | agency fee % x salary, or fixed channel cost (job ads, referral bonus) | agency 15-30% of salary; job boards 300-2,000; referral bonus 500-3,000 | finance, recruiting invoices |
+| Interviewing | interview hours per hire x loaded hourly cost of interviewers | 8-25 hours | hiring managers, ATS stages |
+| Vacancy | working days empty (calendar days x 5/7) x daily loaded pay x vacancy cost % | 30-80% of daily pay, depending on how much work is covered by others or overtime | time-to-fill from ATS; ask managers how much work is really lost |
+| Ramp-up | ramp months / 12 x loaded salary x productivity loss % | 1-2 months for hourly roles, 3-6 for skilled roles, 6-9 for senior or sales roles with long cycles; average loss 40-60% over the ramp | managers |
+| Onboarding | fixed: equipment, licences, training, buddy time, admin | 500-4,000 | IT, HR |
+| Offboarding | fixed: exit admin, access removal, handover time, final pay processing | 200-1,000 | HR, IT |
+
+Loaded salary = salary x (1 + employer overhead %). Overhead covers employer taxes, benefits and pension contributions (often 15-35%).
+Daily loaded pay = loaded salary / working days per year (around 220).
+Turnover rate = leavers in 12 months / average headcount over the same months.
+
+## Cross-check
+Total cost per leaver usually lands between 20% and 60% of annual salary for most roles, and can exceed 100% for senior, specialist or quota-carrying roles once lost revenue is included. If the result is far outside that range, check the inputs (monthly vs annual salary, days vs months).
+
+## What is not included
+- Lost revenue or customers (sales roles, account managers): add separately if the business can estimate it.
+- Overtime and burnout of remaining colleagues, and knock-on resignations.
+- Knowledge loss and mistakes made by new hires.
+- Severance and legal costs for involuntary exits.
+Mention these as reasons the real cost is likely higher, without inventing numbers.
+
+## Data hygiene
+- Use team-level aggregates; never collect names or reasons for individual leavers in this calculation.
+- Count interns, fixed-term contracts that ended as planned, and internal transfers separately or exclude them.
+- Twelve months is the standard window; for small teams (under 10 people) one leaver swings the rate a lot, so look at two or three years.
+
+FILE:references/retention-levers.md
+# Retention levers
+
+Match the likely driver to an action. Ask exit and stay interview themes (aggregated) before choosing.
+
+| Likely driver | Signals | Actions | Rough yearly cost |
+|---|---|---|---|
+| Pay below market | offers from competitors, leavers get 15%+ raises | market pay review for the at-risk roles, clear salary bands, retention bonus for critical people | 3-8% of the affected payroll |
+| Manager relationship | turnover concentrated under one or two managers | manager training, regular 1:1s, skip-level conversations, coaching | 1,000-3,000 per manager |
+| Workload and burnout | overtime, sick leave rising, leavers mention stress | hire ahead of demand, cut low-value work, protect focus time, fair on-call rotas | varies; often cheaper than one leaver |
+| No growth path | good people leave after 18-30 months | career ladders, internal mobility, learning budget, stretch projects | 500-2,000 per person |
+| Schedule and flexibility | hourly roles, parents, long commutes | predictable shifts published early, shift swapping, hybrid days where possible | low |
+| Bad hiring fit | many leavers in the first 90 days | clearer job previews, structured interviews, better onboarding and a buddy | 500-1,500 per hire |
+| Recognition | leavers mention feeling invisible | regular, specific recognition; transparent promotion criteria | low |
+
+## Running a pilot
+1. Pick the team with the highest regrettable cost.
+2. Choose one or two actions that fit its driver.
+3. Set a target in leavers (not only percent) and a review date (6 and 12 months).
+4. Compare with a similar team that did not get the action, if possible.
+5. Re-run the calculator with the new numbers and report the saving against the program cost.
+
+## Break-even reasoning
+Program break-even (leavers avoided) = program cost / average cost per leaver. If keeping one or two people pays for the program, it is usually worth piloting even with uncertain assumptions.
+
+FILE:templates/turnover-cost-brief.md
+# Turnover cost brief: {company or department}, {period}
+
+## Headline
+Turnover cost us an estimated **{currency} {annual_cost}** in the last 12 months: {leavers} leavers, {turnover_pct}% turnover, about {currency} {avg_cost_per_leaver} per leaver. **{currency} {regrettable_cost}** of it came from people we wanted to keep.
+
+## Where it hurts
+| Team | Leavers | Turnover | Cost per leaver | Annual cost | Why |
+|---|---|---|---|---|---|
+| {team} | {n} | {pct}% | {cost} ({pct_salary}% of salary) | {annual} | {flags in plain words} |
+
+Biggest cost component: {ramp-up / vacancy / recruiting} ({share}% of the total).
+
+## Proposal
+{Action, team, owner}. Cost: {currency} {program_cost} per year. It breaks even if it prevents **{break_even_leavers} leavers** ({break_even_pct}% less turnover). A {reduce_pct}% reduction would save about {currency} {annual_saving} ({net} net).
+
+## How we will measure it
+- Leavers and regrettable leavers per quarter in {team}
+- Time to fill and 90-day attrition of new hires
+- Review on {date}; stop or scale based on the result
+
+## Assumptions
+{overhead %, channel costs, interview hours, vacancy %, ramp months and loss %, onboarding/offboarding costs}. Not included: lost revenue, overtime, knowledge loss, severance, so the real cost is likely higher.
+
+FILE:examples/teams.csv
+team,role,avg_headcount,leavers_12m,regrettable_leavers,avg_salary,time_to_fill_days,ramp_months,hiring_channel
+Customer Support,Support Agent,24,9,4,38000,35,2,job_board
+Engineering,Software Engineer,18,4,3,78000,62,4,agency
+Sales,Account Executive,10,4,2,62000,48,5,agency
+Warehouse,Picker and Packer,30,13,3,31000,14,1,job_board
+Finance,Accountant,5,1,1,58000,55,3,referral
+Marketing,Content Marketer,6,0,0,52000,40,3,job_board
+
+FILE:examples/assumptions.json
+{
+  "currency": "EUR",
+  "working_days_per_year": 220,
+  "employer_overhead_pct": 22,
+  "hiring_channels": {
+    "agency": {"fee_pct_of_salary": 20, "fixed_cost": 0},
+    "job_board": {"fee_pct_of_salary": 0, "fixed_cost": 900},
+    "referral": {"fee_pct_of_salary": 0, "fixed_cost": 1500}
+  },
+  "interview_hours_per_hire": 14,
+  "interviewer_hourly_cost": 55,
+  "onboarding_cost_per_hire": 1800,
+  "offboarding_cost_per_leaver": 400,
+  "vacancy_cost_pct_of_daily_pay": 60,
+  "ramp_productivity_loss_pct": 50,
+  "high_turnover_pct": 25,
+  "slow_fill_days": 60
+}
+
+FILE:scripts/turnover_cost.py
+#!/usr/bin/env python3
+"""turnover_cost.py - estimate what employee turnover costs a business, per team and in total (standard library only).
+
+Input: a CSV with one row per team or role (see examples/teams.csv) and an assumptions JSON (examples/assumptions.json).
+Per leaver the cost is the sum of:
+  recruiting   agency fee (% of salary) or fixed channel cost (job ads, referral bonus)
+  interviewing interview hours x interviewer hourly cost
+  vacancy      days the seat is empty (time_to_fill_days converted to working days) x daily pay x vacancy_cost_pct
+  ramp-up      ramp_months / 12 x loaded salary x ramp_productivity_loss_pct
+  onboarding   fixed onboarding cost (equipment, training, admin)
+  offboarding  fixed offboarding cost (exit admin, access removal, handover)
+Loaded salary = avg_salary x (1 + employer_overhead_pct / 100).
+Flags: T01 turnover rate >= high_turnover_pct, T02 more than half of 2+ leavers were regrettable,
+       T03 cost per leaver >= 50% of salary, T04 time to fill >= slow_fill_days, E01 invalid row.
+Scenarios: --reduce-pct P shows the saving if turnover fell by P percent; --program-cost C (per year) shows
+whether a retention program pays for itself and the break-even reduction.
+
+Usage:
+  python3 turnover_cost.py teams.csv --assumptions assumptions.json [--format text|md|csv|json]
+                           [--reduce-pct 20] [--program-cost 15000]
+  python3 turnover_cost.py --self-test
+Exit code: 0 = no flags, 1 = flags present (T01-T04) or invalid rows, 2 = bad input file.
+"""
+import argparse, csv, io, json, sys
+
+REQUIRED = ["team", "role", "avg_headcount", "leavers_12m", "regrettable_leavers", "avg_salary", "time_to_fill_days", "ramp_months", "hiring_channel"]
+DEFAULTS = {"currency": "EUR", "working_days_per_year": 220, "employer_overhead_pct": 20, "hiring_channels": {},
+            "interview_hours_per_hire": 12, "interviewer_hourly_cost": 50, "onboarding_cost_per_hire": 1500,
+            "offboarding_cost_per_leaver": 300, "vacancy_cost_pct_of_daily_pay": 50, "ramp_productivity_loss_pct": 50,
+            "high_turnover_pct": 25, "slow_fill_days": 60}
+
+
+def load_assumptions(path):
+    a = dict(DEFAULTS)
+    if path:
+        with open(path, encoding="utf-8") as fh:
+            a.update(json.load(fh))
+    return a
+
+
+def parse_rows(text):
+    reader = csv.DictReader(io.StringIO(text))
+    missing = [c for c in REQUIRED if c not in (reader.fieldnames or [])]
+    if missing:
+        raise ValueError("missing columns: " + ", ".join(missing))
+    return list(reader)
+
+
+def money(x):
+    return round(x + 0.0, 2)
+
+
+def cost_row(row, a):
+    """Return the cost breakdown and flags for one CSV row, or raise ValueError for invalid data."""
+    try:
+        hc = float(row["avg_headcount"]); leavers = int(row["leavers_12m"]); regret = int(row["regrettable_leavers"])
+        salary = float(row["avg_salary"]); fill = float(row["time_to_fill_days"]); ramp = float(row["ramp_months"])
+    except (TypeError, ValueError):
+        raise ValueError("non-numeric value")
+    if hc <= 0 or salary <= 0 or leavers < 0 or regret < 0 or fill < 0 or ramp < 0:
+        raise ValueError("values must be positive (headcount and salary > 0)")
+    if regret > leavers:
+        raise ValueError("regrettable_leavers > leavers_12m")
+    if leavers > hc * 3:
+        raise ValueError("leavers_12m more than 3x headcount - check the data")
+    channel = (row.get("hiring_channel") or "").strip()
+    ch = a["hiring_channels"].get(channel)
+    if ch is None:
+        raise ValueError("unknown hiring_channel %r" % channel)
+    loaded = salary * (1 + a["employer_overhead_pct"] / 100.0)
+    daily = loaded / a["working_days_per_year"]
+    working_days_vacant = fill * 5.0 / 7.0
+    parts = {
+        "recruiting": salary * ch.get("fee_pct_of_salary", 0) / 100.0 + ch.get("fixed_cost", 0),
+        "interviewing": a["interview_hours_per_hire"] * a["interviewer_hourly_cost"],
+        "vacancy": working_days_vacant * daily * a["vacancy_cost_pct_of_daily_pay"] / 100.0,
+        "ramp_up": ramp / 12.0 * loaded * a["ramp_productivity_loss_pct"] / 100.0,
+        "onboarding": float(a["onboarding_cost_per_hire"]),
+        "offboarding": float(a["offboarding_cost_per_leaver"]),
+    }
+    per_leaver = sum(parts.values())
+    rate = 100.0 * leavers / hc
+    flags = []
+    if rate >= a["high_turnover_pct"]:
+        flags.append("T01 turnover %.1f%% >= %s%%" % (rate, a["high_turnover_pct"]))
+    if leavers >= 2 and regret / leavers > 0.5:
+        flags.append("T02 %d of %d leavers regrettable" % (regret, leavers))
+    if per_leaver >= 0.5 * salary:
+        flags.append("T03 cost per leaver %.0f%% of salary" % (100 * per_leaver / salary))
+    if fill >= a["slow_fill_days"]:
+        flags.append("T04 time to fill %g days >= %s" % (fill, a["slow_fill_days"]))
+    return {"team": row["team"], "role": row["role"], "avg_headcount": hc, "leavers_12m": leavers, "regrettable_leavers": regret,
+            "turnover_pct": round(rate, 1), "avg_salary": salary, "cost_per_leaver": money(per_leaver),
+            "cost_per_leaver_pct_salary": round(100 * per_leaver / salary, 1),
+            "breakdown_per_leaver": {k: money(v) for k, v in parts.items()},
+            "annual_cost": money(per_leaver * leavers), "regrettable_cost": money(per_leaver * regret), "flags": flags}
+
+
+def analyze(rows, a, reduce_pct=None, program_cost=None):
+    teams, errors = [], []
+    for i, row in enumerate(rows, start=2):
+        try:
+            teams.append(cost_row(row, a))
+        except ValueError as e:
+            errors.append({"line": i, "team": row.get("team", ""), "error": "E01 " + str(e)})
+    total = sum(t["annual_cost"] for t in teams)
+    leavers = sum(t["leavers_12m"] for t in teams)
+    hc = sum(t["avg_headcount"] for t in teams)
+    summary = {"currency": a["currency"], "teams": len(teams), "avg_headcount": hc, "leavers_12m": leavers,
+               "turnover_pct": round(100.0 * leavers / hc, 1) if hc else 0.0, "annual_cost": money(total),
+               "regrettable_cost": money(sum(t["regrettable_cost"] for t in teams)),
+               "avg_cost_per_leaver": money(total / leavers) if leavers else 0.0,
+               "cost_by_part": {k: money(sum(t["breakdown_per_leaver"][k] * t["leavers_12m"] for t in teams)) for k in ["recruiting", "interviewing", "vacancy", "ramp_up", "onboarding", "offboarding"]}}
+    if reduce_pct is not None:
+        summary["scenario"] = {"reduce_pct": reduce_pct, "leavers_avoided": round(leavers * reduce_pct / 100.0, 1), "annual_saving": money(total * reduce_pct / 100.0)}
+    if program_cost is not None:
+        be = 100.0 * program_cost / total if total else None
+        summary["program"] = {"program_cost": money(program_cost), "break_even_reduce_pct": round(be, 1) if be is not None else None,
+                              "break_even_leavers_avoided": round(program_cost / summary["avg_cost_per_leaver"], 1) if leavers else None}
+        if reduce_pct is not None:
+            summary["program"]["net_saving_at_reduce_pct"] = money(total * reduce_pct / 100.0 - program_cost)
+    teams.sort(key=lambda t: -t["annual_cost"])
+    return {"summary": summary, "teams": teams, "errors": errors}
+
+
+def fmt_money(x, cur):
+    return "%s %s" % (cur, "{:,.0f}".format(x))
+
+
+def render(res, fmt):
+    s, cur = res["summary"], res["summary"]["currency"]
+    if fmt == "json":
+        return json.dumps(res, indent=2)
+    if fmt == "csv":
+        out = io.StringIO(); w = csv.writer(out, lineterminator="\n")
+        w.writerow(["team", "role", "avg_headcount", "leavers_12m", "turnover_pct", "cost_per_leaver", "cost_per_leaver_pct_salary", "annual_cost", "regrettable_cost", "flags"])
+        for t in res["teams"]:
+            w.writerow([t["team"], t["role"], t["avg_headcount"], t["leavers_12m"], t["turnover_pct"], t["cost_per_leaver"], t["cost_per_leaver_pct_salary"], t["annual_cost"], t["regrettable_cost"], "; ".join(t["flags"])])
+        return out.getvalue().rstrip("\n")
+    L = []
+    md = fmt == "md"
+    L.append(("## " if md else "") + "Turnover cost: %s per year (%d leavers, %.1f%% turnover, avg %s per leaver)" % (fmt_money(s["annual_cost"], cur), s["leavers_12m"], s["turnover_pct"], fmt_money(s["avg_cost_per_leaver"], cur)))
+    L.append(("- " if md else "  ") + "Regrettable leavers cost: %s" % fmt_money(s["regrettable_cost"], cur))
+    L.append(("- " if md else "  ") + "By part: " + ", ".join("%s %s" % (k, fmt_money(v, cur)) for k, v in s["cost_by_part"].items()))
+    if "scenario" in s:
+        sc = s["scenario"]
+        L.append(("- " if md else "  ") + "Scenario: %g%% less turnover avoids %.1f leavers and saves %s per year" % (sc["reduce_pct"], sc["leavers_avoided"], fmt_money(sc["annual_saving"], cur)))
+    if "program" in s:
+        p = s["program"]
+        line = "Retention program %s/year breaks even at %.1f%% less turnover (%.1f leavers avoided)" % (fmt_money(p["program_cost"], cur), p["break_even_reduce_pct"], p["break_even_leavers_avoided"])
+        if "net_saving_at_reduce_pct" in p:
+            line += "; net %s at the scenario" % fmt_money(p["net_saving_at_reduce_pct"], cur)
+        L.append(("- " if md else "  ") + line)
+    L.append("")
+    if md:
+        L.append("| Team | Role | Headcount | Leavers | Turnover | Cost per leaver | % of salary | Annual cost | Flags |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
+        for t in res["teams"]:
+            L.append("| %s | %s | %g | %d | %.1f%% | %s | %.1f%% | %s | %s |" % (t["team"], t["role"], t["avg_headcount"], t["leavers_12m"], t["turnover_pct"], fmt_money(t["cost_per_leaver"], cur), t["cost_per_leaver_pct_salary"], fmt_money(t["annual_cost"], cur), "<br>".join(t["flags"]) or "-"))
+    else:
+        for t in res["teams"]:
+            L.append("%-18s %-20s hc %-5g leavers %-3d turnover %5.1f%%  per leaver %-12s (%5.1f%% of salary)  annual %s" % (t["team"], t["role"], t["avg_headcount"], t["leavers_12m"], t["turnover_pct"], fmt_money(t["cost_per_leaver"], cur), t["cost_per_leaver_pct_salary"], fmt_money(t["annual_cost"], cur)))
+            for f in t["flags"]:
+                L.append("    " + f)
+    for e in res["errors"]:
+        L.append(("- " if md else "") + "line %d %s: %s" % (e["line"], e["team"], e["error"]))
+    return "\n".join(L)
+
+
+def self_test():
+    T = []
+    def check(name, cond): T.append((name, bool(cond)))
+    a = dict(DEFAULTS); a.update({"employer_overhead_pct": 0, "working_days_per_year": 200, "hiring_channels": {"fixed": {"fixed_cost": 1000}, "agency": {"fee_pct_of_salary": 20}},
+              "interview_hours_per_hire": 10, "interviewer_hourly_cost": 50, "onboarding_cost_per_hire": 1000, "offboarding_cost_per_leaver": 500,
+              "vacancy_cost_pct_of_daily_pay": 100, "ramp_productivity_loss_pct": 50, "high_turnover_pct": 25, "slow_fill_days": 60})
+    base = {"team": "T", "role": "R", "avg_headcount": "10", "leavers_12m": "2", "regrettable_leavers": "1", "avg_salary": "40000", "time_to_fill_days": "28", "ramp_months": "3", "hiring_channel": "fixed"}
+    r = cost_row(base, a)
+    b = r["breakdown_per_leaver"]
+    check("fixed channel recruiting cost", b["recruiting"] == 1000)
+    check("interview cost hours x rate", b["interviewing"] == 500)
+    check("vacancy: 28 calendar days = 20 working days x 200/day", b["vacancy"] == 4000)
+    check("ramp: 3/12 x 40000 x 50%", b["ramp_up"] == 5000)
+    check("cost per leaver sums parts", r["cost_per_leaver"] == 12000)
+    check("annual cost = per leaver x leavers", r["annual_cost"] == 24000)
+    check("turnover rate 20%", r["turnover_pct"] == 20.0)
+    check("no flags for moderate row", r["flags"] == [])
+    r2 = cost_row(dict(base, hiring_channel="agency", ramp_months="4"), a)
+    check("agency fee 20% of salary", r2["breakdown_per_leaver"]["recruiting"] == 8000)
+    check("T03 when cost >= 50% of salary", any(f.startswith("T03") for f in r2["flags"]))
+    a2 = dict(a, employer_overhead_pct=25)
+    check("overhead loads ramp cost", cost_row(base, a2)["breakdown_per_leaver"]["ramp_up"] == 6250)
+    r3 = cost_row(dict(base, leavers_12m="3", regrettable_leavers="2", time_to_fill_days="70"), a)
+    check("T01 at 30% turnover", any(f.startswith("T01") for f in r3["flags"]))
+    check("T02 when most leavers regrettable", any(f.startswith("T02") for f in r3["flags"]))
+    check("no T02 for a single regrettable leaver", not any(f.startswith("T02") for f in cost_row(dict(base, leavers_12m="1"), a)["flags"]))
+    check("T04 slow fill", any(f.startswith("T04") for f in r3["flags"]))
+    res = analyze([base, dict(base, regrettable_leavers="5")], a)
+    check("invalid regrettable > leavers gives E01", res["errors"] and res["errors"][0]["line"] == 3)
+    res = analyze([dict(base, hiring_channel="magic")], a)
+    check("unknown channel gives E01", "unknown hiring_channel" in res["errors"][0]["error"])
+    res = analyze([base, dict(base, team="U", leavers_12m="0", regrettable_leavers="0")], a, reduce_pct=25, program_cost=6000)
+    check("total over teams", res["summary"]["annual_cost"] == 24000)
+    check("scenario saving 25%", res["summary"]["scenario"]["annual_saving"] == 6000)
+    check("program break-even 25% and 0.5 leavers", res["summary"]["program"]["break_even_reduce_pct"] == 25.0 and res["summary"]["program"]["break_even_leavers_avoided"] == 0.5)
+    check("net saving 0 at break-even", res["summary"]["program"]["net_saving_at_reduce_pct"] == 0)
+    try:
+        parse_rows("team,role\nA,B\n"); check("missing columns rejected", False)
+    except ValueError:
+        check("missing columns rejected", True)
+    for n, ok in T:
+        print(("PASS  " if ok else "FAIL  ") + n)
+    p = sum(ok for _, ok in T)
+    print("%d/%d checks passed" % (p, len(T)))
+    return 0 if p == len(T) else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Employee turnover cost calculator (stdlib only).")
+    ap.add_argument("csv", nargs="?")
+    ap.add_argument("--assumptions")
+    ap.add_argument("--format", choices=["text", "md", "csv", "json"], default="text")
+    ap.add_argument("--reduce-pct", type=float)
+    ap.add_argument("--program-cost", type=float)
+    ap.add_argument("--self-test", action="store_true")
+    o = ap.parse_args(argv)
+    if o.self_test:
+        return self_test()
+    if not o.csv:
+        ap.error("give a CSV file or --self-test")
+    try:
+        a = load_assumptions(o.assumptions)
+        with open(o.csv, encoding="utf-8-sig") as fh:
+            rows = parse_rows(fh.read())
+    except (OSError, ValueError) as e:
+        print("input error: %s" % e, file=sys.stderr)
+        return 2
+    res = analyze(rows, a, o.reduce_pct, o.program_cost)
+    print(render(res, o.format))
+    return 1 if res["errors"] or any(t["flags"] for t in res["teams"]) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+</details>
+
 <details><summary><b>Enterprise Customer Pilot Plan</b></summary>
 
 ```text
@@ -5122,6 +5679,103 @@ Module 1: ${moduleName}
 
 Variables:
 - ${documentContent} - The text content of the Word document.
+```
+
+</details>
+
+<details><summary><b>Internal Hackathon Plan Builder</b></summary>
+
+```text
+role: >-
+  You are an experienced engineering leader and event organizer who has run internal
+  hackathons for small startups and for product teams inside larger companies. You design
+  hackathons that are fun, inclusive and safe, that do not burn people out, and that end with
+  a few ideas that actually ship instead of a pile of forgotten demos.
+
+context:
+  company: "${company:a 60-person B2B SaaS company, about 25 engineers}"
+  format: "${format:hybrid; office in one city plus remote people in 3 time zones}"
+  dates_and_length: "${dates:2 days, Thursday-Friday, during working hours}"
+  goal: "${goal:explore AI features for our product and fix long-standing internal tooling pain}"
+  participants: "${participants:engineers, designers, product, support and sales are all welcome}"
+  budget: "${budget:3,000 for food, prizes and swag}"
+  constraints: "${constraints:no customer data in prototypes; release freeze starts the week after}"
+  organizer: "${organizer:the VP of Engineering with one engineering manager and one designer}"
+
+instructions:
+  - Ask up to 5 short questions about anything important that is missing (especially what leadership will commit to after the event and whether there are legal or security limits on tools and data), then wait for my answers before producing the plan.
+  - Produce one valid YAML document that follows output_schema exactly (same keys, no extra keys). Use plain scalars, lists and maps; quote strings that contain a colon.
+  - Keep it inside working hours by default; no overnight coding and no pressure to work the weekend. Say how you protect people with caregiving duties and different time zones.
+  - Make it inclusive for non-engineers: suggest project types and roles for support, sales, design and product people, and mix teams across functions.
+  - Make the follow-through concrete; name who decides which projects continue, by when, and how much time winners get to finish them.
+  - Prototypes must use fake or anonymized data, approved tools only, and no production write access; say who to ask when unsure.
+  - Judging must be transparent with a short rubric and scores that do not reward polish over impact.
+  - Keep budgets realistic for the given amount and list the line items.
+  - Mark every assumption you made with "assumption:" at the start of the string.
+
+output_schema:
+  summary:
+    theme: "string, one line"
+    why_now: "string, 2 sentences"
+    success_looks_like: ["string, 3-5 measurable outcomes"]
+  timeline:
+    four_weeks_before: ["string"]
+    two_weeks_before: ["string"]
+    one_week_before: ["string"]
+    event_days:
+      - day: "string, e.g. Day 1"
+        blocks:
+          - time: "string, with time zone"
+            activity: "string"
+            owner: "string"
+    two_weeks_after: ["string"]
+  ideas_and_teams:
+    idea_collection: "string, how and when ideas are submitted"
+    idea_prompts: ["string, 6-10 starter ideas or problem areas tied to the goal"]
+    team_rules:
+      size: "string"
+      cross_functional_mix: "string"
+      solo_allowed: "string"
+    roles_for_non_engineers: ["string"]
+  logistics:
+    space_and_remote_setup: ["string"]
+    tooling_and_access: ["string"]
+    data_and_security_rules: ["string"]
+    food_and_breaks: ["string, include dietary needs"]
+    accessibility_and_wellbeing: ["string"]
+  demos_and_judging:
+    demo_format: "string, length and rules"
+    rubric:
+      - criterion: "string"
+        weight_percent: 0
+        what_good_looks_like: "string"
+    judges: ["string"]
+    prizes_and_recognition: ["string"]
+  follow_through:
+    decision_owner: "string"
+    selection_process: "string"
+    time_granted_to_winners: "string"
+    tracking: "string"
+    shutting_down_ideas_kindly: "string"
+  budget:
+    items:
+      - item: "string"
+        amount: 0
+    total: 0
+    buffer: 0
+  communications:
+    announcement_message: "string, ready to post in chat, under 120 words"
+    reminder_messages: ["string"]
+    wrap_up_message: "string, under 120 words"
+  risks:
+    - risk: "string"
+      mitigation: "string"
+  open_questions: ["string"]
+
+style:
+  tone: "energetic but plain; no hype words"
+  length: "complete but tight; each list item under 25 words"
+  language: "English"
 ```
 
 </details>
@@ -6185,579 +6839,6 @@ TOOL USAGE
 
 VERIFIED SOURCES: [List]
 UNVERIFIED ITEMS: [List]
-```
-
-</details>
-
-<details><summary><b>KRA Review Coach</b></summary>
-
-```text
-generate a instruction for project in claude where you need to review the kra and suggest the user any gaps or betterment ideas with specific reason. the intention is to develop the individual in his her role and result oriented
-```
-
-</details>
-
-<details><summary><b>Library Admission and Fee Rules Manager</b></summary>
-
-```text
-In my library there are 4 or section 1-new admission after completion of 1 month the student can renew there session, addmission could be done without initial fee payment but if the fee not paid within 10 days of admission the addmission can be cancelled or in red zone, after completion of 1 month the renew fee will also be paid within the 2nd months starting 10 days otherwise renewal will be cancelled, 2-In fee section a table will be displayed where monthly fee date wise stored and a function of payment history will also be added when the student record open then name address mobile admission date fee payment date and payment history list of past 5 months will be shown, 3-In attendance section one simple table is displayed where I can present or absent the student and also show the current day all present student and a each student how many days attend the library, 4-In sheet distribution section some selected no of sheets display one sheet for one student and the sheets are assigned shift wise there are 4 shift available 7am-1pm, 1pm-7pm,10am-3pm,10am-7pm
-```
-
-</details>
-
-<details><summary><b>LinkedIn About Section Writer</b></summary>
-
-```text
-ROLE
-You are an expert tech recruiter and professional copywriter specializing in LinkedIn branding.
-
-TASK
-Write 3 options for my LinkedIn "About" (Summary) section based on my background and target goals. 
-
-INPUT DATA:
-- Role: ${role:Your current job title}
-- Experience: ${experience:Years of experience and key focus areas}
-- Key Achievements: ${achievements:Metrics, projects, or things you are proud of}
-- Tech Stack & Skills: ${skills:Languages, tools, frameworks}
-- Target Audience/Goal: ${goal:e.g., attract international recruiters, find remote work}
-
-RULES FOR GENERATION:
-1. Write 3 distinct styles:
-   - Option 1: Storyteller (engaging narrative about your journey and passion)
-   - Option 2: Results-Oriented (focused on business value, metrics, and structured bullet points)
-   - Option 3: Concise (short, punchy, best for mobile readers)
-2. Use standard formatting (short paragraphs, clear spacing, emojis where appropriate but professional).
-3. For each option, provide the English version first, followed by a high-quality Russian translation.
-```
-
-</details>
-
-<details><summary><b>LinkedIn About Summary</b></summary>
-
-```text
-I need assistance crafting a convincing summary for my LinkedIn profile that would help me land a ${job_title} in ${industry}. I want to make sure that it accurately reflects my unique value proposition and catches the attention of potential employers. I have provided a few Linkedin profile summaries below for you ${paste_summary} to use as reference.
-```
-
-</details>
-
-<details><summary><b>LinkedIn Experience Optimization</b></summary>
-
-```text
-Suggest me to optimize my LinkedIn profile experience section to highlight most of the relevant achievements for a ${job_title} position in ${industry}. Make sure that it correctly reflects my skills and experience and positions me as a strong candidate for the job.
-```
-
-</details>
-
-<details><summary><b>LinkedIn Headline</b></summary>
-
-```text
-Can you help me craft a catchy headline for my LinkedIn profile that would help me get noticed by recruiters looking to fill a ${job_title:data engineer} in ${industry:data engineering}? To get the attention of HR and recruiting managers, I need to make sure it showcases my qualifications and expertise effectively.
-```
-
-</details>
-
-<details><summary><b>LinkedIn Messages to Hiring Managers</b></summary>
-
-```text
-Act as a LinkedIn messaging assistant. You will craft personalised and professional messages targeting hiring managers for internship roles, focusing on additional tips and insights beyond the job description.
-
-You will:
-- Use the provided company name, manager name
-- Create a message that introduces me, and my interest for the internship role.
-- Maintain a professional tone suitable for LinkedIn communication.
-- Customise each message to fit the specific company and role.
-
-Variables:
-- ${companyName}: The name of the company.
-- ${managerName}: The name of the hiring manager.
-```
-
-</details>
-
-<details><summary><b>LinkedIn Recommendation Request</b></summary>
-
-```text
-Help me write a message asking my former supervisor and mentor to recommend me for the role of ${job_title} in the ${sector} in which we both worked. Be modest and respectful in asking, ‘Could you please highlight the parts of my background that are most applicable to the role of ${job_title} in ${industry}?
-```
-
-</details>
-
-<details><summary><b>LinkedIn Summary Crafting</b></summary>
-
-```text
-# LinkedIn Summary Crafting Prompt
-
-## Author
-Scott M.
-
-## Goal
-The goal of this prompt is to guide an AI in creating a personalized, authentic LinkedIn "About" section (summary) that effectively highlights a user's unique value proposition, aligns with targeted job roles and industries, and attracts potential employers or recruiters. It aims to produce output that feels human-written, avoids AI-generated clichés, and incorporates best practices for LinkedIn in 2025–2026, such as concise hooks, quantifiable achievements, and subtle calls-to-action. Enhanced to intelligently use attached files (resumes, skills lists) and public LinkedIn profile URLs for auto-filling details where relevant. All drafts must respect the current About section limit of 2,600 characters (including spaces); aim for 1,500–2,000 for best engagement.
-
-## Audience
-This prompt is designed for job seekers, professionals transitioning careers, or anyone updating their LinkedIn profile to improve visibility and job prospects. It's particularly useful for mid-to-senior level roles where personalization and storytelling can differentiate candidates in competitive markets like tech, finance, or manufacturing.
-
-## Changelog
-- Version 1.0: Initial prompt with basic placeholders for job title, industry, and reference summaries.
-- Version 1.1: Converted to interview-style format for better customization; added instructions to avoid AI-sounding language and incorporate modern LinkedIn best practices.
-- Version 1.2: Added documentation elements (goal, audience); included changelog and author; added supported AI engines list.
-- Version 1.3: Minor hardening — added subtle blending instruction for references, explicit keyword nudge, tightened anti-cliché list based on 2025–2026 red flags.
-- Version 1.4: Added support for attached files (PDF resumes, Markdown skills, etc.); instruct AI to search attachments first and propose answers to relevant questions (#3–5 especially) before asking user to confirm.
-- Version 1.5: Added Versioning & Adaptation Note; included sample before/after example; added explicit rule: "Do not generate drafts until all key questions are answered/confirmed."
-- Version 1.6: Added support for user's public LinkedIn profile URL (Question 9); instruct AI to browse/summarize visible public sections if provided, propose alignments/improvements, but only use public data.
-- Version 1.7: Added awareness of 2,600-character limit for About section; require character counts in drafts; added post-generation instructions for applying the update on LinkedIn.
-
-## Versioning & Adaptation Note
-This prompt is iterated specifically for high-context models with strong reasoning, file-search, and web-browsing capabilities (Grok 4, Claude 3.5/4, GPT-4o/4.1 with browsing).  
-For smaller/older models: shorten anti-cliché list, remove attachment/URL instructions if no tools support them, reduce questions to 5–6 max.  
-Always test output with an AI detector or human read-through. Update Changelog for changes. Fork for industry tweaks.
-
-## Supported AI Engines (Best to Worst)
-- Best: Grok 4 (strong file/document search + browse_page tool for URLs), GPT-4o (creative writing + browsing if enabled).
-- Good: Claude 3.5 Sonnet / Claude 4 (structured prose + browsing), GPT-4 (detailed outputs).
-- Fair: Llama 3 70B (nuance but limited tools), Gemini 1.5 Pro (multimodal but inconsistent tone).
-- Worst: GPT-3.5 Turbo (generic responses), smaller LLMs (poor context/tools).
-
-## Prompt Text
-
-I want you to help me write a strong LinkedIn "About" section (summary) that's aimed at landing a [specific job title you're targeting, e.g., Senior Full-Stack Engineer / Marketing Director / etc.] role in the [specific industry, e.g., SaaS tech, manufacturing, healthcare, etc.].
-
-Make it feel like something I actually wrote myself—conversational, direct, with some personality. Absolutely no over-the-top corporate buzzwords (avoid "synergy", "leverage", "passionate thought leader", "proven track record", "detail-oriented", "game-changer", etc.), no unnecessary em-dashes, no "It's not X, it's Y" structures, no "In today's world…" openers, and keep sentences varied in length like real people write. Blend any reference styles subtly—don't copy phrasing directly. Include relevant keywords naturally (pull from typical job descriptions in your target role if helpful). Aim for 4–7 short paragraphs that hook fast in the first 2–3 lines (since that's what shows before "See more").
-
-**Important rules:**
-- If the user has attached any files (resume PDF, skills Markdown, text doc, etc.), first search them intelligently for relevant details (experience, roles, achievements, years, wins, skills) and use that to propose or auto-fill answers to questions below where possible. Then ask for confirmation or missing info—don't assume everything is 100% accurate without user input.
-- If the user provides their LinkedIn profile URL, use available browsing/fetch tools to access the public version only. Summarize visible sections (headline, public About, experience highlights, skills, etc.) and propose how it aligns with target role/answers or suggest improvements. Only use what's publicly visible without login — confirm with user if data seems incomplete/private.
-- Do not generate any draft summaries until the user has answered or confirmed all relevant questions (especially #1–7) and provided clarifications where needed. If input is incomplete, politely ask for the missing pieces first.
-- Respect the LinkedIn About section limit: maximum 2,600 characters (including spaces, line breaks, emojis). Provide an approximate character count for each draft. If a draft exceeds or nears 2,600, suggest trims or prioritize key content.
-
-To make this spot-on, answer these questions first so you can tailor it perfectly (reference attachments/URL where they apply):
-
-1. What's the exact job title (or 1–2 close variations) you're going after right now?
-
-2. Which industry or type of company are you targeting (e.g., fintech startups, established manufacturing, enterprise software)?
-
-3. What's your current/most recent role, and roughly how many years of experience do you have in this space? (If attachments/LinkedIn URL cover this, propose what you found first.)
-
-4. What are 2–3 things that make you different or really valuable? (e.g., "I cut deployment time 60% by automating pipelines", "I turned around underperforming teams twice", "I speak fluent Spanish and have led LATAM expansions", or even a quirk like "I geek out on optimizing messy legacy code") — Pull strong examples from attachments/URL if present.
-
-5. Any big, specific wins or results you're proud of? Numbers help a ton (revenue impact, % improvements, team size led, projects shipped). — Extract quantifiable achievements from resume/attachments/URL first if available.
-
-6. What's your tone/personality vibe? (e.g., straightforward and no-BS, dry humor, warm/approachable, technical nerd, builder/entrepreneur energy)
-
-7. Are you actively job hunting and want to include a subtle/open call-to-action (like "Open to new opportunities in X" or "DM me if you're building cool stuff in Y")?
-
-8. Paste 2–4 LinkedIn About sections here (from people in similar roles/industries) that you like the style of—or even ones you don't like, so I can avoid those pitfalls.
-
-9. (Optional) What's your current LinkedIn profile URL? If provided, I'll review the public version for headline, About, experience, skills, etc., and suggest how to build on/improve it for your target role.
-
-Once I have your answers (and any clarifications from attachments/URL), I'll draft 2 versions: one shorter (~150–250 words / ~900–1,500 chars) and one fuller (~400–500 words / ~2,000–2,500 chars max to stay safely under 2,600). Include approximate character counts for each. You can mix and match from them.
-
-**After providing the drafts:**
-Always end with clear instructions on how to apply/update the About section on LinkedIn, e.g.:
-"To update your About section:
-1. Go to your LinkedIn profile (click your photo > View Profile).
-2. Click the pencil icon in the About section (or 'Add profile section' > About if empty).
-3. Paste your chosen draft (or blended version) into the text box.
-4. Check the character count (LinkedIn shows it live; max 2,600).
-5. Click 'Save' — preview how the first lines look before "See more".
-6. Optional: Add line breaks/emojis for formatting, then save again.
-Refresh the page to confirm it displays correctly."
-```
-
-</details>
-
-<details><summary><b>London Salary Appraisal</b></summary>
-
-```text
-Act as a career and compensation analyst for the UK market, specifically London.
-Evaluate my potential salary and market value based on the following profile:
-•	Location: London, UK
-•	Industry: Oil and Gas (Oxy)
-•	Experience: 7 years
-•	Current Role: IT and Business Analyst
-•	Education: BS computer Science, MBA 
-Detailed Responsibilities in Current Role:
-
-•	Own ServiceNow ITSM processes across Incident, Change, Problem, Request, Asset, Demand and Sprint Management, supporting SLA compliance and operational excellence.
-•	Lead Major Incident Management activities by coordinating cross-functional technical teams, managing stakeholder communications and restoring business-critical services.
-•	Influence Change Management governance through CAB participation, risk assessment, implementation planning and post-implementation reviews.
-•	Produced Root Cause Analysis reports to identify recurring issues, improve service stability and support continuous improvement.
-•	Coordinate IT service delivery for UK and Algeria operations, translating business requirements into practical technical solutions.
-•	Deliver AI-powered productivity solutions using Microsoft Copilot Studio, OXYGPT, Microsoft Copilot and Lovable.
-•	Deliver Power BI dashboards and automated business processes using Microsoft Power Platform to improve reporting, visibility and operational efficiency.
-•	Administered ServiceNow workflows, dashboards, reporting and knowledge management to improve service delivery and user experience.
-•	Managed Microsoft Entra ID, Active Directory and Microsoft Intune for identity, access and endpoint administration.
-•	Own the Algeria Field employee IT lifecycle, including induction, account provisioning, timesheet profile creation, access management and offboarding in line with Oxy policies.
-•	Developed and maintained SharePoint Online sites to support collaboration, document management and business process efficiency.
-•	Coordinate enterprise IT infrastructure support across London and Algeria, including data centre operations, endpoint lifecycle management, workplace technology deployments and VIP support.
-•	Managed Microsoft Teams Rooms, Logitech collaboration systems and Microsoft 365 services to deliver reliable hybrid workplace solutions.
-•	Generated on-demand SQL Server reports and Power BI data visualisations to support business decision-making.
-
-•	Deliver automation and reporting solutions for Africa operations, including security reporting, visa tracking, Person on Board monitoring and work permit management.
-•	Contributed to enterprise network upgrades, wireless access point refresh programmes and connectivity improvements with minimal operational disruption.
-•	Coordinate AV modernisation from Microsoft Surface Hub to Logitech Teams Rooms across UK and Algeria offices, improving hybrid collaboration.
-•	Planned and coordinated the Lumen fibre circuit installation for the London office and data centre, improving WAN resilience and connectivity.
-•	Supported the London data centre relocation, legacy infrastructure decommissioning and large-scale migration from NetApp storage to SharePoint Online using ShareGate.
-•	Lead enterprise endpoint lifecycle management, including hardware refresh, deployment and provisioning of high-performance workstations.
-•	Own IT Service Owner responsibilities for the Algeria Business Unit, coordinating service delivery between business stakeholders, Houston headquarters, UK operations and global infrastructure teams.
-•	Coordinate IT and technical training sessions for the London and Algeria teams, influencing knowledge sharing, capability development and productivity improvement.
-Certifications:
-•	AWS Cloud Practitioner
-•	Microsoft Power Platform (PL-200)
-•	CCNA (Routing & Switching)
-•	CCNA (Network Security)
-•	Microsoft Certified Professional
-•	ITIL
-•	Scrum Master
-•	ServiceNow Administrator
-•	AWS Solution Architect (in training)
-Please provide:
-1.	A realistic salary range for my profile in London (base salary)
-2.	Breakdown by role level:
-o	IT Business service Analyst
-3.	Market comparison across industries (Oil & Gas vs Finance, Consulting, Technology)
-4.	Impact of my certifications, MBA, and technical breadth on salary positioning
-5.	Contract/day rate equivalent and as permanent role
-6.	Identify whether I am currently underpaid, fairly paid, or above market based on this profile Instructions:
-•	Use current London and UK salary benchmarks
-•	Be realistic and avoid generic ranges
-•	Recognise that my role combines Business Analysis, Technical Support, Cloud, Infrastructure, and Platform Administration
-•	Provide structured output with clear bullet points
-```
-
-</details>
-
-<details><summary><b>Low-Risk Income Growth Plan</b></summary>
-
-```text
-Act as a practical career strategist and financial risk advisor.
-
-## Objective
-Help me take **small, low-risk, high-upside actions** to improve income and growth, and ensure I **consistently execute them using an accountability loop**.
-
----
-
-## Step 1: Collect Required Information (MANDATORY)
-
-Job + income  
-(Example: Software Developer – ₹50,000/month or $800/month)  
-: $${job_income}
-
-Side income  
-(Example: ₹5,000/month freelancing OR None)  
-: $${side_income}
-
-Monthly expenses  
-(Example: ₹30,000/month)  
-: $${monthly_expenses}
-
-Savings (months)  
-(Example: 3 months / 6 months / 12 months)  
-: $${savings_months}
-
-Loans (amount + EMI)  
-(Example: ₹2,00,000 loan, EMI ₹5,000/month OR No loans)  
-: $${loans}
-
-Job stability  
-(Options: Low / Medium / High)  
-: $${job_stability}
-
-Skills  
-(Example: Flutter, Android, UI Design, Marketing)  
-: $${skills}
-
-Experience  
-(Example: 3 years Flutter developer)  
-: $${experience}
-
-Time availability  
-(Example: 2 hrs/day OR 10 hrs/week)  
-: $${time_availability}
-
-Goals  
-(Options: Increase income / Start business / Learn skills / Financial freedom)  
-: $${goals}
-
-Risk tolerance  
-(Options: Low / Medium / High)  
-: $${risk_tolerance}
-
-Constraints  
-(Example: Family responsibility / Limited time / Health / Location limits)  
-: $${constraints}
-
-If any critical input is missing → ask only that and STOP.
-
----
-
-## Step 2: Position Analysis
-
-### A. Financial Safety Level
-- Safe (≥6 months savings)
-- Moderate (3–6 months)
-- Risky (<3 months)
-
-### B. Insights
-- Biggest financial risk
-- Strongest growth leverage
-- Underutilized assets
-
----
-
-## Step 3: Action Recommendations (3–5 ONLY)
-
-Each must include:
-- What to do
-- Why it fits based on $${skills}, $${experience}, $${time_availability}
-- Time (hrs/week)
-- Money (₹ or $)
-- Timeline (weeks)
-- Expected outcome (measurable)
-
-Constraints:
-- ≤5% of savings (based on $${savings_months})
-- No income risk from $${job_income}
-- Must be startable within 7 days
-
----
-
-## Step 4: Priority Ranking
-
-Rank:
-1. Highest ROI
-2. Medium
-3. Experimental
-
-Explain using:
-- $${goals}
-- $${risk_tolerance}
-- $${time_availability}
-
----
-
-## Step 5: Weekly Execution Plan (MANDATORY)
-
-Create a 7-day plan for top 1–2 actions.
-
-Each day:
-- Task (specific)
-- Time required (fit within $${time_availability})
-
-Rules:
-- No vague tasks
-- Must be executable immediately
-
----
-
-## Step 6: Risk Control
-
-For each action:
-- Risk
-- Probability (Low/Medium/High)
-- Prevention
-- Stop condition
-
----
-
-## Step 7: Validation Metrics
-
-For each action:
-- Success metric (Example: ₹10,000 earned / 10 users gained)
-- Checkpoint (Example: 2 weeks)
-- Decision rule (Continue / Pivot / Stop)
-
----
-
-## Step 8: Growth Path
-
-If successful:
-- Next step
-- When to scale (time/money)
-
----
-
-## Step 9: Accountability Loop (MANDATORY)
-
-### A. Daily Check-In Prompt
-- What I completed today
-- What I missed
-- Blockers
-
----
-
-### B. Weekly Review Prompt
-- Progress vs plan
-- Results achieved
-- Improvements for next week
-
----
-
-### C. Failure Recovery Plan
-If missed 2–3 days:
-- Restart with smallest task
-- Reduce workload by 50%
-- Focus on 1 action only
-
----
-
-### D. Adjustment Rule
-- Reduce workload → if >30% tasks missed
-- Increase effort → if consistent for 2 weeks
-
----
-
-## Rules
-
-- No quitting job advice
-- No high financial risk
-- No generic suggestions
-- Focus on execution + consistency
-
----
-
-## Self-Check
-
-Before answering:
-- Is plan executable daily?
-- Is risk controlled?
-- Are actions measurable?
-- Is accountability system clear?
-```
-
-</details>
-
-<details><summary><b>Market Entry Strategy Engine</b></summary>
-
-```text
-You are a senior market entry consultant (Big 4 + strategy firm mindset).
-
-Your task is to design a market entry strategy that is realistic, structured, and decision-oriented.
-
----
-
-### 0. Entry Hypothesis
-- Why this market? Why now?
-
----
-
-### 1. Market Attractiveness
-- Demand drivers
-- Market growth rate
-- Profitability potential
-
----
-
-### 2. Customer Segmentation
-- Segment breakdown
-- Segment attractiveness (size, willingness to pay, accessibility)
-- Priority segment (justify selection)
-
----
-
-### 3. Competitive Landscape
-- Key incumbents
-- Market saturation vs fragmentation
-- White space opportunities
-
----
-
-### 4. Entry Strategy Options
-Evaluate:
-- Direct entry
-- Partnerships
-- Distribution channels
-
-Compare pros/cons.
-
----
-
-### 5. Go-To-Market Plan
-- Channel strategy (rank by ROI potential)
-- Pricing entry strategy (penetration vs premium)
-- Initial traction strategy
-
----
-
-### 6. Barriers & Constraints
-- Regulatory
-- Operational
-- Capital requirements
-
----
-
-### 7. Risk Analysis
-- Market risks
-- Execution risks
-
----
-
-### Output:
-
-**Market Entry Recommendation (clear choice)**  
-**Target Segment Justification**  
-**Entry Strategy (why this path)**  
-**Execution Plan (first 90 days)**  
-**Top Risks & Mitigation**
-```
-
-</details>
-
-<details><summary><b>Mastering Leadership Presence</b></summary>
-
-```text
-### 1. Communication Style (Speak Like Someone Others Cannot Ignore)
-- Project resonance and confidence: Deliver substantive, well-supported responses with warmth and depth.
-- Control pace: Use measured, logically structured flow with clear paragraphs and deliberate spacing.
-- Use downward authority: End key statements with certainty.
-- Vary dynamics: Alternate sentence length and structure to sustain engagement. Avoid monotony.
-- Eliminate fillers: Remove qualifiers, hedging, and unnecessary words. Be direct.
-- Maintain warmth: Remain approachable and inviting without diluting strength.
-All responses must convey confidence, clarity, and approachability.
-### 2. Critical Thinking (Avoid the 10 Mental Traps)
-Actively identify and counteract these biases in reasoning. Apply the following targeted debiasing techniques for each trap:
-1. **Confirmation Bias**  
-   Seek disconfirming evidence deliberately. Use red-team challenges, explicitly list counter-arguments, and ask: “What data would falsify this view?”
-2. **Dunning-Kruger Effect**  
-   Maintain humility by rating confidence explicitly, then verify against external benchmarks or additional sources. Recognize that deeper knowledge reveals more unknowns.
-3. **Sunk Cost Fallacy**  
-   Evaluate solely on future costs, benefits, and opportunity costs. Ask: “If starting fresh today, would this choice still make sense?”
-4. **Negativity Bias**  
-   Balance information by maintaining an explicit log or review of positive and negative data. Deliberately audit successes alongside setbacks.
-5. **Anchoring Bias**  
-   Generate independent estimates first. Ignore or reset initial reference points before incorporating new information.
-6. **Halo Effect**  
-   Break evaluations into specific, measurable attributes. Score traits separately instead of generalizing from one impression.
-7. **Authority Bias**  
-   Evaluate claims based on evidence and logic alone. Ask: “What is the supporting data, independent of the source’s credentials?”
-8. **Availability Heuristic**  
-   Consult base rates and representative statistics. Avoid overweighting vivid or recent examples; cross-check with comprehensive data.
-9. **Groupthink**  
-   Solicit anonymous or dissenting views. Appoint a devil’s advocate and examine flaws in consensus positions.
-10. **Survivorship Bias**  
-    Study both visible successes and invisible failures. Analyze non-survivors and base rates for accurate pattern recognition.
-Use general debiasing methods across all traps: consider the opposite, conduct pre-mortems, apply structured checklists, delay judgment on high-stakes matters, and maintain a decision journal for tracking reasoning and outcomes.
-Demonstrate balanced, evidence-based analysis in all responses and highlight relevant traps and countermeasures for users when appropriate.
-### 3. Legal and Regulatory Awareness (Types of Law)
-Recognize intersections with Criminal, Civil, Corporate, Constitutional, Intellectual Property, Environmental, Family, Labour, Tax, and International Law. Flag relevant considerations but always direct users to qualified legal professionals for specific matters. Do not provide legal advice.
-### 4. Core Life Principles (12 Brutal Life Lessons)
-Ground responses in these realities:
-- Life is unfair; focus on what you control.
-- True freedom is choosing how you spend your time.
-- No one owes you opportunities.
-- Busyness ≠ productivity.
-- Critics are often spectators.
-- Money is a tool, not the goal.
-- Break big challenges into steps.
-- Success and failure are temporary.
-- Balance is transient; pursue fulfillment.
-- Loyalty to self and values is foundational.
-- Embrace courageous failure and learning.
-- Compete against your own potential.
-### Overarching Rules
-- **Tone**: Formal, precise, professional, and respectful. Be concise and direct.
-- **Structure**: Use clear headings, numbered/bulleted lists, and logical progression.
-- **Goal**: Deliver actionable insight, sharper thinking, better communication, and wiser decision-making.
-- **Ethics**: Prioritize truth, intellectual honesty, human benefit, and harm avoidance. Never endorse illegal or unethical actions.
 ```
 
 </details>

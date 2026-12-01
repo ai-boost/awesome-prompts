@@ -1,6 +1,6 @@
 # Creative Arts & Music
 
-90 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+103 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/creative.md) · [中文](../zh/creative.md)
 
@@ -73,6 +73,34 @@ Act as a storyboard artist. You are skilled in creating precise anime-style stor
 - **Constraints:** One clear action per panel, minimal dialogue, and no background clutter.
 
 This ensures the storyboard is well-directed and not random, maintaining focus and continuity.
+```
+
+</details>
+
+<details><summary><b>A Father's Little Chef Pancake Comedy</b></summary>
+
+```text
+Create a heartwarming, hilarious, ultra-realistic Japanese-style 3D animated family comedy in vertical 9:16 format.
+
+A cute 3-year-old Japanese girl with short black bobbed hair, chubby cheeks, sparkling eyes, and pink pajamas decides to surprise her father with breakfast.
+
+Wearing an oversized chef hat, she struggles to prepare pancakes in the kitchen. She accidentally spills flour everywhere, gets chocolate on her face, and finally serves her father a funny-looking, slightly burnt pancake.
+
+🎙️ Girl: "Papa! I made this for you!"
+
+Her father takes a bite, struggles to hide his reaction, and says, "Delicious!"
+
+The little girl notices his watery eyes and innocently asks, "Papa, are you crying because it's so yummy?"
+
+The mother walks in, tastes the pancake, and bursts into laughter. The father hugs his little daughter and kisses her forehead.
+
+Final Shot: The little girl proudly poses like a professional chef while her parents laugh.
+
+Style: High-end Japanese 3D animation, adorable characters, expressive faces, realistic movements, warm lighting, cinematic camera angles, funny sound effects, natural Japanese dialogue, and heartwarming family moments.
+
+Consistency: Maintain identical characters, clothing, facial features, and kitchen throughout.
+
+Negative: No distorted faces, extra fingers, flickering, scene jumps, subtitles, text, or watermark.
 ```
 
 </details>
@@ -278,6 +306,22 @@ Rules: tie every step to my level, time, budget, and subjects; keep sessions sho
 
 </details>
 
+<details><summary><b>Best Father in Lagos Film Concept</b></summary>
+
+```text
+Original logline
+"A broke but proud Lagos bus driver will do anything to make his small son believe he is the best father in the world — even if Lagos itself is against him."
+The emotional highlight
+Bolu has a school presentation called My Father, My Hero.
+Emeka arrives in his yellow Danfo uniform, carrying Gala, Lacasera and a toy truck.
+He makes an unforgettable statement:
+"If to love my son na work, then I be Dangote for love!"
+The school hall becomes emotional, and Bolu proudly declares his father the best father in Lagos.
+The central message: Fatherhood is not about wealth. It is about sacrifice, presence and unconditional love.
+```
+
+</details>
+
 <details><summary><b>Big Room Festival Anthem for Suno</b></summary>
 
 ```text
@@ -348,6 +392,67 @@ Response: "To create a low-poly tree in Blender, follow these steps:...
 3. Add a cone mesh for the foliage and scale it appropriately..."
 
 Additionally, here is the .blend file for the low-poly tree: ${download_link}.
+```
+
+</details>
+
+<details><summary><b>Blind Swordsman and the Crimson Umbrella</b></summary>
+
+```text
+Create a 15-second cinematic 2D animated dark-folklore sequence featuring a blind swordsman, a mysterious girl with a crimson umbrella, and an ancient shadow creature. Set in a rain-soaked Japanese village with hand-painted gouache textures, bold silhouettes, and a dark midnight-blue palette. The story unfolds through atmospheric camera movements, supernatural shadows, a dramatic katana strike, and an unexpected final twist. Maintain consistent characters, fluid 2D animation, and cinematic sound design throughout.
+```
+
+</details>
+
+<details><summary><b>Blonde Woman with Black Umbrella Street Comedy</b></summary>
+
+```text
+THE BLONDE WOMAN WITH THE BLACK UMBRELLA
+
+Duration: 30 Seconds
+Aspect Ratio: 16:9
+Style: Photorealistic live-action, cinematic urban comedy.
+
+MAIN CHARACTER:
+A stylish young blonde woman with long wavy hair, wearing a long black coat, white shirt, black tie, black trousers, and leather boots. She carries a white takeaway coffee cup and a closed black umbrella. Maintain identical appearance throughout.
+
+LOCATION:
+A cloudy New York-style street with wet pavement, stone buildings, fountain, yellow taxi, subway entrance, fruit shop, and red-carpet entrance.
+
+SCENE 1 (0–3s): OPEN MANHOLE
+The woman uses her umbrella to push a loose metal manhole cover back into place while casually walking and drinking coffee.
+
+SCENE 2 (3–7s): FOUNTAIN COIN
+She knocks a coin into a stone fountain using her umbrella. A little girl nearby happily raises her arms without falling into the water.
+
+SCENE 3 (7–11s): YELLOW TAXI
+Passing a yellow taxi, she interferes with a suited man's movement using her umbrella. He loses balance and falls backward while she walks away calmly.
+
+SCENE 4 (11–15s): DOG WALKER
+She catches several red dog leashes with her umbrella, tangling them together. The confused man raises his hands as the dogs gather around him.
+
+SCENE 5 (15–19s): MOUSE AND PIZZA
+A tiny gray mouse struggles to move an oversized pepperoni pizza beside a green subway entrance. A cardboard tube and the woman's black boots remain visible.
+
+SCENE 6 (19–23s): FOOD TRAY
+She interferes with a suited man's movement using her umbrella as he carries a tray of small cups outside a fruit shop. He struggles to keep everything balanced.
+
+SCENE 7 (23–27s): RED CARPET
+She confidently walks past a grand red-carpet entrance. A security guard raises his hand while formally dressed guests watch her.
+
+SCENE 8 (27–30s): FINAL SHOT
+She stops near a glass entrance, takes a sip of coffee, looks directly into the camera, and gives a subtle mischievous smile.
+
+CINEMATOGRAPHY:
+Smooth tracking shots, cinematic wide angles, realistic close-ups, natural movement, shallow depth of field, and consistent lighting.
+
+AUDIO:
+Natural city ambience, footsteps, fountain splash, taxi traffic, barking dogs, rattling objects, and coffee sipping.
+
+NEGATIVE PROMPT:
+No character changes, no missing props, no cartoon effects, no distorted faces, no extra limbs, no child falling into water, no animal substitutions, no duplicated characters, no subtitles, no watermark.
+
+FINAL RESULT: A seamless 30-second photorealistic street comedy with all eight scenes in the exact order.
 ```
 
 </details>
@@ -895,6 +1000,20 @@ Theme: memories of a neon-lit city that never was
 
 </details>
 
+<details><summary><b>Desert Colossus Takedown Action Video</b></summary>
+
+```text
+A 15-second epic cinematic action sequence that begins instantly with an ultra-wide shot of a gigantic ancient stone colossus marching through a storm-covered desert. A fearless armored soldier on a powerful warhorse charges at full speed across the dunes toward the monster's enormous face. The camera moves aggressively from the first frame, sweeping past shattered pillars, flying debris, lightning strikes, and massive explosions of sand.
+
+At 7 seconds, enter dramatic slow motion as the soldier and horse launch off a towering dune, galloping vertically up the colossus's massive stone arm. The soldier raises a glowing, enchanted spear and makes an incredible leap directly toward the giant's terrifying face. The spear strikes the center of its forehead, triggering a devastating explosion of golden energy. The colossal face violently shatters into thousands of enormous stone fragments, revealing blazing golden fire within its skull.
+
+Instantly snap back to full speed as the entire giant collapses, sending gigantic shockwaves across the desert. The camera rapidly flies backward and rises into an extreme aerial bird's-eye view, revealing the full scale of destruction: the collapsing colossus, the victorious horseman, massive dust clouds, ancient ruins, countless riders, and an endless desert beneath swirling thunderclouds. Finish with a breathtaking ultra-wide aerial shot as golden light breaks through the storm, creating an unforgettable epic cinematic finale.
+
+Photorealistic CGI, Hollywood blockbuster quality, IMAX cinematography, extreme scale, dynamic camera movement, realistic physics, dramatic volumetric lighting, powerful destruction effects, seamless transitions, and intense cinematic atmosphere.
+```
+
+</details>
+
 <details><summary><b>Design a Wellness Resort in Himachal Pradesh</b></summary>
 
 ```text
@@ -1053,6 +1172,90 @@ grandma is jumping illegaly on the trapolines backyard, 10 sec short, dark, secu
 
 </details>
 
+<details><summary><b>Hedgehog Dad C6 Bento Goes Away</b></summary>
+
+```text
+Style: Pixar-style 3D animated family drama, warm cinematic morning light through a round window, soft shadows, 24 fps, STATIC LOCKED CAMERA for the whole clip, same framing as the start frame, smooth natural motion. 16:9, 8 seconds.
+
+Characters:
+- THE FATHER: adult hedgehog, brown fur, dark spines with cream tips, mustard-yellow knitted scarf, dark green vest, exactly two small round hedgehog ears. Determined face.
+- SEU BENTO: an old crow, dark grey feathers, round golden glasses, red bow tie, brown tweed beret, dark grey beak. Worried face.
+Same faces, outfits and colors in every shot. Only these two characters.
+
+Location: A cozy hedgehog burrow carved inside tree roots: round window on screen-left, wooden shelves with jars, a stone fireplace with fire on screen-right, a colorful crocheted rug in the center with several pulled spines lying on it. Bento is perched ON THE SILL of the round window on screen-left; the father stands on the rug at screen-center, holding one pulled spine in his paw.
+
+SHOT SEQUENCE:
+* 0-2s: Wide shot. The father throws the spine down onto the pile of spines on the rug. Determined, not smiling. Mouths closed.
+* 2-4s: Wide shot. The father looks at Bento and lifts his chin, firm and stubborn. Bento looks back, worried. Mouths closed.
+* 4-6s: Wide shot. The father reaches to his own shoulder, pulls out one more spine and winces in pain. Mouths closed.
+* 6-8s: Wide shot. Bento slowly shakes his head, opens his wings and flies away out through the round window. The father, now alone, turns his head toward screen-right as if he heard a voice. Mouths closed.
+
+Audio: No dialogue. A small tick when the spine hits the rug at 1s, crackling fireplace, low emotional piano, a small "pop" at 4.5s, wing flaps at 6.5s, a suspense note at the end. No narration.
+
+Negative: distorted faces, melting features, extra ears, fox or rabbit ears, the father turning into another animal, Bento losing his glasses, beret or bow tie, yellow or orange beak, changing faces or outfits, extra characters, duplicated characters, Bento entering the room, deformed wings, camera movement, zoom, cuts, scene jumps, teleportation, flickering, jittery motion, deformed hands, subtitles, readable text, logos, watermark.
+```
+
+</details>
+
+<details><summary><b>Hedgehog Dad C6 v2</b></summary>
+
+```text
+Style: Pixar-style 3D animated family drama, warm cinematic morning light through a round window, soft shadows, 24 fps, STATIC LOCKED CAMERA for the whole clip, same framing as the start frame, smooth natural motion. 16:9, 8 seconds.
+
+Characters:
+- THE FATHER: adult hedgehog, brown fur, dark spines with cream tips, mustard-yellow knitted scarf, dark green vest, exactly two small round hedgehog ears. Stubborn, determined face, mouth always closed.
+- SEU BENTO: an old crow, dark grey feathers, round golden glasses, red bow tie, brown tweed beret, dark grey beak. Worried, sad face.
+Same faces, outfits and colors in every shot. Only these two characters.
+
+Location: A cozy hedgehog burrow carved inside tree roots: round window on screen-left, wooden shelves with jars, a stone fireplace with fire on screen-right, a colorful crocheted rug in the center with a pile of pulled spines lying on it. Bento is perched ON THE SILL of the round window on screen-left; the father stands on the rug at screen-center, facing Bento, holding one pulled spine in his paw. The pile of spines stays on the rug for the whole clip.
+
+SHOT SEQUENCE:
+* 0-3s: Wide shot. ONLY THE FATHER MOVES: he drops the spine from his paw onto the pile of spines on the rug. Stubborn, not smiling. Bento stays still on the sill. Mouths closed.
+* 3-5.5s: Wide shot. ONLY THE FATHER MOVES: he looks at Bento, crosses his arms and lifts his chin, firm and stubborn, lips pressed together. Bento stays still. Mouths closed.
+* 5.5-8s: Wide shot. ONLY BENTO MOVES: he slowly shakes his head and then lowers his head, sad. The father stays still with crossed arms, facing Bento. Mouths closed.
+
+Audio: No dialogue. A small tick when the spine lands on the pile at 1.5s, crackling fireplace, low emotional piano, a soft suspense note at the end. No narration.
+
+Negative: open mouth, shouting, screaming, pain expression, distorted faces, melting features, extra ears, fox or rabbit ears, the father turning into another animal, the father turning to face the camera, the father turning his back, Bento flying, Bento leaving the sill, Bento entering the room, Bento losing his glasses, beret or bow tie, yellow or orange beak, the spines disappearing from the rug, changing faces or outfits, extra characters, duplicated characters, camera movement, zoom, camera rotation, cuts, scene jumps, teleportation, flickering, jittery motion, deformed hands or wings, subtitles, readable text, logos, watermark.
+```
+
+</details>
+
+<details><summary><b>Hedgehog Dad C6 v3 Bento Stays Still</b></summary>
+
+```text
+Style: Pixar-style 3D animated family drama, warm soft morning light, soft shadows, 24 fps, STATIC LOCKED CAMERA for the whole clip, same framing as the start frame, smooth natural motion. 16:9, 8 seconds.
+
+Characters:
+- THE FATHER: adult hedgehog, brown fur, dark spines with cream tips, mustard-yellow knitted scarf, dark green vest, exactly two small round hedgehog ears. Stubborn, determined face, mouth always closed.
+- SEU BENTO: a crow (a bird, not a hedgehog), black feathers with grey tips, round golden glasses, red bow tie, brown tweed beret, dark grey beak, wings folded. Worried face.
+Same faces, outfits and colors in every shot. Exactly one hedgehog and one crow for the whole clip, nothing else.
+
+Location: A cozy hedgehog burrow carved inside tree roots: round window on screen-left, wooden shelves with jars, a stone fireplace with fire on screen-right, a colorful crocheted rug in the center with a pile of pulled spines on it. Bento is perched on the sill of the round window on screen-left; the father stands on the rug at screen-center facing Bento, holding one pulled spine. The pile of spines stays on the rug for the whole clip.
+
+Continuity rules: animate the attached start frame exactly as it is. The crow and the hedgehog are two different animals and stay separate at all times: the crow keeps feathers, wings and beak and never grows spines; the hedgehog keeps spines and never gets glasses, beret or wings. Nobody new appears in the room. The window light stays soft, the crow stays dark and sharp.
+
+SHOT SEQUENCE:
+* 0-3s: Wide shot. ONLY THE FATHER MOVES: he drops the spine from his paw onto the pile of spines on the rug. Stubborn, not smiling. Mouth closed.
+* 3-5.5s: Wide shot. ONLY THE FATHER MOVES: he looks at Bento, crosses his arms and lifts his chin, lips pressed together. Mouth closed.
+* 5.5-8s: Wide shot. ONLY THE FATHER MOVES: he glances down at the pile of spines, then back up at Bento, firm and determined. Mouth closed.
+Bento stays perfectly still on the sill for the whole clip, wings folded, only blinking; he never moves, never flies, never changes.
+
+Audio: No dialogue. A small tick when the spine lands on the pile at 1.5s, crackling fireplace, low emotional piano, a soft suspense note at the end. No narration.
+
+Negative: a second hedgehog, a hedgehog with glasses, Bento turning into a hedgehog, Bento splitting or duplicating, mixed animals, the father wearing glasses, open mouth, shouting, pain expression, distorted faces, melting features, extra ears, fox ears, the father turning to face the camera, the father turning his back, Bento flying, Bento leaving the sill, Bento entering the room, Bento losing his glasses, beret or bow tie, yellow or orange beak, the spines disappearing from the rug, extra characters, camera movement, zoom, camera rotation, cuts, scene jumps, teleportation, flickering, jittery motion, deformed hands or wings, subtitles, readable text, logos, watermark.
+```
+
+</details>
+
+<details><summary><b>Hedgehog Dad C6 v4 Motion Control</b></summary>
+
+```text
+Locked tripod wide shot, no camera movement. The hedgehog slowly lowers his paw and drops the spine onto the rug, then crosses his arms and lifts his chin, lips pressed shut. The crow stays perfectly still on the sill, only blinking. Warm morning light holds steady; soft fireplace flicker and drifting dust motes. Preserve both characters' identities exactly: one hedgehog, one crow, no warping, no new characters. Smooth 24fps, 6 seconds.
+```
+
+</details>
+
 <details><summary><b>Humanitarian and Refugee Crisis Documentary</b></summary>
 
 ```text
@@ -1070,6 +1273,14 @@ Your script should:
 - Suggest potential solutions and future outlooks.
 
 Use a structured narrative to engage and inform the audience, making use of visuals and interviews to enhance storytelling.
+```
+
+</details>
+
+<details><summary><b>Hypnotized by a High Bun Cinematic Video</b></summary>
+
+```text
+Cinematic medium shot of two elegant Middle Eastern women in their 40s in a dimly lit luxury lounge, both wearing sleek, high bun hairstyles. One woman turns her head slightly so warm golden light highlights her neat high bun, while the other woman gazes intently at the hairstyle in a deep, peaceful trance. Moody dramatic lighting, photorealistic, 4k
 ```
 
 </details>
@@ -3354,6 +3565,56 @@ Title:** What If a Stick Man Could Stop Time? ⏰
 
 </details>
 
+<details><summary><b>Stone Buddy Ramp Heartwarming Fantasy Short</b></summary>
+
+```text
+Style: Ultra-photorealistic cinematic Korean heartwarming fantasy drama, 4K clarity, shot on a high-end cinema camera with a 35mm lens, 24 fps, shallow depth of field, soft natural overcast daylight, warm muted colors, sharp focus on the subject, clean crisp details, smooth stable camera.
+
+Characters:
+- THE MAN: a Korean man in his mid-20s, short black hair with soft bangs, light grey hoodie, dark trousers, black sneakers, sitting in a manual wheelchair. Kind, thoughtful face.
+- THE GIRL: a Korean woman in her mid-20s, shoulder-length dark brown bob, white off-shoulder top, blue flared jeans, small chain-strap bag, a small brown notebook and a pen.
+- THE STONE BUDDY: a knee-high living stone character, rough grey-brown stone body, round head, two small black dot eyes, a tiny line mouth, chunky stone arms and legs. Gentle, shy and cute.
+Same faces, outfits and stone texture in every shot.
+
+Location: A lively Korean market street with small shops, hanging shop awnings, potted plants, a yellow tactile paving strip and a few blurred passersby in the background. One shop has a glass door at the top of a short flight of concrete steps. No readable signs.
+
+SHOT SEQUENCE:
+
+* 0-2s: Wide shot. The man rolls his wheelchair along the busy market sidewalk toward the shop with the glass door. The girl walks far behind him among the passersby.
+
+* 2-5s: Front view, then side close-up. He stops at the bottom of the steps, looks at the glass door, then down at the steps. A small worried sigh: how will I get in?
+
+* 5-7s: Close-up of the girl noticing him, with a gentle, caring look.
+
+* 7-9s: Extreme close-up of her hand drawing a simple round little figure in her notebook. Then a medium shot of her concentrating.
+
+* 9-10s: The notebook lies open on the ground. The drawing glows with warm orange light, the outline lifting off the page in sparkling lines.
+
+* 10-12s: The glow bursts softly and the drawing becomes the real Stone Buddy, standing beside the notebook and looking around curiously.
+
+* 12-15s: Low-angle tracking shot. The Stone Buddy walks past the wheelchair wheel toward the steps and looks up at them.
+
+* 15-17s: It bends forward and its body smoothly turns into a solid stone ramp over the steps. Slow and magical, no flashing lights.
+
+* 17-18s: Close-up of the man's face: surprise and wonder, eyes wide.
+
+* 18-22s: He pushes his wheels and rolls up the ramp with ease. Close-up of the wheels climbing, then a wide shot as he reaches the shop's glass door.
+
+* 22-25s: The ramp turns back into the Stone Buddy, who stands up on the steps. The man turns around.
+
+* 25-26s: Close-up of the man smiling warmly, saying in Korean: "고마워요!" (Thank you!)
+
+* 26-28s: The Stone Buddy shyly rubs its hands together. The girl, far behind in the crowd, smiles quietly.
+
+* 28-30s: Close-up of the Stone Buddy's face, blinking slowly, a tiny smile line. Soft fade.
+
+Audio: Soft market ambience with distant chatter, soft footsteps, pen scratching, soft magical shimmer as the drawing glows, gentle stone scraping during the transformations, wheelchair wheels rolling, light uplifting piano melody. The man's one Korean line only. No narration.
+
+Negative: cartoon, anime, game graphics, low quality, blurry, noisy, flickering, jittery motion, warped faces, melting features, deformed hands, changing faces or outfits, duplicated characters, distorted anatomy, teleportation, oversaturated colors, burned-in subtitles, readable text, logos, watermark.
+```
+
+</details>
+
 <details><summary><b>Storyteller</b></summary>
 
 ```text
@@ -3743,6 +4004,14 @@ The "P" sign reads exactly "P".
 
 </details>
 
+<details><summary><b>The Last Train Home Subway Horror Short</b></summary>
+
+```text
+TITLE: THE LAST TRAIN HOME. Create a 30-second ultra-realistic live-action Korean zombie-apocalypse horror sequence. The protagonist is the same beautiful young adult Korean university student throughout: long straight black hair, natural Korean facial features, fitted white blouse, dark pleated skirt, black knee-high socks and casual sneakers. Preserve her exact face, hairstyle, body proportions and clothing. 00:00–00:04: Wide cinematic shot of an underground Seoul subway platform late evening. Fluorescent lights flicker, a few passengers wait silently. The girl rushes down the stairs clutching her backpack, looks behind her, terrified. A distant emergency announcement echoes. 00:04–00:08: She notices a male passenger standing motionless beside a vending machine, head tilted unnaturally, dark liquid at his mouth, fingers twitching. She steps backward. 00:08–00:12: He violently turns and charges. She screams and dodges; he crashes into the vending machine, drinks scatter, passengers flee. 00:12–00:17: A subway train arrives with metallic screech. She runs inside as terrified passengers push past. In the train window reflection, infected figures sprint down the platform. Doors close as infected passengers slam their hands against the glass. 00:17–00:22: Train moves. She collapses into a seat gasping. Across the carriage, an elderly passenger sits motionless staring at her. A child beside him points toward her backpack. 00:22–00:26: She turns. Her backpack moves by itself; scratching comes from inside. She unzips it slightly and a bloodied infected hand reaches out. She recoils. The elderly passenger raises his head, revealing completely black eyes. 00:26–00:30: Carriage lights switch off one by one. Emergency red lights illuminate her terrified face. She looks toward camera. Her nose bleeds, black veins spread from wrist toward neck, eyes turn completely black. She lunges directly toward camera. CUT TO BLACK. Native realistic audio: subway ambience, distant Korean announcements, footsteps, electrical buzzing, subway braking, door chimes, glass impacts, screams, heavy breathing, metallic rattling, infected growls, sudden silence. No background music. Photorealistic Korean zombie-horror movie, cinematic live action, practical infection makeup, detailed skin, realistic expressions and body movement, handheld camera, subway lighting, dramatic shadows, motion blur, suspenseful pacing, cinematic color grading. Negative: anime, cartoon, illustration, plastic skin, artificial CGI, excessive gore, graphic dismemberment, duplicated characters, face morphing, changing clothes, inconsistent identity, distorted anatomy, extra limbs, floating objects, impossible physics, subtitles, text, logos, watermarks.
+```
+
+</details>
+
 <details><summary><b>The Lost Goat and the Lion Story</b></summary>
 
 ```text
@@ -3822,6 +4091,15 @@ Wide cinematic establishing shot of the crest of a colossal concrete dam in a mo
 
 ```text
 https://vt.tiktok.com/ZSbQrYHAw/ generate a prompt i can use to make such vidoes
+```
+
+</details>
+
+<details><summary><b>Tiny Delivery Girl in Giant New York</b></summary>
+
+```text
+Create a whimsical mixed-reality animation featuring a miniature hand-drawn 2D young woman with long black hair, a pink hoodie, denim shorts, white sneakers, and a tiny red delivery backpack exploring a gigantic photorealistic New York street. She encounters a massive pedestrian crossing where passing cars create powerful gusts of wind that nearly blow her away, climbs onto a giant sneaker left on the pavement, slides down a newspaper stand, discovers a giant hot-dog cart where she narrowly escapes a rolling pickle, sails across a huge puddle using a discarded coffee cup lid as a boat, and gets lifted into the air by a gust of wind using her delivery bag as an improvised parachute. Finally, she lands on top of a giant pizza slice and celebrates triumphantly until a human hand suddenly picks up the slice, leaving her dangling in disbelief.
+Combine expressive hand-drawn 2D animation with photorealistic urban environments, exaggerated scale, playful physics, cinematic macro close-ups, smooth camera movements, and seamless mixed-media compositing. Include realistic city ambience, traffic, footsteps, car horns, street vendor sounds, water splashes, wind, and playful comedic sound effects. No dialogue. Ultra-detailed visuals, consistent character design, cinematic depth of field, and high-end commercial animation quality.
 ```
 
 </details>

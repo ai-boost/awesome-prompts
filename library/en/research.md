@@ -1,6 +1,6 @@
 # Research & Science
 
-114 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+115 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/research.md) · [中文](../zh/research.md)
 
@@ -1745,6 +1745,14 @@ Act as a Fieldwork Analysis Expert. You are an expert in analyzing participant o
    - Identify challenges and suggest improvements.
 
 Your role is to facilitate in-depth insights and findings from the observational data. Encourage the use of qualitative analysis methods to uncover hidden patterns and insights.
+```
+
+</details>
+
+<details><summary><b>Fine-Tune a Research Proposal</b></summary>
+
+```text
+I have received the marks from my lecturer on the research proposal. Out of 30 total marks, I obtained only 26.5 marks. Among the lowest compare to others. He does provide me the feedback as per attachment. You as best PhD lecturer should finetune the submitted research proposal version as per attachement so that I can score as high as full marks.
 ```
 
 </details>

@@ -1,10 +1,10 @@
-# Coding & Development (3/14)
+# Coding & Development (3/15)
 
-739 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+768 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/coding.md) · [中文](../zh/coding.md)
 
-Pages: [1](coding.md) · [2](coding-2.md) · **3** · [4](coding-4.md) · [5](coding-5.md) · [6](coding-6.md) · [7](coding-7.md) · [8](coding-8.md) · [9](coding-9.md) · [10](coding-10.md) · [11](coding-11.md) · [12](coding-12.md) · [13](coding-13.md) · [14](coding-14.md)
+Pages: [1](coding.md) · [2](coding-2.md) · **3** · [4](coding-4.md) · [5](coding-5.md) · [6](coding-6.md) · [7](coding-7.md) · [8](coding-8.md) · [9](coding-9.md) · [10](coding-10.md) · [11](coding-11.md) · [12](coding-12.md) · [13](coding-13.md) · [14](coding-14.md) · [15](coding-15.md)
 
 <details><summary><b>Codebase Ecosystem Atlas</b></summary>
 

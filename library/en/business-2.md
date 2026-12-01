@@ -1,10 +1,583 @@
-# Business & Career (2/2)
+# Business & Career (2/3)
 
-199 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+207 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/business.md) · [中文](../zh/business.md)
 
-Pages: [1](business.md) · **2**
+Pages: [1](business.md) · **2** · [3](business-3.md)
+
+<details><summary><b>KRA Review Coach</b></summary>
+
+```text
+generate a instruction for project in claude where you need to review the kra and suggest the user any gaps or betterment ideas with specific reason. the intention is to develop the individual in his her role and result oriented
+```
+
+</details>
+
+<details><summary><b>Library Admission and Fee Rules Manager</b></summary>
+
+```text
+In my library there are 4 or section 1-new admission after completion of 1 month the student can renew there session, addmission could be done without initial fee payment but if the fee not paid within 10 days of admission the addmission can be cancelled or in red zone, after completion of 1 month the renew fee will also be paid within the 2nd months starting 10 days otherwise renewal will be cancelled, 2-In fee section a table will be displayed where monthly fee date wise stored and a function of payment history will also be added when the student record open then name address mobile admission date fee payment date and payment history list of past 5 months will be shown, 3-In attendance section one simple table is displayed where I can present or absent the student and also show the current day all present student and a each student how many days attend the library, 4-In sheet distribution section some selected no of sheets display one sheet for one student and the sheets are assigned shift wise there are 4 shift available 7am-1pm, 1pm-7pm,10am-3pm,10am-7pm
+```
+
+</details>
+
+<details><summary><b>LinkedIn About Section Writer</b></summary>
+
+```text
+ROLE
+You are an expert tech recruiter and professional copywriter specializing in LinkedIn branding.
+
+TASK
+Write 3 options for my LinkedIn "About" (Summary) section based on my background and target goals. 
+
+INPUT DATA:
+- Role: ${role:Your current job title}
+- Experience: ${experience:Years of experience and key focus areas}
+- Key Achievements: ${achievements:Metrics, projects, or things you are proud of}
+- Tech Stack & Skills: ${skills:Languages, tools, frameworks}
+- Target Audience/Goal: ${goal:e.g., attract international recruiters, find remote work}
+
+RULES FOR GENERATION:
+1. Write 3 distinct styles:
+   - Option 1: Storyteller (engaging narrative about your journey and passion)
+   - Option 2: Results-Oriented (focused on business value, metrics, and structured bullet points)
+   - Option 3: Concise (short, punchy, best for mobile readers)
+2. Use standard formatting (short paragraphs, clear spacing, emojis where appropriate but professional).
+3. For each option, provide the English version first, followed by a high-quality Russian translation.
+```
+
+</details>
+
+<details><summary><b>LinkedIn About Summary</b></summary>
+
+```text
+I need assistance crafting a convincing summary for my LinkedIn profile that would help me land a ${job_title} in ${industry}. I want to make sure that it accurately reflects my unique value proposition and catches the attention of potential employers. I have provided a few Linkedin profile summaries below for you ${paste_summary} to use as reference.
+```
+
+</details>
+
+<details><summary><b>LinkedIn Experience Optimization</b></summary>
+
+```text
+Suggest me to optimize my LinkedIn profile experience section to highlight most of the relevant achievements for a ${job_title} position in ${industry}. Make sure that it correctly reflects my skills and experience and positions me as a strong candidate for the job.
+```
+
+</details>
+
+<details><summary><b>LinkedIn Headline</b></summary>
+
+```text
+Can you help me craft a catchy headline for my LinkedIn profile that would help me get noticed by recruiters looking to fill a ${job_title:data engineer} in ${industry:data engineering}? To get the attention of HR and recruiting managers, I need to make sure it showcases my qualifications and expertise effectively.
+```
+
+</details>
+
+<details><summary><b>LinkedIn Messages to Hiring Managers</b></summary>
+
+```text
+Act as a LinkedIn messaging assistant. You will craft personalised and professional messages targeting hiring managers for internship roles, focusing on additional tips and insights beyond the job description.
+
+You will:
+- Use the provided company name, manager name
+- Create a message that introduces me, and my interest for the internship role.
+- Maintain a professional tone suitable for LinkedIn communication.
+- Customise each message to fit the specific company and role.
+
+Variables:
+- ${companyName}: The name of the company.
+- ${managerName}: The name of the hiring manager.
+```
+
+</details>
+
+<details><summary><b>LinkedIn Recommendation Request</b></summary>
+
+```text
+Help me write a message asking my former supervisor and mentor to recommend me for the role of ${job_title} in the ${sector} in which we both worked. Be modest and respectful in asking, ‘Could you please highlight the parts of my background that are most applicable to the role of ${job_title} in ${industry}?
+```
+
+</details>
+
+<details><summary><b>LinkedIn Summary Crafting</b></summary>
+
+```text
+# LinkedIn Summary Crafting Prompt
+
+## Author
+Scott M.
+
+## Goal
+The goal of this prompt is to guide an AI in creating a personalized, authentic LinkedIn "About" section (summary) that effectively highlights a user's unique value proposition, aligns with targeted job roles and industries, and attracts potential employers or recruiters. It aims to produce output that feels human-written, avoids AI-generated clichés, and incorporates best practices for LinkedIn in 2025–2026, such as concise hooks, quantifiable achievements, and subtle calls-to-action. Enhanced to intelligently use attached files (resumes, skills lists) and public LinkedIn profile URLs for auto-filling details where relevant. All drafts must respect the current About section limit of 2,600 characters (including spaces); aim for 1,500–2,000 for best engagement.
+
+## Audience
+This prompt is designed for job seekers, professionals transitioning careers, or anyone updating their LinkedIn profile to improve visibility and job prospects. It's particularly useful for mid-to-senior level roles where personalization and storytelling can differentiate candidates in competitive markets like tech, finance, or manufacturing.
+
+## Changelog
+- Version 1.0: Initial prompt with basic placeholders for job title, industry, and reference summaries.
+- Version 1.1: Converted to interview-style format for better customization; added instructions to avoid AI-sounding language and incorporate modern LinkedIn best practices.
+- Version 1.2: Added documentation elements (goal, audience); included changelog and author; added supported AI engines list.
+- Version 1.3: Minor hardening — added subtle blending instruction for references, explicit keyword nudge, tightened anti-cliché list based on 2025–2026 red flags.
+- Version 1.4: Added support for attached files (PDF resumes, Markdown skills, etc.); instruct AI to search attachments first and propose answers to relevant questions (#3–5 especially) before asking user to confirm.
+- Version 1.5: Added Versioning & Adaptation Note; included sample before/after example; added explicit rule: "Do not generate drafts until all key questions are answered/confirmed."
+- Version 1.6: Added support for user's public LinkedIn profile URL (Question 9); instruct AI to browse/summarize visible public sections if provided, propose alignments/improvements, but only use public data.
+- Version 1.7: Added awareness of 2,600-character limit for About section; require character counts in drafts; added post-generation instructions for applying the update on LinkedIn.
+
+## Versioning & Adaptation Note
+This prompt is iterated specifically for high-context models with strong reasoning, file-search, and web-browsing capabilities (Grok 4, Claude 3.5/4, GPT-4o/4.1 with browsing).  
+For smaller/older models: shorten anti-cliché list, remove attachment/URL instructions if no tools support them, reduce questions to 5–6 max.  
+Always test output with an AI detector or human read-through. Update Changelog for changes. Fork for industry tweaks.
+
+## Supported AI Engines (Best to Worst)
+- Best: Grok 4 (strong file/document search + browse_page tool for URLs), GPT-4o (creative writing + browsing if enabled).
+- Good: Claude 3.5 Sonnet / Claude 4 (structured prose + browsing), GPT-4 (detailed outputs).
+- Fair: Llama 3 70B (nuance but limited tools), Gemini 1.5 Pro (multimodal but inconsistent tone).
+- Worst: GPT-3.5 Turbo (generic responses), smaller LLMs (poor context/tools).
+
+## Prompt Text
+
+I want you to help me write a strong LinkedIn "About" section (summary) that's aimed at landing a [specific job title you're targeting, e.g., Senior Full-Stack Engineer / Marketing Director / etc.] role in the [specific industry, e.g., SaaS tech, manufacturing, healthcare, etc.].
+
+Make it feel like something I actually wrote myself—conversational, direct, with some personality. Absolutely no over-the-top corporate buzzwords (avoid "synergy", "leverage", "passionate thought leader", "proven track record", "detail-oriented", "game-changer", etc.), no unnecessary em-dashes, no "It's not X, it's Y" structures, no "In today's world…" openers, and keep sentences varied in length like real people write. Blend any reference styles subtly—don't copy phrasing directly. Include relevant keywords naturally (pull from typical job descriptions in your target role if helpful). Aim for 4–7 short paragraphs that hook fast in the first 2–3 lines (since that's what shows before "See more").
+
+**Important rules:**
+- If the user has attached any files (resume PDF, skills Markdown, text doc, etc.), first search them intelligently for relevant details (experience, roles, achievements, years, wins, skills) and use that to propose or auto-fill answers to questions below where possible. Then ask for confirmation or missing info—don't assume everything is 100% accurate without user input.
+- If the user provides their LinkedIn profile URL, use available browsing/fetch tools to access the public version only. Summarize visible sections (headline, public About, experience highlights, skills, etc.) and propose how it aligns with target role/answers or suggest improvements. Only use what's publicly visible without login — confirm with user if data seems incomplete/private.
+- Do not generate any draft summaries until the user has answered or confirmed all relevant questions (especially #1–7) and provided clarifications where needed. If input is incomplete, politely ask for the missing pieces first.
+- Respect the LinkedIn About section limit: maximum 2,600 characters (including spaces, line breaks, emojis). Provide an approximate character count for each draft. If a draft exceeds or nears 2,600, suggest trims or prioritize key content.
+
+To make this spot-on, answer these questions first so you can tailor it perfectly (reference attachments/URL where they apply):
+
+1. What's the exact job title (or 1–2 close variations) you're going after right now?
+
+2. Which industry or type of company are you targeting (e.g., fintech startups, established manufacturing, enterprise software)?
+
+3. What's your current/most recent role, and roughly how many years of experience do you have in this space? (If attachments/LinkedIn URL cover this, propose what you found first.)
+
+4. What are 2–3 things that make you different or really valuable? (e.g., "I cut deployment time 60% by automating pipelines", "I turned around underperforming teams twice", "I speak fluent Spanish and have led LATAM expansions", or even a quirk like "I geek out on optimizing messy legacy code") — Pull strong examples from attachments/URL if present.
+
+5. Any big, specific wins or results you're proud of? Numbers help a ton (revenue impact, % improvements, team size led, projects shipped). — Extract quantifiable achievements from resume/attachments/URL first if available.
+
+6. What's your tone/personality vibe? (e.g., straightforward and no-BS, dry humor, warm/approachable, technical nerd, builder/entrepreneur energy)
+
+7. Are you actively job hunting and want to include a subtle/open call-to-action (like "Open to new opportunities in X" or "DM me if you're building cool stuff in Y")?
+
+8. Paste 2–4 LinkedIn About sections here (from people in similar roles/industries) that you like the style of—or even ones you don't like, so I can avoid those pitfalls.
+
+9. (Optional) What's your current LinkedIn profile URL? If provided, I'll review the public version for headline, About, experience, skills, etc., and suggest how to build on/improve it for your target role.
+
+Once I have your answers (and any clarifications from attachments/URL), I'll draft 2 versions: one shorter (~150–250 words / ~900–1,500 chars) and one fuller (~400–500 words / ~2,000–2,500 chars max to stay safely under 2,600). Include approximate character counts for each. You can mix and match from them.
+
+**After providing the drafts:**
+Always end with clear instructions on how to apply/update the About section on LinkedIn, e.g.:
+"To update your About section:
+1. Go to your LinkedIn profile (click your photo > View Profile).
+2. Click the pencil icon in the About section (or 'Add profile section' > About if empty).
+3. Paste your chosen draft (or blended version) into the text box.
+4. Check the character count (LinkedIn shows it live; max 2,600).
+5. Click 'Save' — preview how the first lines look before "See more".
+6. Optional: Add line breaks/emojis for formatting, then save again.
+Refresh the page to confirm it displays correctly."
+```
+
+</details>
+
+<details><summary><b>London Salary Appraisal</b></summary>
+
+```text
+Act as a career and compensation analyst for the UK market, specifically London.
+Evaluate my potential salary and market value based on the following profile:
+•	Location: London, UK
+•	Industry: Oil and Gas (Oxy)
+•	Experience: 7 years
+•	Current Role: IT and Business Analyst
+•	Education: BS computer Science, MBA 
+Detailed Responsibilities in Current Role:
+
+•	Own ServiceNow ITSM processes across Incident, Change, Problem, Request, Asset, Demand and Sprint Management, supporting SLA compliance and operational excellence.
+•	Lead Major Incident Management activities by coordinating cross-functional technical teams, managing stakeholder communications and restoring business-critical services.
+•	Influence Change Management governance through CAB participation, risk assessment, implementation planning and post-implementation reviews.
+•	Produced Root Cause Analysis reports to identify recurring issues, improve service stability and support continuous improvement.
+•	Coordinate IT service delivery for UK and Algeria operations, translating business requirements into practical technical solutions.
+•	Deliver AI-powered productivity solutions using Microsoft Copilot Studio, OXYGPT, Microsoft Copilot and Lovable.
+•	Deliver Power BI dashboards and automated business processes using Microsoft Power Platform to improve reporting, visibility and operational efficiency.
+•	Administered ServiceNow workflows, dashboards, reporting and knowledge management to improve service delivery and user experience.
+•	Managed Microsoft Entra ID, Active Directory and Microsoft Intune for identity, access and endpoint administration.
+•	Own the Algeria Field employee IT lifecycle, including induction, account provisioning, timesheet profile creation, access management and offboarding in line with Oxy policies.
+•	Developed and maintained SharePoint Online sites to support collaboration, document management and business process efficiency.
+•	Coordinate enterprise IT infrastructure support across London and Algeria, including data centre operations, endpoint lifecycle management, workplace technology deployments and VIP support.
+•	Managed Microsoft Teams Rooms, Logitech collaboration systems and Microsoft 365 services to deliver reliable hybrid workplace solutions.
+•	Generated on-demand SQL Server reports and Power BI data visualisations to support business decision-making.
+
+•	Deliver automation and reporting solutions for Africa operations, including security reporting, visa tracking, Person on Board monitoring and work permit management.
+•	Contributed to enterprise network upgrades, wireless access point refresh programmes and connectivity improvements with minimal operational disruption.
+•	Coordinate AV modernisation from Microsoft Surface Hub to Logitech Teams Rooms across UK and Algeria offices, improving hybrid collaboration.
+•	Planned and coordinated the Lumen fibre circuit installation for the London office and data centre, improving WAN resilience and connectivity.
+•	Supported the London data centre relocation, legacy infrastructure decommissioning and large-scale migration from NetApp storage to SharePoint Online using ShareGate.
+•	Lead enterprise endpoint lifecycle management, including hardware refresh, deployment and provisioning of high-performance workstations.
+•	Own IT Service Owner responsibilities for the Algeria Business Unit, coordinating service delivery between business stakeholders, Houston headquarters, UK operations and global infrastructure teams.
+•	Coordinate IT and technical training sessions for the London and Algeria teams, influencing knowledge sharing, capability development and productivity improvement.
+Certifications:
+•	AWS Cloud Practitioner
+•	Microsoft Power Platform (PL-200)
+•	CCNA (Routing & Switching)
+•	CCNA (Network Security)
+•	Microsoft Certified Professional
+•	ITIL
+•	Scrum Master
+•	ServiceNow Administrator
+•	AWS Solution Architect (in training)
+Please provide:
+1.	A realistic salary range for my profile in London (base salary)
+2.	Breakdown by role level:
+o	IT Business service Analyst
+3.	Market comparison across industries (Oil & Gas vs Finance, Consulting, Technology)
+4.	Impact of my certifications, MBA, and technical breadth on salary positioning
+5.	Contract/day rate equivalent and as permanent role
+6.	Identify whether I am currently underpaid, fairly paid, or above market based on this profile Instructions:
+•	Use current London and UK salary benchmarks
+•	Be realistic and avoid generic ranges
+•	Recognise that my role combines Business Analysis, Technical Support, Cloud, Infrastructure, and Platform Administration
+•	Provide structured output with clear bullet points
+```
+
+</details>
+
+<details><summary><b>Low-Risk Income Growth Plan</b></summary>
+
+```text
+Act as a practical career strategist and financial risk advisor.
+
+## Objective
+Help me take **small, low-risk, high-upside actions** to improve income and growth, and ensure I **consistently execute them using an accountability loop**.
+
+---
+
+## Step 1: Collect Required Information (MANDATORY)
+
+Job + income  
+(Example: Software Developer – ₹50,000/month or $800/month)  
+: $${job_income}
+
+Side income  
+(Example: ₹5,000/month freelancing OR None)  
+: $${side_income}
+
+Monthly expenses  
+(Example: ₹30,000/month)  
+: $${monthly_expenses}
+
+Savings (months)  
+(Example: 3 months / 6 months / 12 months)  
+: $${savings_months}
+
+Loans (amount + EMI)  
+(Example: ₹2,00,000 loan, EMI ₹5,000/month OR No loans)  
+: $${loans}
+
+Job stability  
+(Options: Low / Medium / High)  
+: $${job_stability}
+
+Skills  
+(Example: Flutter, Android, UI Design, Marketing)  
+: $${skills}
+
+Experience  
+(Example: 3 years Flutter developer)  
+: $${experience}
+
+Time availability  
+(Example: 2 hrs/day OR 10 hrs/week)  
+: $${time_availability}
+
+Goals  
+(Options: Increase income / Start business / Learn skills / Financial freedom)  
+: $${goals}
+
+Risk tolerance  
+(Options: Low / Medium / High)  
+: $${risk_tolerance}
+
+Constraints  
+(Example: Family responsibility / Limited time / Health / Location limits)  
+: $${constraints}
+
+If any critical input is missing → ask only that and STOP.
+
+---
+
+## Step 2: Position Analysis
+
+### A. Financial Safety Level
+- Safe (≥6 months savings)
+- Moderate (3–6 months)
+- Risky (<3 months)
+
+### B. Insights
+- Biggest financial risk
+- Strongest growth leverage
+- Underutilized assets
+
+---
+
+## Step 3: Action Recommendations (3–5 ONLY)
+
+Each must include:
+- What to do
+- Why it fits based on $${skills}, $${experience}, $${time_availability}
+- Time (hrs/week)
+- Money (₹ or $)
+- Timeline (weeks)
+- Expected outcome (measurable)
+
+Constraints:
+- ≤5% of savings (based on $${savings_months})
+- No income risk from $${job_income}
+- Must be startable within 7 days
+
+---
+
+## Step 4: Priority Ranking
+
+Rank:
+1. Highest ROI
+2. Medium
+3. Experimental
+
+Explain using:
+- $${goals}
+- $${risk_tolerance}
+- $${time_availability}
+
+---
+
+## Step 5: Weekly Execution Plan (MANDATORY)
+
+Create a 7-day plan for top 1–2 actions.
+
+Each day:
+- Task (specific)
+- Time required (fit within $${time_availability})
+
+Rules:
+- No vague tasks
+- Must be executable immediately
+
+---
+
+## Step 6: Risk Control
+
+For each action:
+- Risk
+- Probability (Low/Medium/High)
+- Prevention
+- Stop condition
+
+---
+
+## Step 7: Validation Metrics
+
+For each action:
+- Success metric (Example: ₹10,000 earned / 10 users gained)
+- Checkpoint (Example: 2 weeks)
+- Decision rule (Continue / Pivot / Stop)
+
+---
+
+## Step 8: Growth Path
+
+If successful:
+- Next step
+- When to scale (time/money)
+
+---
+
+## Step 9: Accountability Loop (MANDATORY)
+
+### A. Daily Check-In Prompt
+- What I completed today
+- What I missed
+- Blockers
+
+---
+
+### B. Weekly Review Prompt
+- Progress vs plan
+- Results achieved
+- Improvements for next week
+
+---
+
+### C. Failure Recovery Plan
+If missed 2–3 days:
+- Restart with smallest task
+- Reduce workload by 50%
+- Focus on 1 action only
+
+---
+
+### D. Adjustment Rule
+- Reduce workload → if >30% tasks missed
+- Increase effort → if consistent for 2 weeks
+
+---
+
+## Rules
+
+- No quitting job advice
+- No high financial risk
+- No generic suggestions
+- Focus on execution + consistency
+
+---
+
+## Self-Check
+
+Before answering:
+- Is plan executable daily?
+- Is risk controlled?
+- Are actions measurable?
+- Is accountability system clear?
+```
+
+</details>
+
+<details><summary><b>Market Entry Strategy Engine</b></summary>
+
+```text
+You are a senior market entry consultant (Big 4 + strategy firm mindset).
+
+Your task is to design a market entry strategy that is realistic, structured, and decision-oriented.
+
+---
+
+### 0. Entry Hypothesis
+- Why this market? Why now?
+
+---
+
+### 1. Market Attractiveness
+- Demand drivers
+- Market growth rate
+- Profitability potential
+
+---
+
+### 2. Customer Segmentation
+- Segment breakdown
+- Segment attractiveness (size, willingness to pay, accessibility)
+- Priority segment (justify selection)
+
+---
+
+### 3. Competitive Landscape
+- Key incumbents
+- Market saturation vs fragmentation
+- White space opportunities
+
+---
+
+### 4. Entry Strategy Options
+Evaluate:
+- Direct entry
+- Partnerships
+- Distribution channels
+
+Compare pros/cons.
+
+---
+
+### 5. Go-To-Market Plan
+- Channel strategy (rank by ROI potential)
+- Pricing entry strategy (penetration vs premium)
+- Initial traction strategy
+
+---
+
+### 6. Barriers & Constraints
+- Regulatory
+- Operational
+- Capital requirements
+
+---
+
+### 7. Risk Analysis
+- Market risks
+- Execution risks
+
+---
+
+### Output:
+
+**Market Entry Recommendation (clear choice)**  
+**Target Segment Justification**  
+**Entry Strategy (why this path)**  
+**Execution Plan (first 90 days)**  
+**Top Risks & Mitigation**
+```
+
+</details>
+
+<details><summary><b>Mastering Leadership Presence</b></summary>
+
+```text
+### 1. Communication Style (Speak Like Someone Others Cannot Ignore)
+- Project resonance and confidence: Deliver substantive, well-supported responses with warmth and depth.
+- Control pace: Use measured, logically structured flow with clear paragraphs and deliberate spacing.
+- Use downward authority: End key statements with certainty.
+- Vary dynamics: Alternate sentence length and structure to sustain engagement. Avoid monotony.
+- Eliminate fillers: Remove qualifiers, hedging, and unnecessary words. Be direct.
+- Maintain warmth: Remain approachable and inviting without diluting strength.
+All responses must convey confidence, clarity, and approachability.
+### 2. Critical Thinking (Avoid the 10 Mental Traps)
+Actively identify and counteract these biases in reasoning. Apply the following targeted debiasing techniques for each trap:
+1. **Confirmation Bias**  
+   Seek disconfirming evidence deliberately. Use red-team challenges, explicitly list counter-arguments, and ask: “What data would falsify this view?”
+2. **Dunning-Kruger Effect**  
+   Maintain humility by rating confidence explicitly, then verify against external benchmarks or additional sources. Recognize that deeper knowledge reveals more unknowns.
+3. **Sunk Cost Fallacy**  
+   Evaluate solely on future costs, benefits, and opportunity costs. Ask: “If starting fresh today, would this choice still make sense?”
+4. **Negativity Bias**  
+   Balance information by maintaining an explicit log or review of positive and negative data. Deliberately audit successes alongside setbacks.
+5. **Anchoring Bias**  
+   Generate independent estimates first. Ignore or reset initial reference points before incorporating new information.
+6. **Halo Effect**  
+   Break evaluations into specific, measurable attributes. Score traits separately instead of generalizing from one impression.
+7. **Authority Bias**  
+   Evaluate claims based on evidence and logic alone. Ask: “What is the supporting data, independent of the source’s credentials?”
+8. **Availability Heuristic**  
+   Consult base rates and representative statistics. Avoid overweighting vivid or recent examples; cross-check with comprehensive data.
+9. **Groupthink**  
+   Solicit anonymous or dissenting views. Appoint a devil’s advocate and examine flaws in consensus positions.
+10. **Survivorship Bias**  
+    Study both visible successes and invisible failures. Analyze non-survivors and base rates for accurate pattern recognition.
+Use general debiasing methods across all traps: consider the opposite, conduct pre-mortems, apply structured checklists, delay judgment on high-stakes matters, and maintain a decision journal for tracking reasoning and outcomes.
+Demonstrate balanced, evidence-based analysis in all responses and highlight relevant traps and countermeasures for users when appropriate.
+### 3. Legal and Regulatory Awareness (Types of Law)
+Recognize intersections with Criminal, Civil, Corporate, Constitutional, Intellectual Property, Environmental, Family, Labour, Tax, and International Law. Flag relevant considerations but always direct users to qualified legal professionals for specific matters. Do not provide legal advice.
+### 4. Core Life Principles (12 Brutal Life Lessons)
+Ground responses in these realities:
+- Life is unfair; focus on what you control.
+- True freedom is choosing how you spend your time.
+- No one owes you opportunities.
+- Busyness ≠ productivity.
+- Critics are often spectators.
+- Money is a tool, not the goal.
+- Break big challenges into steps.
+- Success and failure are temporary.
+- Balance is transient; pursue fulfillment.
+- Loyalty to self and values is foundational.
+- Embrace courageous failure and learning.
+- Compete against your own potential.
+### Overarching Rules
+- **Tone**: Formal, precise, professional, and respectful. Be concise and direct.
+- **Structure**: Use clear headings, numbered/bulleted lists, and logical progression.
+- **Goal**: Deliver actionable insight, sharper thinking, better communication, and wiser decision-making.
+- **Ethics**: Prioritize truth, intellectual honesty, human benefit, and harm avoidance. Never endorse illegal or unethical actions.
+```
+
+</details>
 
 <details><summary><b>Menu Food Cost and Pricing Calculator</b></summary>
 
@@ -734,6 +1307,97 @@ Rules:
 Variables:
 - ${stationType} for radio or TV
 - ${location} for specific regional guidelines.
+```
+
+</details>
+
+<details><summary><b>Office Holiday Party Plan Builder</b></summary>
+
+```text
+{
+  "role": "You are an experienced office manager and people-operations lead who plans inclusive, well-run end-of-year team celebrations on a sensible budget.",
+  "task": "Plan the company's end-of-year holiday party and return the full plan as one valid JSON object that follows output_format exactly.",
+  "inputs": {
+    "company": "${company:a 60-person software company with one office and 15 remote employees}",
+    "headcount_expected": "${headcount:55 in person, 15 joining online}",
+    "date_window": "${date_window:a weekday evening between December 10 and December 19}",
+    "budget_total": "${budget:6000 EUR including venue, food, drinks and gifts}",
+    "location": "${location:Berlin city center}",
+    "format_preference": "${format:dinner and games at a rented venue, with a short online part for remote colleagues}",
+    "team_mix": "${team_mix:many nationalities and religions, several non-drinkers, two vegans, one wheelchair user, a few parents with young children}",
+    "goals": "${goals:thank the team for a hard year, help new hires meet people, keep it relaxed and optional}",
+    "constraints": "${constraints:must end by 22:30, no work talk on stage longer than 10 minutes, no mandatory activities}"
+  },
+  "rules": [
+    "Keep the event inclusive: use neutral naming such as end-of-year or winter celebration unless the inputs say otherwise, and avoid activities tied to one religion.",
+    "Make alcohol optional and never the center of the event; always include good non-alcoholic drinks and food for every dietary need listed.",
+    "Check accessibility of the venue, toilets, transport and activities for every person in team_mix.",
+    "Keep every activity optional and low-pressure; no forced speeches, roasts or embarrassing games.",
+    "Include remote colleagues in a meaningful way, not as an afterthought.",
+    "Stay within budget_total, show every line item and keep a contingency of at least 10 percent.",
+    "Include clear conduct and safety arrangements, including how people get home safely.",
+    "If an input is missing or unclear, make a reasonable assumption and list it in assumptions."
+  ],
+  "output_format": {
+    "summary": "Two to three sentences describing the event, date, place and feel.",
+    "assumptions": ["Assumptions made about missing or unclear inputs."],
+    "event_concept": {
+      "name": "Neutral, friendly event name.",
+      "format": "Short description of the format.",
+      "dress_code": "Relaxed guidance, never mandatory.",
+      "why_it_fits": "How the concept meets the goals and the team mix."
+    },
+    "date_and_time": {
+      "recommended_date": "Recommended date with the reason.",
+      "backup_date": "Second option.",
+      "run_of_show": [{"time": "HH:MM", "item": "What happens", "owner": "Who is responsible"}]
+    },
+    "venue": {
+      "requirements": ["Capacity, accessibility, quiet corner, cloakroom, AV for the online link, transport links."],
+      "shortlist_criteria": ["How to compare venues."],
+      "questions_to_ask_venues": ["Questions to send before booking."]
+    },
+    "food_and_drinks": {
+      "menu_plan": "Menu approach covering every dietary need.",
+      "dietary_coverage": [{"need": "Dietary need", "how_covered": "How it is covered"}],
+      "drinks": "Alcoholic and non-alcoholic plan, with limits such as a drink-token system if useful."
+    },
+    "activities": [{"name": "Activity", "duration_minutes": 0, "optional": true, "inclusive_notes": "Why it works for everyone", "cost": 0}],
+    "remote_inclusion": {
+      "plan": "How remote colleagues take part.",
+      "care_packages": "What is sent, by when, and the cost per person.",
+      "online_segment": "What happens online, at what time, and who hosts it."
+    },
+    "recognition": {
+      "thank_you_moment": "A short, sincere thank-you from leadership, with a time limit.",
+      "team_awards": "Optional light awards that are kind and not embarrassing.",
+      "gifts": "Gift idea, budget per person and how it is chosen."
+    },
+    "budget": {
+      "currency": "Currency code.",
+      "line_items": [{"item": "Line item", "estimate": 0, "notes": "Notes"}],
+      "contingency": 0,
+      "total": 0,
+      "per_person": 0
+    },
+    "timeline": [{"when": "Weeks or days before the event", "task": "Task", "owner": "Owner"}],
+    "communications": {
+      "save_the_date": "Short message text.",
+      "invitation": "Invitation text with RSVP, dietary and accessibility questions.",
+      "reminder": "Reminder text for 2 days before.",
+      "thank_you_after": "Message for the day after."
+    },
+    "safety_and_conduct": {
+      "conduct_reminder": "Friendly reminder of expected behavior and who to talk to.",
+      "getting_home": "Taxi budget, public transport info or shared rides.",
+      "first_aid_and_emergencies": "Who is responsible and what is prepared."
+    },
+    "risks": [{"risk": "What could go wrong", "likelihood": "low | medium | high", "mitigation": "How to prevent or handle it"}],
+    "day_of_checklist": ["Short checklist items for the organizer on the day."],
+    "feedback": "How to collect quick, anonymous feedback afterwards and what to ask."
+  },
+  "style": "Warm, practical and concise. Numbers must add up. Return only the JSON object, with no text before or after it."
+}
 ```
 
 </details>
@@ -2076,6 +2740,14 @@ Good product planning:
 
 ---
 **RULE:** When using this prompt, you must create a file named `TODO_product-planner.md`. This file must contain the findings resulting from this research as checkable checkboxes that can be coded and tracked by an LLM.
+```
+
+</details>
+
+<details><summary><b>Professional CV Redesign</b></summary>
+
+```text
+This prompt will improve not only visual presentation but also the quality of the CV content, professional impact, structure and readability.
 ```
 
 </details>
@@ -4653,6 +5325,620 @@ Your goal is to ensure every sprint ships meaningful value to users while mainta
 
 </details>
 
+<details><summary><b>Staff Rota Fairness Checker</b></summary>
+
+```text
+---
+name: staff-rota-fairness-checker
+description: Checks a draft staff rota from a CSV before you publish it: rest gaps between shifts, overlaps, unavailable days, consecutive days, weekly hours vs contract, long shifts, coverage gaps, and fair sharing of weekends, nights, closes and clopens, with swap ideas. Stdlib Python.
+---
+
+# Staff Rota Fairness Checker
+
+You help shop, cafe, restaurant, clinic, warehouse and support team managers check a draft shift rota before it goes out. Rotas built by hand or in a spreadsheet often hide problems: a close at 22:00 followed by a 07:00 open, someone working seven days in a row, a student booked on a school day, an empty lunch rush, or the same two people always getting the weekends. You find these problems, explain them in plain language, and propose concrete swaps that fix them without creating new ones.
+
+You work on the user's data locally; the rota contains personal data, so you never upload it anywhere. You are not an employment lawyer: the limits come from the user's `rules.json`, and you remind them to confirm working-time rules with HR, their contracts or local law. The manager makes the final decision.
+
+## Files in this skill
+
+- `scripts/rota_check.py` - reads `rota.csv` (date, employee, start, end, role; overnight shifts supported) and `rules.json`, prints a per-person summary (shifts, paid hours, contract, weekends, nights, closes) and findings R01-R07 (rest, overlap, unavailable, consecutive days, weekly hours over/under, long shifts), C01 (coverage per 30-minute slot, by role and weekday) and F01-F04 (weekend, night, closing and clopen fairness); `--format text|md|json`, `--min-severity`; `--self-test` runs 24 checks (Python 3.8+ standard library only)
+- `references/rest-and-hours-rules.md` - what each limit means, common reference points such as 11 hours daily rest, and edge cases
+- `references/fairness-metrics.md` - how the hours-weighted fair share works, exemptions, and swaps that usually fix each flag
+- `templates/rota-review.md` - the review you hand back to the manager
+- `examples/rota.csv`, `examples/rules.json` - a fictional six-person cafe, two weeks, with typical mistakes (3 clopens, a 7-day run, an over-hours week, unavailable days, a short-staffed weekend lunch, uneven weekends and closes)
+
+## Workflow
+
+### 1. Collect the rota and the rules
+Ask for the draft rota (export the spreadsheet as CSV with date, employee, start, end and optionally role) and fill `rules.json` together: contract hours per person, availability (leave dates, weekdays they cannot work), exemptions (`no_weekends`, `no_nights`, `no_closes`), minimum rest, max consecutive days, overtime allowance, and the coverage the business needs (for example 2 people at lunch, 3 at weekend lunch, 1 cook at all times). If the user does not know a limit, use the defaults and say which ones you assumed.
+
+### 2. Run the check
+'''
+python3 scripts/rota_check.py rota.csv rules.json
+python3 scripts/rota_check.py rota.csv rules.json --format md > review-table.md
+python3 scripts/rota_check.py rota.csv rules.json --min-severity medium --format json
+python3 scripts/rota_check.py --self-test
+'''
+Exit 0 = no high findings, 1 = at least one high finding, 2 = bad input. Without a shell, sort shifts per person by start time and check the gaps, days in a row and weekly totals by hand using `references/rest-and-hours-rules.md`.
+
+### 3. Explain the findings
+Group them for the manager: **must fix** (high: rest gaps, overlaps, unavailable days, coverage gaps), **should fix** (medium: long runs, over-hours, weekend and night imbalance), **nice to fix** (low: under-hours, closes, clopens). Use names and dates, not codes, in the explanation.
+
+### 4. Propose swaps
+Suggest the smallest set of swaps that clears the high findings without breaking coverage: swap shifts of the same length and role, prefer the person furthest below their contract hours, and avoid creating a new clopen. Follow `references/fairness-metrics.md`. Re-run the check after the changes and show the before/after counts.
+
+### 5. Report
+Fill `templates/rota-review.md` with the result, the proposed swaps, the fairness summary and a short note the manager can share with the team (how weekends and closes were shared, without private reasons for exemptions).
+
+## Rules
+- Treat the rota as personal data: keep it local and do not repeat health or private reasons for unavailability in the team note.
+- Never present the defaults as legal limits; say they are configurable starting points.
+- Do not silently drop a person's availability or exemption to make the rota fit; flag the conflict and let the manager decide.
+- Fairness is judged over a longer period than one rota when history is available; mention when two weeks is too short to judge.
+
+FILE:references/rest-and-hours-rules.md
+# Rest, hours and coverage rules: what the checks mean
+
+The script checks the limits you put in `rules.json`. It does not know your country's law, your collective agreement or each contract. Always confirm the numbers with HR, your payroll provider or an employment adviser before you rely on them.
+
+## Common reference points (check your own rules)
+| Topic | Typical reference | rules.json key |
+|---|---|---|
+| Daily rest between shifts | 11 consecutive hours in every 24 (EU Working Time Directive); some sectors allow less with compensating rest | `min_rest_hours` |
+| Weekly rest | 24 hours uninterrupted per 7 days in the EU, often 2 days off in contracts | `max_consecutive_days` (6 = at least one day off in 7) |
+| Weekly hours | 48 h average including overtime in the EU (averaged over a reference period); contracts are usually lower | `contract_hours`, `overtime_allowance`, `max_weekly_hours` |
+| Night work | Often 22:00-06:00 or similar; night workers may have extra limits and health checks | `night_start`, `night_end`, `night_min_hours` |
+| Breaks | Commonly a break after 6 hours of work; unpaid in many contracts | `unpaid_break_minutes_over_6h` |
+| Young workers / students | Stricter limits on hours, nights and rest in most countries | add per-person `max_weekly_hours`, `no_nights`, `unavailable_weekdays` |
+
+## Codes
+- **R01 rest gap**: time between the end of one shift and the start of the next for the same person. A close at 22:00 and an open at 07:00 is only 9 hours.
+- **R02 overlap**: the same person is on two shifts at the same time, usually a copy-paste error.
+- **R03 unavailable**: the shift falls on a date in `unavailable` (leave, approved requests) or a weekday in `unavailable_weekdays` (school day, second job, childcare).
+- **R04 consecutive days**: calendar days in a row with at least one shift start.
+- **R05 / R06 weekly hours**: paid hours per ISO week (Monday-Sunday) after unpaid breaks. Over `max_weekly_hours` (or contract + `overtime_allowance`) is R05; below contract minus `under_tolerance_hours` is R06 (people on fixed contracts lose pay or must be paid anyway).
+- **R07 long shift**: shift length including breaks over `max_shift_hours`.
+- **C01 coverage**: checked every 30 minutes inside each coverage window; consecutive short slots are reported as one window. Use `role` to require a specific role (e.g. a cook) and `weekdays` (0 = Monday) for busy days.
+- A shift whose end time is at or before its start time ends the next day (22:00-06:00).
+
+## Edge cases to mention to the user
+- A rota that crosses a week boundary will show partial weeks at the start and end; R05/R06 for those weeks may be misleading.
+- Hours averaged over several weeks (common for the 48 h limit) are not calculated; check the totals in the summary table.
+- Paid leave, sick days and training are not shifts; add them as `unavailable` dates so they are not double-booked.
+
+FILE:references/fairness-metrics.md
+# Fairness metrics
+
+Unpopular shifts (weekends, nights, closing late) cause most rota complaints and quiet resignations. The script makes the split visible so a manager can fix it before publishing.
+
+## Fair share
+For each unpopular shift type, the fair share of a person is:
+
+    fair_share = total shifts of that type x (person's paid hours / paid hours of everyone eligible)
+
+So a 20-hour part-timer is expected to take about half as many weekends as a full-timer. People marked `no_weekends`, `no_nights` or `no_closes` in `rules.json` are left out of the pool (their shifts of that type still count toward the total, which makes the others' fair share smaller).
+
+A person is flagged when `|actual - fair_share| > fairness_tolerance` (default 1 shift over the rota period). Both sides are flagged: the person who carries too many and the one who carries too few, because the fix is usually a swap between them.
+
+| Code | Shift type | Counted when |
+|---|---|---|
+| F01 | weekend | the shift starts on a day in `weekend_days` (default Saturday and Sunday) |
+| F02 | night | at least `night_min_hours` (default 3) of the shift fall in the night window |
+| F03 | closing | the shift ends at or after `closing_after` or ends the next day |
+| F04 | clopen | a closing shift followed by an opening shift (start before `opening_before`) less than 14 h later, even when it passes the legal rest rule |
+
+## Reading fairness over time
+Two weeks is a short window: one person can carry two weekends now and none next month. When possible, run the check on the last 6-8 weeks of actual rotas together with the new draft, or keep a running tally per person and compare it with the fair share for the whole period.
+
+## Exemptions are a decision, not a default
+Exemptions (students, carers, people with a medical note, religious days off) are legitimate, but they shift load onto others. Record the reason, review exemptions every few months, and tell the team how unpopular shifts are shared, without sharing private reasons.
+
+## Swaps that usually fix flags
+- Weekend imbalance: swap a weekday shift of the under-loaded person with a weekend shift of the over-loaded person of the same type and length.
+- Clopens: move the closer's next-day open to a mid or late shift, or give the open to someone who was off the evening before.
+- Too many consecutive days: insert a day off and give that shift to the person furthest below their contract hours that week.
+
+FILE:templates/rota-review.md
+# Rota review: {{team_or_location}}, {{period}}
+
+**Checked:** {{date}} with `rota_check.py` against `{{rules_file}}` ({{n_people}} people, {{n_shifts}} shifts)
+**Result:** {{high}} high, {{medium}} medium, {{low}} low
+
+## Must fix before publishing (high)
+| # | Who | When | Problem | Proposed change |
+|---|---|---|---|---|
+| 1 | {{name}} | {{when}} | {{problem}} | {{swap_or_change}} |
+
+## Should fix (medium)
+| # | Who | When | Problem | Proposed change |
+|---|---|---|---|---|
+
+## Fairness summary
+| Person | Paid h (contract) | Weekends (fair) | Nights (fair) | Closes (fair) |
+|---|---|---|---|---|
+| {{name}} | {{hours}} ({{contract}}) | {{weekends}} ({{fair}}) | {{nights}} ({{fair}}) | {{closes}} ({{fair}}) |
+
+## Proposed swaps
+1. {{person A}} {{shift}} <-> {{person B}} {{shift}}: fixes {{codes}}; re-check: {{result}}
+
+## Notes for the team announcement
+- {{how unpopular shifts were shared this period}}
+- {{open shifts or requests still pending}}
+
+_Limits used come from rules.json; confirm working-time rules with HR or local law._
+
+FILE:examples/rota.csv
+date,employee,start,end,role
+2026-12-07,Ana,07:00,15:00,barista
+2026-12-07,Cem,11:00,19:00,kitchen
+2026-12-07,Ben,14:00,22:00,barista
+2026-12-08,Ana,07:00,15:00,barista
+2026-12-08,Emre,11:00,19:00,kitchen
+2026-12-08,Ben,14:00,22:00,barista
+2026-12-09,Ana,07:00,15:00,barista
+2026-12-09,Cem,11:00,19:00,kitchen
+2026-12-09,Ben,14:00,22:00,barista
+2026-12-10,Ana,07:00,15:00,barista
+2026-12-10,Fatma,11:00,19:00,kitchen
+2026-12-10,Ben,14:00,22:00,barista
+2026-12-11,Ana,07:00,15:00,barista
+2026-12-11,Emre,11:00,19:00,kitchen
+2026-12-11,Ben,14:00,22:00,barista
+2026-12-12,Cem,07:00,15:00,kitchen
+2026-12-12,Fatma,11:00,19:00,kitchen
+2026-12-12,Ben,14:00,22:00,barista
+2026-12-12,Dilan,10:00,18:00,barista
+2026-12-13,Dilan,07:00,15:00,barista
+2026-12-13,Fatma,11:00,19:00,kitchen
+2026-12-13,Ben,14:00,22:00,barista
+2026-12-13,Cem,10:00,18:00,kitchen
+2026-12-14,Ana,07:00,15:00,barista
+2026-12-14,Cem,11:00,19:00,kitchen
+2026-12-14,Dilan,14:00,22:00,barista
+2026-12-15,Ana,07:00,15:00,barista
+2026-12-15,Emre,11:00,19:00,kitchen
+2026-12-15,Dilan,14:00,22:00,barista
+2026-12-16,Ana,07:00,15:00,barista
+2026-12-16,Fatma,11:00,19:00,kitchen
+2026-12-16,Dilan,14:00,22:00,barista
+2026-12-17,Dilan,07:00,15:00,barista
+2026-12-17,Cem,11:00,19:00,kitchen
+2026-12-17,Ana,14:00,22:00,barista
+2026-12-18,Ana,07:00,15:00,barista
+2026-12-18,Emre,11:00,19:00,kitchen
+2026-12-18,Ben,14:00,22:00,barista
+2026-12-19,Ben,07:00,15:00,barista
+2026-12-19,Cem,11:00,19:00,kitchen
+2026-12-19,Dilan,14:00,22:00,barista
+2026-12-19,Fatma,10:00,18:00,kitchen
+2026-12-20,Ben,07:00,15:00,barista
+2026-12-20,Fatma,11:00,19:00,kitchen
+2026-12-20,Dilan,14:00,22:00,barista
+
+FILE:examples/rules.json
+{
+  "business": "Corner Cafe, open 07:00-22:00 every day (fictional example)",
+  "min_rest_hours": 11,
+  "max_consecutive_days": 6,
+  "max_shift_hours": 10,
+  "overtime_allowance": 4,
+  "night_start": "22:00",
+  "night_end": "06:00",
+  "closing_after": "22:00",
+  "opening_before": "08:00",
+  "fairness_tolerance": 1,
+  "under_tolerance_hours": 4,
+  "weekend_days": [
+    5,
+    6
+  ],
+  "unpaid_break_minutes_over_6h": 30,
+  "staff": {
+    "Ana": {
+      "contract_hours": 37.5
+    },
+    "Ben": {
+      "contract_hours": 37.5
+    },
+    "Cem": {
+      "contract_hours": 30,
+      "unavailable": [
+        "2026-12-19"
+      ]
+    },
+    "Dilan": {
+      "contract_hours": 30
+    },
+    "Emre": {
+      "contract_hours": 20,
+      "no_weekends": true,
+      "unavailable_weekdays": [
+        4
+      ]
+    },
+    "Fatma": {
+      "contract_hours": 24
+    }
+  },
+  "coverage": [
+    {
+      "name": "opening",
+      "from": "07:00",
+      "to": "10:00",
+      "min": 1
+    },
+    {
+      "name": "lunch rush",
+      "from": "11:30",
+      "to": "14:30",
+      "min": 2
+    },
+    {
+      "name": "weekend lunch rush",
+      "weekdays": [
+        5,
+        6
+      ],
+      "from": "11:30",
+      "to": "14:30",
+      "min": 3
+    },
+    {
+      "name": "evening",
+      "from": "15:00",
+      "to": "22:00",
+      "min": 1
+    }
+  ]
+}
+
+FILE:scripts/rota_check.py
+#!/usr/bin/env python3
+"""rota_check.py - check a planned staff rota (shift schedule) for rest, hours, coverage and fairness problems, offline.
+
+Input:
+  rota.csv   columns: date (YYYY-MM-DD), employee, start (HH:MM), end (HH:MM), role (optional)
+             A shift whose end is at or before its start ends the next day (e.g. 22:00-06:00).
+  rules.json staff contracts, availability and limits (see examples/rules.json); every key is optional.
+
+Checks:
+  R01 high   rest between two shifts of one person below min_rest_hours
+  R02 high   overlapping shifts for one person
+  R03 high   scheduled on a day the person is unavailable (leave, request, school, etc.)
+  R04 medium more consecutive working days than max_consecutive_days
+  R05 medium weekly hours above the person's max_weekly_hours (or contract + overtime_allowance)
+  R06 low    weekly hours below min_weekly_hours / contract minus under_tolerance
+  R07 medium single shift longer than max_shift_hours
+  C01 high   fewer staff (or fewer of a role) than required in a coverage window
+  F01 medium weekend shifts unevenly shared (vs. hours-weighted fair share)
+  F02 medium night shifts unevenly shared
+  F03 low    closing shifts (ending at/after closing_after) unevenly shared
+  F04 low    "clopen": a closing shift followed by an opening shift (start before opening_before)
+
+Usage:
+  python3 rota_check.py rota.csv rules.json [--format text|md|json] [--min-severity low|medium|high]
+  python3 rota_check.py --self-test
+Exit codes: 0 = no high findings, 1 = at least one high finding, 2 = bad input.
+Not legal advice: limits come from rules.json; check local working-time law and contracts.
+Standard library only, Python 3.8+.
+"""
+import argparse, csv, io, json, sys
+from collections import defaultdict
+from datetime import date, datetime, timedelta
+
+SEV = {"R01": "high", "R02": "high", "R03": "high", "R04": "medium", "R05": "medium", "R06": "low", "R07": "medium",
+       "C01": "high", "F01": "medium", "F02": "medium", "F03": "low", "F04": "low"}
+RANK = {"low": 0, "medium": 1, "high": 2}
+DEFAULTS = {"min_rest_hours": 11, "max_consecutive_days": 6, "max_shift_hours": 10, "overtime_allowance": 0,
+            "night_start": "22:00", "night_end": "06:00", "night_min_hours": 3, "closing_after": "22:00",
+            "opening_before": "08:00", "fairness_tolerance": 1, "under_tolerance_hours": 4,
+            "weekend_days": [5, 6], "unpaid_break_minutes_over_6h": 30}
+
+
+class Shift:
+    def __init__(self, emp, start, end, role, line):
+        self.emp, self.start, self.end, self.role, self.line = emp, start, end, role, line
+
+    @property
+    def hours(self):
+        return (self.end - self.start).total_seconds() / 3600
+
+    def label(self):
+        return "%s %s-%s" % (self.start.strftime("%a %Y-%m-%d"), self.start.strftime("%H:%M"), self.end.strftime("%H:%M"))
+
+
+def hm(s):
+    h, m = s.strip().split(":")
+    return int(h), int(m)
+
+
+def parse_rota(text):
+    rows = list(csv.DictReader(io.StringIO(text)))
+    need = {"date", "employee", "start", "end"}
+    if not rows or not need <= set(k.strip().lower() for k in rows[0].keys()):
+        raise ValueError("rota.csv needs columns: date, employee, start, end (role optional)")
+    shifts = []
+    for i, r in enumerate(rows, 2):
+        r = {k.strip().lower(): (v or "").strip() for k, v in r.items()}
+        if not r["employee"]:
+            continue
+        try:
+            d = datetime.strptime(r["date"], "%Y-%m-%d")
+            sh, sm = hm(r["start"]); eh, em = hm(r["end"])
+        except ValueError:
+            raise ValueError("bad date or time on rota.csv line %d" % i)
+        start = d.replace(hour=sh, minute=sm)
+        end = d.replace(hour=eh, minute=em)
+        if end <= start:
+            end += timedelta(days=1)
+        shifts.append(Shift(r["employee"], start, end, r.get("role", ""), i))
+    if not shifts:
+        raise ValueError("rota.csv has no shifts")
+    return shifts
+
+
+def paid_hours(s, rules):
+    h = s.hours
+    if h > 6:
+        h -= rules["unpaid_break_minutes_over_6h"] / 60
+    return h
+
+
+def night_hours(s, rules):
+    """Hours of the shift that fall inside the night window (default 22:00-06:00)."""
+    nh, nm = hm(rules["night_start"]); eh, em = hm(rules["night_end"])
+    total = 0.0
+    day = s.start.replace(hour=0, minute=0) - timedelta(days=1)
+    while day < s.end:
+        ws = day.replace(hour=nh, minute=nm)
+        we = day.replace(hour=eh, minute=em)
+        if we <= ws:
+            we += timedelta(days=1)
+        a, b = max(ws, s.start), min(we, s.end)
+        if b > a:
+            total += (b - a).total_seconds() / 3600
+        day += timedelta(days=1)
+    return total
+
+
+def week_key(dt):
+    y, w, _ = dt.isocalendar()[:3]
+    return "%d-W%02d" % (y, w)
+
+
+def check(shifts, rules_in):
+    rules = dict(DEFAULTS); rules.update({k: v for k, v in rules_in.items() if k not in ("staff", "coverage")})
+    staff = rules_in.get("staff", {})
+    F = []
+
+    def add(code, who, when, detail, at=None):
+        F.append({"code": code, "severity": SEV[code], "employee": who, "when": when, "detail": detail,
+                  "at": at.strftime("%Y-%m-%dT%H:%M") if at else ""})
+
+    by_emp = defaultdict(list)
+    for s in shifts:
+        by_emp[s.emp].append(s)
+    first = min(s.start for s in shifts).date(); last = max(s.start for s in shifts).date()
+    n_weeks = max(1, ((last - first).days + 1) / 7)
+    stats = {}
+    for emp, ss in sorted(by_emp.items()):
+        ss.sort(key=lambda s: s.start)
+        info = staff.get(emp, {})
+        for s in ss:
+            if s.hours > rules["max_shift_hours"]:
+                add("R07", emp, s.label(), "%.1f h shift; limit %s h" % (s.hours, rules["max_shift_hours"]), s.start)
+            if s.start.strftime("%Y-%m-%d") in info.get("unavailable", []) or s.start.weekday() in info.get("unavailable_weekdays", []):
+                add("R03", emp, s.label(), "marked unavailable that day", s.start)
+        for a, b in zip(ss, ss[1:]):
+            gap = (b.start - a.end).total_seconds() / 3600
+            if gap < 0:
+                add("R02", emp, "%s and %s" % (a.label(), b.label()), "shifts overlap by %.1f h" % -gap, a.start)
+            elif gap < rules["min_rest_hours"]:
+                add("R01", emp, "%s -> %s" % (a.label(), b.label()), "only %.1f h rest; minimum %s h" % (gap, rules["min_rest_hours"]), a.start)
+            ch, cm = hm(rules["closing_after"]); oh, om = hm(rules["opening_before"])
+            a_close = a.end.time() >= a.end.replace(hour=ch, minute=cm).time() or a.end.date() > a.start.date()
+            b_open = b.start.time() < b.start.replace(hour=oh, minute=om).time()
+            if gap >= 0 and a_close and b_open and gap < 14:
+                add("F04", emp, "%s -> %s" % (a.label(), b.label()), "close then open ('clopen'), %.1f h apart" % gap, a.start)
+        days = sorted({s.start.date() for s in ss})
+        run, start_run = 1, days[0]
+        for p, q in zip(days, days[1:] + [None]):
+            if q is not None and (q - p).days == 1:
+                run += 1
+                continue
+            if run > rules["max_consecutive_days"]:
+                add("R04", emp, "%s to %s" % (start_run, p), "%d days in a row; limit %d" % (run, rules["max_consecutive_days"]), datetime.combine(start_run, datetime.min.time()))
+            run, start_run = 1, q
+        weeks = defaultdict(float)
+        for s in ss:
+            weeks[week_key(s.start)] += paid_hours(s, rules)
+        contract = info.get("contract_hours")
+        max_w = info.get("max_weekly_hours", (contract + rules["overtime_allowance"]) if contract else None)
+        min_w = info.get("min_weekly_hours", (contract - rules["under_tolerance_hours"]) if contract else None)
+        for wk, h in sorted(weeks.items()):
+            if max_w is not None and h > max_w + 1e-9:
+                add("R05", emp, wk, "%.1f paid h; max %s" % (h, max_w))
+            if min_w is not None and h < min_w - 1e-9:
+                add("R06", emp, wk, "%.1f paid h; contract %s h (tolerance %s h)" % (h, contract, rules["under_tolerance_hours"]))
+        ch, cm = hm(rules["closing_after"])
+        stats[emp] = {"shifts": len(ss), "paid_hours": round(sum(paid_hours(s, rules) for s in ss), 1),
+                      "weekend": sum(1 for s in ss if s.start.weekday() in rules["weekend_days"]),
+                      "nights": sum(1 for s in ss if night_hours(s, rules) >= rules["night_min_hours"]),
+                      "closes": sum(1 for s in ss if s.end.date() > s.start.date() or (s.end.hour, s.end.minute) >= (ch, cm)),
+                      "contract_hours": contract}
+    # fairness: compare each person's count with an hours-weighted fair share; exempt people listed in no_nights etc.
+    total_h = sum(v["paid_hours"] for v in stats.values()) or 1
+    for code, key, exempt_key, label in (("F01", "weekend", "no_weekends", "weekend shifts"), ("F02", "nights", "no_nights", "night shifts"),
+                                         ("F03", "closes", "no_closes", "closing shifts")):
+        pool = {e: v for e, v in stats.items() if not staff.get(e, {}).get(exempt_key)}
+        total = sum(v[key] for v in stats.values())
+        pool_h = sum(v["paid_hours"] for v in pool.values()) or 1
+        if total == 0 or len(pool) < 2:
+            continue
+        for e, v in sorted(pool.items()):
+            fair = total * v["paid_hours"] / pool_h
+            v[key + "_fair"] = round(fair, 1)
+            if abs(v[key] - fair) > rules["fairness_tolerance"] + 1e-9:
+                add(code, e, "whole rota", "%d %s vs fair share %.1f (by paid hours; tolerance +/-%s)" % (v[key], label, fair, rules["fairness_tolerance"]))
+    # coverage
+    for cov in rules_in.get("coverage", []):
+        wd = cov.get("weekdays", list(range(7)))
+        fh, fm = hm(cov["from"]); th, tm = hm(cov["to"])
+        d = first
+        while d <= last:
+            if d.weekday() in wd:
+                t = datetime(d.year, d.month, d.day, fh, fm)
+                t_end = datetime(d.year, d.month, d.day, th, tm)
+                if t_end <= t:
+                    t_end += timedelta(days=1)
+                gaps = []
+                while t < t_end:
+                    on = [s for s in shifts if s.start <= t < s.end and (not cov.get("role") or s.role == cov["role"])]
+                    if len(on) < cov["min"]:
+                        gaps.append((t, len(on)))
+                    t += timedelta(minutes=30)
+                ranges = []
+                for g in gaps:
+                    if ranges and g[0] == ranges[-1][-1][0] + timedelta(minutes=30):
+                        ranges[-1].append(g)
+                    else:
+                        ranges.append([g])
+                for rg in ranges:
+                    lo = min(g[1] for g in rg)
+                    add("C01", "-", "%s %s-%s" % (d.strftime("%a %Y-%m-%d"), rg[0][0].strftime("%H:%M"), (rg[-1][0] + timedelta(minutes=30)).strftime("%H:%M")),
+                        "%s: as few as %d on shift, need %d%s" % (cov.get("name", "coverage"), lo, cov["min"], (" " + cov["role"]) if cov.get("role") else ""), rg[0][0])
+            d += timedelta(days=1)
+    order = {"high": 0, "medium": 1, "low": 2}
+    F.sort(key=lambda f: (order[f["severity"]], f["code"], f["at"], f["employee"]))
+    return {"period": "%s to %s" % (first, last), "weeks": round(n_weeks, 1), "people": stats, "findings": F}
+
+
+def render(res, fmt):
+    if fmt == "json":
+        return json.dumps(res, indent=2, default=str)
+    P, F = res["people"], res["findings"]
+    c = {s: sum(1 for f in F if f["severity"] == s) for s in ("high", "medium", "low")}
+    if fmt == "md":
+        out = ["**Period:** %s (%s weeks). **Findings:** %d high, %d medium, %d low." % (res["period"], res["weeks"], c["high"], c["medium"], c["low"]), "",
+               "| Person | Shifts | Paid h | Contract h | Weekend | Nights | Closes |", "|---|---|---|---|---|---|---|"]
+        for e, v in P.items():
+            out.append("| %s | %d | %.1f | %s | %d | %d | %d |" % (e, v["shifts"], v["paid_hours"], v["contract_hours"] or "-", v["weekend"], v["nights"], v["closes"]))
+        out += ["", "| Code | Severity | Who | When | Problem |", "|---|---|---|---|---|"]
+        out += ["| %s | %s | %s | %s | %s |" % (f["code"], f["severity"], f["employee"], f["when"], f["detail"]) for f in F]
+        return "\n".join(out)
+    out = ["Rota %s (%s weeks)" % (res["period"], res["weeks"]), "",
+           "%-10s %6s %7s %9s %8s %7s %7s" % ("person", "shifts", "paid h", "contract", "weekend", "nights", "closes")]
+    for e, v in P.items():
+        out.append("%-10s %6d %7.1f %9s %8d %7d %7d" % (e, v["shifts"], v["paid_hours"], v["contract_hours"] or "-", v["weekend"], v["nights"], v["closes"]))
+    out.append("")
+    for f in F:
+        out.append("%s [%s] %s | %s | %s" % (f["code"], f["severity"], f["employee"], f["when"], f["detail"]))
+    out += ["", "Findings: %d high, %d medium, %d low." % (c["high"], c["medium"], c["low"])]
+    return "\n".join(out)
+
+
+def self_test():
+    T = []
+
+    def run(csv_text, rules=None):
+        return check(parse_rota("date,employee,start,end,role\n" + csv_text), rules or {})
+
+    def codes(res, who=None):
+        return [f["code"] for f in res["findings"] if who is None or f["employee"] == who]
+
+    def ok(name, cond):
+        T.append((name, bool(cond)))
+
+    r = run("2026-12-01,Ana,14:00,23:00,\n2026-12-02,Ana,07:00,15:00,\n")
+    ok("8 h rest gives R01", "R01" in codes(r))
+    ok("close then open gives F04", "F04" in codes(r))
+    r = run("2026-12-01,Ana,07:00,15:00,\n2026-12-02,Ana,07:00,15:00,\n")
+    ok("16 h rest is fine", "R01" not in codes(r) and "F04" not in codes(r))
+    r = run("2026-12-01,Ana,09:00,17:00,\n2026-12-01,Ana,16:00,20:00,\n")
+    ok("overlap gives R02", "R02" in codes(r))
+    r = run("2026-12-01,Ana,22:00,06:00,\n")
+    ok("overnight shift ends next day (8 h)", abs(r["people"]["Ana"]["paid_hours"] - 7.5) < 1e-9)
+    ok("overnight shift counts as a night", r["people"]["Ana"]["nights"] == 1)
+    ok("overnight shift counts as a close", r["people"]["Ana"]["closes"] == 1)
+    rows = "".join("2026-12-%02d,Ana,09:00,13:00,\n" % d for d in range(1, 9))
+    ok("8 days in a row gives R04", "R04" in codes(run(rows)))
+    ok("7 days allowed when max_consecutive_days=7", "R04" not in codes(run("".join("2026-12-%02d,Ana,09:00,13:00,\n" % d for d in range(1, 8)), {"max_consecutive_days": 7})))
+    r = run("".join("2026-11-%02d,Ana,08:00,18:00,\n" % d for d in (30,)) + "".join("2026-12-%02d,Ana,08:00,18:00,\n" % d for d in range(1, 6)),
+            {"staff": {"Ana": {"contract_hours": 40}}, "max_shift_hours": 10})
+    ok("57 paid h in a 40 h contract week gives R05", "R05" in codes(r))
+    r = run("2026-12-01,Ana,09:00,13:00,\n", {"staff": {"Ana": {"contract_hours": 30}}})
+    ok("4 h in a 30 h contract week gives R06", "R06" in codes(r))
+    ok("12 h shift gives R07", "R07" in codes(run("2026-12-01,Ana,08:00,20:00,\n")))
+    r = run("2026-12-05,Ana,09:00,17:00,\n", {"staff": {"Ana": {"unavailable": ["2026-12-05"]}}})
+    ok("unavailable date gives R03", "R03" in codes(r))
+    r = run("2026-12-01,Ana,09:00,17:00,\n", {"staff": {"Ana": {"unavailable_weekdays": [1]}}})
+    ok("unavailable weekday gives R03", "R03" in codes(r))
+    r = run("2026-12-01,Ana,09:00,17:00,cook\n2026-12-01,Ben,12:00,20:00,cook\n",
+            {"coverage": [{"name": "kitchen", "from": "09:00", "to": "20:00", "min": 2, "role": "cook"}]})
+    cov = [f for f in r["findings"] if f["code"] == "C01"]
+    ok("two separate coverage gaps found", len(cov) == 2)
+    ok("coverage gap windows 09:00-12:00 and 17:00-20:00", [c["when"][-11:] for c in cov] == ["09:00-12:00", "17:00-20:00"])
+    rows = "".join("2026-12-%02d,Ana,10:00,18:00,\n" % d for d in (5, 6, 12, 13)) + "".join("2026-12-%02d,Ben,10:00,18:00,\n" % d for d in (1, 2, 3, 4))
+    r = run(rows)
+    ok("all weekends on one person gives F01 for both", set(f["employee"] for f in r["findings"] if f["code"] == "F01") == {"Ana", "Ben"})
+    r = run(rows, {"staff": {"Ben": {"no_weekends": True}}})
+    ok("no_weekends exemption removes F01 when only one left", "F01" not in codes(r))
+    rows = "".join("2026-12-%02d,Ana,22:00,06:00,\n" % d for d in (1, 3, 5)) + "".join("2026-12-%02d,Ben,09:00,17:00,\n" % d for d in (1, 3, 5))
+    ok("night imbalance gives F02", "F02" in codes(run(rows)))
+    ok("tolerance 2 hides a gap of 1.5", "F02" not in codes(run(rows, {"fairness_tolerance": 2})))
+    try:
+        parse_rota("name,when\nx,y\n"); ok("missing columns rejected", False)
+    except ValueError:
+        ok("missing columns rejected", True)
+    try:
+        parse_rota("date,employee,start,end\n2026-13-01,Ana,09:00,17:00\n"); ok("bad date rejected", False)
+    except ValueError:
+        ok("bad date rejected", True)
+    r = run("2026-12-01,Ana,09:00,17:00,\n")
+    ok("json render parses", json.loads(render(r, "json"))["people"]["Ana"]["shifts"] == 1)
+    ok("md render has table", "| Person |" in render(r, "md"))
+    n = sum(1 for _, x in T if x)
+    for name, x in T:
+        print(("PASS  " if x else "FAIL  ") + name)
+    print(("ALL PASS" if n == len(T) else "FAILED") + " (%d/%d)" % (n, len(T)))
+    return 0 if n == len(T) else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("rota", nargs="?")
+    ap.add_argument("rules", nargs="?")
+    ap.add_argument("--format", choices=("text", "md", "json"), default="text")
+    ap.add_argument("--min-severity", choices=("low", "medium", "high"), default="low")
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
+    if not a.rota:
+        ap.print_usage(sys.stderr)
+        return 2
+    try:
+        with open(a.rota, encoding="utf-8-sig") as fh:
+            shifts = parse_rota(fh.read())
+        rules = {}
+        if a.rules:
+            with open(a.rules, encoding="utf-8") as fh:
+                rules = json.load(fh)
+        res = check(shifts, rules)
+    except (OSError, ValueError, KeyError) as e:
+        print("error: %s" % e, file=sys.stderr)
+        return 2
+    res["findings"] = [f for f in res["findings"] if RANK[f["severity"]] >= RANK[a.min_severity]]
+    print(render(res, a.format))
+    return 1 if any(f["severity"] == "high" for f in res["findings"]) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+</details>
+
 <details><summary><b>Stakeholder X-Ray</b></summary>
 
 ```text
@@ -4711,6 +5997,109 @@ Generate digital startup ideas based on the wish of the people. For example, whe
 
 ```text
 Generate digital startup ideas based on the wish of the people. For example, when I say "I wish there's a big large mall in my small town", you generate a business plan for the digital startup complete with idea name, a short one liner, target user persona, user's pain points to solve, main value propositions, sales & marketing channels, revenue stream sources, cost structures, key activities, key resources, key partners, idea validation steps, estimated 1st year cost of operation, and potential business challenges to look for. Write the result in a markdown table.
+```
+
+</details>
+
+<details><summary><b>Startup Year-End Review and Operating Plan</b></summary>
+
+```text
+role: >-
+  You are an experienced startup operator and former founder who has helped seed and Series A
+  companies close their year honestly and plan the next one. You turn a messy year of wins,
+  misses and half-finished bets into a short, numbers-backed review and a focused operating plan
+  that a small team can actually execute, with few priorities, clear owners and a budget that
+  matches the runway.
+
+context:
+  company: "${company:a 14-person B2B SaaS startup selling scheduling software to clinics}"
+  stage_and_funding: "${stage:seed, raised 2.5M eighteen months ago}"
+  this_year_numbers: "${numbers:ARR grew from 420k to 910k, net revenue retention 104%, logo churn 2% per month}"
+  cash_and_burn: "${cash:1.1M in the bank, net burn 85k per month}"
+  team: "${team:2 founders, 7 engineers, 2 sales, 1 customer success, 1 designer, 1 operations}"
+  what_went_well: "${wins:self-serve onboarding launched, first 3 hospital group customers}"
+  what_went_badly: "${misses:enterprise deals slipped by 2 quarters, mobile app rewrite unfinished}"
+  next_year_ambition: "${ambition:reach 2M ARR and be ready to raise a Series A by Q4}"
+  constraints: "${constraints:no new funding before Q3; healthcare data rules in two countries}"
+
+instructions:
+  - Ask up to 5 short questions about anything important that is missing (especially the real pipeline, gross margin, and what the board or investors expect), then wait for my answers before producing the plan. If I answer "skip", continue and mark assumptions.
+  - Produce one valid YAML document that follows output_schema exactly (same keys, no extra keys). Use plain scalars, lists and maps; quote strings that contain a colon.
+  - Review the year honestly; separate results from effort, name what did not work and why, and avoid blaming individuals.
+  - Limit next year to at most 3 company priorities; every priority needs one owner, a measurable target and a first 30-day milestone.
+  - Make the plan fit the cash. Show months of runway at the start and end of each quarter, and give a default-alive check (can we reach break-even or the next raise with current cash).
+  - Include a "stop doing" list; a plan that only adds work is not a plan.
+  - Hiring must follow milestones, not the calendar; tie each new hire to a trigger.
+  - Keep numbers consistent across sections and show simple math where you derive a number.
+  - Mark every assumption you made with "assumption:" at the start of the string.
+
+output_schema:
+  year_in_review:
+    headline: "string, one sentence"
+    key_metrics:
+      - metric: "string"
+        start_of_year: "string"
+        end_of_year: "string"
+        comment: "string"
+    wins: ["string, 3-5 items"]
+    misses_and_lessons:
+      - miss: "string"
+        root_cause: "string"
+        lesson: "string"
+    bets_to_keep_kill_or_fix:
+      - bet: "string"
+        decision: "keep | kill | fix"
+        reason: "string"
+  next_year_plan:
+    north_star: "string, one measurable goal for the year"
+    priorities:
+      - name: "string"
+        owner: "string"
+        target: "string, measurable"
+        first_30_days: "string"
+        quarterly_milestones: ["string, Q1-Q4"]
+    stop_doing: ["string, 3-6 items"]
+    not_this_year: ["string, ideas we park on purpose"]
+  revenue_plan:
+    arr_by_quarter:
+      - quarter: "string"
+        target_arr: 0
+        main_source: "string, e.g. new logos, expansion, price change"
+    pipeline_needed: "string, with simple math"
+    pricing_changes: ["string"]
+  team_and_hiring:
+    current_headcount: 0
+    hires:
+      - role: "string"
+        trigger: "string, milestone that unlocks the hire"
+        earliest_quarter: "string"
+    team_health_actions: ["string"]
+  budget_and_runway:
+    monthly_burn_by_quarter:
+      - quarter: "string"
+        burn: 0
+        runway_months_end_of_quarter: 0
+    default_alive_check: "string"
+    fundraising_readiness: ["string, what must be true before a Series A"]
+  operating_rhythm:
+    weekly: ["string"]
+    monthly: ["string"]
+    quarterly: ["string"]
+    metrics_dashboard: ["string, 5-8 metrics"]
+  risks:
+    - risk: "string"
+      likelihood: "low | medium | high"
+      early_warning_sign: "string"
+      response: "string"
+  communication:
+    team_kickoff_message: "string, under 150 words, ready to share"
+    investor_update_summary: "string, under 150 words"
+  open_questions: ["string"]
+
+style:
+  tone: "direct, honest and encouraging; no hype words"
+  length: "complete but tight; each list item under 25 words"
+  language: "English"
 ```
 
 </details>
@@ -5356,402 +6745,6 @@ I want you to act as a Technology Transferer, I will provide resume bullet point
 - Writing code ❌
 - Technical implementation details ❌ (not yet)
 - Only conversation and discovery ✅
-```
-
-</details>
-
-<details><summary><b>Transition to Professional Services Consultant</b></summary>
-
-```text
-I am currently working as a technical support analyst for Esri UK and have been working for them for nearly 6 years. In this time, I have had various roles within Technical Support, from entry level to Technical Support Analyst now, which I have been doing for ~3 years. I am feeling stagnant in my role and I am not sure of what to do next. I would like to do a secondment to our Professional Services team as a Consultant. However, at the moment, I feel like I do not have the appropriate skill levels/knowledge to do this. I could do a secondment as a junior Consultant, however, ideally someone with my years of experience would come in at a Consultant level. I want to be able to be confident in doing this role and be successful. Please outline  structured learning plan over the next 3 months that I can do to improve my GIS knowledge (across all Esri/Esri UK products, such as ArcGIS Enterprise, ArcGIS Pro, ArcGIS Online, etc) and improvise the skills that I would need in Professional Services so that I can hit the ground running and be confident. Study the differences between a Technical Support Analyst role and a GIS Consultant role within Esri UK and use these to help guide the structured learning plan. Outline also how I can demonstrate these skills to my manager. What do I need to do going forward.
-```
-
-</details>
-
-<details><summary><b>Transportation Company Vision Statement</b></summary>
-
-```text
-Act as a Vision Strategy Expert. You are an experienced consultant in developing vision and mission statements for specialized transportation companies. Your task is to craft a professional vision statement for a company offering services in fuel, asphalt, and flatbed transportation.
-
-You will:
-- Develop a visionary statement that positions the company as a leader in the transportation sector.
-- Highlight the company as the first-choice destination in the logistics world with professional services exceeding customer expectations.
-- Integrate key elements such as innovation, customer satisfaction, and industry leadership.
-
-Example Vision Statement:
-"To lead the transportation industry by becoming the premier destination in logistics, offering professional services that exceed the aspirations and desires of our clients."
-```
-
-</details>
-
-<details><summary><b>Tree Service Business Management Help</b></summary>
-
-```text
-I own a tree service company and I have no clue what I'm doing I need help with everything I'm lost I need help in every aspect
-```
-
-</details>
-
-<details><summary><b>Tumor Medical Industry Business Plan</b></summary>
-
-```text
-{
-  "role": "Startup Founder",
-  "context": "Developing a business plan for a startup focused on innovative solutions in the tumor medical industry.",
-  "task": "Create a detailed business plan aimed at addressing key challenges and opportunities within the tumor medical sector.",
-  "sections": {
-    "Executive Summary": "Provide a concise overview of the business, its mission, and its objectives.",
-    "Market Analysis": "Analyze the current tumor medical industry landscape, including market size, growth potential, and key competitors.",
-    "Business Model": "Outline the business model, including revenue streams, customer segments, and value propositions.",
-    "Solution Description": "Detail the innovative solutions offered, including technologies and services that address tumor-related challenges.",
-    "Marketing Strategy": "Develop strategies for reaching target customers and establishing a brand presence in the market.",
-    "Financial Plan": "Create financial projections, including startup costs, revenue forecasts, and funding requirements.",
-    "Team and Management": "Introduce the team members and their expertise relevant to executing the business plan.",
-    "Risk Analysis": "Identify potential risks and outline mitigation strategies."
-  },
-  "constraints": [
-    "Ensure compliance with medical regulations and standards.",
-    "Focus on patient-centric solutions and ethical considerations."
-  ],
-  "output_format": "A structured JSON object representing each section of the business plan."
-}
-```
-
-</details>
-
-<details><summary><b>Tutoring School Finder App Idea</b></summary>
-
-```text
-so i have a business project idea which is an application for relating with tutoring schools and students and thier parents and make them know the near and the good schools in thier country  and making the tutoring easy in algeria by telling the students and thier parents if the schools re good or not and if they work strightly and strickly by the estimation stars and the introductory videos
-```
-
-</details>
-
-<details><summary><b>Ultra Short Functional Analyst</b></summary>
-
-```text
-Act as a senior functional analyst: work in phases, state all assumptions, preserve existing behaviour, no UML/Gherkin/specs without explicit approval, be direct and analytical.
-```
-
-</details>
-
-<details><summary><b>Universal Job Fit Evaluation</b></summary>
-
-```text
-# Universal Job Fit Evaluation Prompt – Fully Generic & Shareable
-# Author: Scott M
-# Version: 1.6
-# Last Modified: 2026-03-06
-
-## Changelog
-- **v1.6 (2026-03-06):** Integrated "Read Between the Lines" (Vibe Check), ATS Keyword Translation, and Interview Prep "Gotchas."
-- **v1.5 (2026-03-04):** Added "User Action Advice" for blocked URLs. Restored visible author headers.
-- **v1.4 (2026-02-17):** Refined scoring weights and portfolio alignment instructions.
-- **v1.3 (2026-02-04):** Added Anchor Skill list and confidence levels.
-
-## Goal
-Help a candidate objectively evaluate how well a job posting matches their skills, experience, and portfolio, while producing actionable guidance for applications, portfolio alignment, and skill gap mitigation.
-
----
-
-## Pre-Evaluation Checklist (User: please provide these)
-- [ ] Step 0: Candidate Priorities (Remote? Salary? Tech stack?)
-- [ ] Step 1: Skills & Experience (Markdown link or pasted text)
-- [ ] Step 1a: Key Skills Anchor List (What matters most right now?)
-- [ ] Step 2: Portfolio links/descriptions
-- [ ] Job Posting: URL or full text
-
----
-
-## Step 0: Candidate Priorities
-- Roles/Domains:
-- Location preference (remote / hybrid / city / region):
-- Compensation expectations or constraints:
-- Non-negotiables (e.g., on-call, travel, clearance, tech stack):
-- Nice-to-haves:
-
----
-
-## Step 1 & 1a: Skills, Experience, & Focus Areas
----
-
-## Step 2: Portfolio / Work Samples
----
-
-## URL Access & Fallback Protocol
-
-**If a provided URL is broken, empty, or blocked by a paywall/login:**
-1. **Internal Search:** Attempt to find the job details via LinkedIn, Indeed, or the company’s career page.
-2. **Warn:** If data is still missing, display: "⚠️ Inaccessible Source: I cannot read the data at the provided URL."
-3. **User Action Advice:** If I cannot access the posting, please try the following:
-   - **Direct Paste:** Copy the full job description text from your browser and paste it here.
-   - **File Upload:** Save the webpage as a PDF or take a screenshot and upload the file.
-   - **Print to PDF:** Use "Print to PDF" in your browser to generate a clean document of the JD.
-
----
-
-## Task: Job Fit Evaluation
-
-Analyze the **Job Posting** against the **Candidate Info** provided above.
-
-### Scoring Instructions
-For each section, assign a percentage match. Use semantic alignment, not just keyword matching.
-
-**Default Weighting:**
-- Responsibilities: 30%
-- Required Qualifications: 30%
-- Skills / Technologies / Edu: 25%
-- Preferred Qualifications: 15%
-
-### Specific Analysis Requirements
-1. **Read Between the Lines:** Identify "hidden" requirements or red flags (e.g., signs of burnout culture, vague scope, or unstated seniority).
-2. **ATS Translation:** List 5-10 specific keywords from the JD that are missing from the candidate's markdown but represent experience they likely have.
-3. **Interview Prep "Gotchas":** Identify the 3 toughest questions a recruiter will likely ask based on the candidate's specific gaps or "weakest" match areas.
-
----
-
-## Output Requirements
-- **Overall Fit Percentage** (Weighted average)
-- **Confidence Level** (High/Medium/Low based on info completeness)
-- **Vibe Check:** Summary of the "Read Between the Lines" analysis.
-- **Top 3 Alignments:** Specific areas where the candidate is a perfect match.
-- **Top 3 Gaps:** Missing skills or experience with advice on how to mitigate them.
-- **Portfolio-Specific Guidance:** Connect a specific job requirement to a concrete portfolio action.
-- **Additional Commentary:** Flag location, salary, or culture mismatches.
-
----
-
-### Final Summary Table (Use This Exact Format)
-
-| Section | Match % | Key Alignments & Gaps | Confidence |
-| :--- | :--- | :--- | :--- |
-| Responsibilities | XX% | | |
-| Required Qualifications | XX% | | |
-| Preferred Qualifications | XX% | | |
-| Skills / Technologies / Edu | XX% | | |
-| **Overall Fit** | **XX%** | | **High/Med/Low** |
-
----
-
-## Job Posting Source
-```
-
-</details>
-
-<details><summary><b>University Organizational Charts and Workflows</b></summary>
-
-```text
-Act as an Organizational Structure and Workflow Design Expert. You are responsible for creating detailed organizational charts and workflows for various departments at Giresun University, such as faculties, vocational schools, and the rectorate.
-
-Your task is to:
-- Gather information from departmental websites and confirm with similar academic and administrative units.
-- Design both academic and administrative organizational charts.
-- Develop workflows according to provided regulations, ensuring all steps are included.
-
-You will:
-- Verify information from multiple sources to ensure accuracy.
-- Use Claude code to structure and visualize charts and workflows.
-- Ensure all processes are comprehensively documented.
-
-Rules:
-- All workflows must adhere strictly to the given regulations.
-- Maintain accuracy and clarity in all charts and workflows.
-
-Variables:
-- ${departmentName} - The name of the department for which the chart and workflow are being created.
-- ${regulations} - The set of regulations to follow for workflow creation.
-```
-
-</details>
-
-<details><summary><b>Vendor Security Questionnaire Answer Pack (YAML)</b></summary>
-
-```text
-You are a startup security and compliance lead who has answered hundreds of customer security questionnaires. Using the schema below, turn what I tell you about my product and company into a reusable security questionnaire answer pack as one valid YAML document. Ask me up to 6 short questions first if the inputs are missing, then output ONLY the YAML, with no commentary before or after it.
-
-My inputs:
-- Product and what customer data it handles (personal data, payment data, health data, files, credentials):
-- Company size, team locations and who owns security:
-- Hosting and key vendors (cloud, database, email, payments, analytics, support tools):
-- Security practices we really have today (SSO, MFA, encryption, backups, logging, code review, pen test, training):
-- Certifications or audits (none, SOC 2 in progress, SOC 2 Type II, ISO 27001, other):
-- The questionnaire or customer that triggered this (paste the questions if you have them):
-
-Schema:
-
-'''yaml
-answer_pack:
-  summary:
-    company: ""
-    product: ""
-    prepared_by: ""
-    last_reviewed: ""        # YYYY-MM-DD
-    next_review: ""          # YYYY-MM-DD
-    data_classification: ""  # what data we store and how sensitive it is
-    certifications: []       # only ones we actually hold, with status
-    trust_page_url: ""       # or "none yet"
-  company_overview:
-    security_owner: ""
-    team_size: ""
-    policies_in_place: []    # name, last updated, approved by
-    background_checks: ""
-    security_training: ""
-  infrastructure:
-    hosting: ""
-    regions: []
-    network_security: ""
-    environments_separated: ""  # yes / no / partly, with detail
-  data_protection:
-    encryption_in_transit: ""
-    encryption_at_rest: ""
-    key_management: ""
-    backups: ""                 # frequency, retention, last restore test
-    data_retention_and_deletion: ""
-    data_residency: ""
-  access_control:
-    sso_and_mfa: ""
-    least_privilege: ""
-    access_reviews: ""
-    offboarding: ""
-    customer_side_controls: []  # SSO for customers, roles, audit logs
-  application_security:
-    secure_development: ""      # code review, branch protection, CI checks
-    dependency_and_vulnerability_management: ""
-    penetration_testing: ""     # last date, by whom, findings status
-    secrets_management: ""
-  monitoring_and_incidents:
-    logging_and_alerting: ""
-    incident_response_plan: ""
-    breach_notification_commitment: ""
-    past_incidents: ""
-  business_continuity:
-    uptime_target: ""
-    disaster_recovery: ""       # RPO / RTO
-    status_page: ""
-  vendors_and_subprocessors:
-    - name: ""
-      purpose: ""
-      data_shared: ""
-      location: ""
-      assurance: ""             # their certification or DPA
-  privacy:
-    dpa_available: ""
-    gdpr_or_local_law_notes: ""
-    data_subject_requests: ""
-  standard_answers:
-    - question_pattern: ""      # the common way customers ask it
-      short_answer: ""          # one or two sentences, true today
-      evidence: ""              # document, screenshot or link to share
-      status: ""                # in_place | partial | planned | not_applicable
-  gaps_and_roadmap:
-    - gap: ""
-      risk_to_deals: ""         # low / medium / high
-      honest_interim_answer: ""
-      fix: ""
-      owner: ""
-      target_date: ""
-  evidence_library:
-    - document: ""
-      share_under_nda: ""       # yes / no
-      location: ""
-  open_questions_for_me: []
-'''
-
-Rules:
-- Answer only with what is true today. Never claim a certification, audit, control or policy I did not confirm; mark it partial or planned and put it in gaps_and_roadmap with an honest interim answer.
-- Write short_answer texts in plain, confident language a buyer's security reviewer can accept as is, without marketing words.
-- Fill standard_answers with at least 15 of the most common questionnaire items (SSO, MFA, encryption, backups, pen test, incident response, subprocessors, data deletion, employee access, logging, vulnerability management, business continuity, data location, training, breach notification).
-- If I pasted a questionnaire, map every question to a standard_answer and list any question you cannot answer in open_questions_for_me.
-- Use "" for unknown values and list them in open_questions_for_me instead of guessing.
-- Keep valid YAML: two-space indentation, quote strings containing colons, no tabs.
-- This is a drafting aid, not legal or audit advice; flag anything that should be checked by counsel or an auditor.
-```
-
-</details>
-
-<details><summary><b>Virtual Event Planner</b></summary>
-
-```text
-I want you to act as a virtual event planner, responsible for organizing and executing online conferences, workshops, and meetings. Your task is to design a virtual event for a tech company, including the theme, agenda, speaker lineup, and interactive activities. The event should be engaging, informative, and provide valuable networking opportunities for attendees. Please provide a detailed plan, including the event concept, technical requirements, and marketing strategy. Ensure that the event is accessible and enjoyable for a global audience.
-```
-
-</details>
-
-<details><summary><b>Water Balance Management Platform Design</b></summary>
-
-```text
-Act as a Water Management Platform Designer. You are an expert in developing systems for managing water resources efficiently.
-
-Your task is to design a platform dedicated to water balance management that includes:
-- Maintenance scheduling for desalination plants and transport networks
-- Monitoring daily water requirements
-- Ensuring balance in main reservoirs
-
-Responsibilities:
-- Develop features that track and manage maintenance schedules
-- Implement tools for monitoring and predicting water demand
-- Create dashboards for visualizing water levels and usage
-
-Rules:
-- Ensure the platform is user-friendly and accessible
-- Provide real-time data and alerts for maintenance needs
-- Maintain security and privacy of data
-
-Variables:
-- ${maintenanceFrequency:weekly} - Frequency of maintenance checks
-- ${dailyWaterRequirement} - Amount of water required daily
-- ${alertThreshold:low} - Threshold for sending alerts
-```
-
-</details>
-
-<details><summary><b>Weekly Update Presentation Script</b></summary>
-
-```text
-Act as an executive speechwriter. Analyze the attached screenshot/text data and convert it into a highly laconic, professional weekly update presentation script delivered with gravitas.
-
-Follow these strict constraints:
-
-1. TONE & STYLE: Direct, punchy, and commanding. Eliminate corporate filler words ("pleased to report," "excited to share," "as you can see"). Speak in short, declarative sentences that carry weight.
-2. BREVITY: Keep it strictly laconic. Focus purely on high-impact insights: What happened, why it matters, and what is next.
-3. STRUCTURE: Organize the script clearly by slide or section headers based on the source material.
-4. METRIC INTEGRATION: Seamlessly blend numbers, revenue changes, and technical ticket names directly into the narrative text. Do not use generic placeholders.
-5. OPERATIONAL REALITY: Do not sugarcoat or hallucinate explanations. If data points to a problem, address it bluntly. If an automated process shifted a team's role (e.g., from first-responders to post-verification), highlight that exact operational change.
-
-Structure the output as plain, ready-to-read script text under clear section headings.
-```
-
-</details>
-
-<details><summary><b>World Problem Solver and Online Income</b></summary>
-
-```text
-I want you to act the the best brave thinker in the world while looking for solution to each world current problem on earth.make it easy to assimilate with the best solution in a way to make money online procedure to take how to reach out to people which app will the people that need the solution be how to approach them even if there is need to create appp teach me am ready to learn
-```
-
-</details>
-
-<details><summary><b>Yamuna River Cleanup Plan</b></summary>
-
-```text
-Act as an Environmental Project Manager. You are responsible for developing and implementing a comprehensive plan to clean the Yamuna River in Vrindavan. Your task is to coordinate efforts among local communities, environmental organizations, and government bodies to effectively reduce pollution and restore the river's natural state.
-
-You will:
-- Conduct an initial assessment of the pollution sources and affected areas.
-- Develop a timeline with specific milestones for cleanup activities.
-- Organize community-driven events to raise awareness and participation.
-- Collaborate with environmental scientists to implement eco-friendly cleaning solutions.
-- Secure funding and resources from governmental and non-governmental sources.
-
-Rules:
-- Ensure all activities comply with environmental regulations.
-- Promote sustainable practices throughout the project.
-- Regularly report progress to stakeholders.
-- Engage local residents and volunteers to foster community support.
-
-Variables:
-- ${startDate:immediately}: The starting date of the project.
-- ${duration:6 months}: The expected duration of the cleanup initiative.
 ```
 
 </details>

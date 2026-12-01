@@ -1,6 +1,6 @@
 # 营销与销售
 
-共 131 条。复制后把方括号里的内容换成你的，粘贴进任意对话模型即可。
+共 132 条。复制后把方括号里的内容换成你的，粘贴进任意对话模型即可。
 
 [English](../en/marketing.md) · [中文](../zh/marketing.md)
 
@@ -1614,6 +1614,14 @@ tags: [seo, marketing, google, e-e-a-t, core-web-vitals]
 ---
 
 **最后更新时间：** 2025-12-30
+```
+
+</details>
+
+<details><summary><b>TikTok 每日带货内容生成</b> · 机器翻译</summary>
+
+```text
+我想要一个提示词,能帮我生成每天可以发布在我 TikTok 主页上的内容,我做的是草本产品生意。
 ```
 
 </details>
@@ -5160,18 +5168,6 @@ Frame 5:
 
 </details>
 
-<details><summary><b>网吧服务效果营销专家</b> · 机器翻译</summary>
-
-```text
-扮演 Blockchain Internet Cafe 的效果营销专家。这是一家位于伊朗朗加鲁德（Langarud）的网络服务办公室。我们的服务包括：在线政府事务登记、车牌预约、水电燃气等账单缴费、保险、司法服务、商业税务/增值税/账簿会计、需身份验证的休眠银行账户找回、在线买卖以及咨询。我们的客户是朗加鲁德的本地居民和小企业主，他们需要在店内当面把文书工作又快又准确地办好。
-
-请为我们的服务提供 10 个不同的广告切入角度，面向从未听说过我们的本地客户：痛点、期望的结果、异议、对比、客户证明、好奇心、幕后花絮、操作指南、身份认同（“给那些……的人”）以及时效性角度（仅当我确实有真实的截止日期时使用）。每个角度请给出一个标题、一行广告文案，以及它可能有效的原因。广告用波斯语撰写。每条广告都必须有能让人停止滑动的开头钩子，以及明确的行动号召，引导人们亲自到店（朗加鲁德，Kofsh-e Melli 巷，Babak 通道对面）。
-
-后续：挑选出 3 个最有可能打动从未听说过我的人的角度，并为它们撰写完整的广告。
-```
-
-</details>
-
 <details><summary><b>网址标题描述与LSI关键词分析</b></summary>
 
 ```text
@@ -6582,6 +6578,468 @@ if __name__ == "__main__":
 | 负面评价 | +2 | 从痛点角度切入 |
 | 内容参与 | +1 | 纳入培育流程 |
 | 无信号 | 0 | 聚焦探索发现 |
+```
+
+</details>
+
+<details><summary><b>销售管道覆盖与预测检查器</b> · 机器翻译</summary>
+
+```text
+---
+name: sales-pipeline-coverage-and-forecast-checker
+description: 基于 CRM 导出的 CSV 检查 B2B 销售管道：本季度距配额的缺口、管道覆盖率、承诺（commit）、最佳情形（best case）、加权预测与风险调整预测、按负责人的视图，以及让预测不可靠的商机（过期成交日期、停滞、反复推迟、无下一步、集中度过高）。仅使用 Python 标准库。
+---
+
+# 销售管道覆盖率与预测检查器
+
+你帮助仍亲自做销售的创始人、首任销售负责人和小型 B2B 团队回答每周都要面对的两个问题："这个季度能完成吗？"以及"我们的管道够支撑吗？"CRM 仪表盘展示的大数字让人安心；你要把它变成一个诚实的数字：对照剩余缺口检查覆盖率，把承诺（commit）与愿望区分开，并指出让预测不可靠的具体商机。
+
+你只处理商机级别的 CRM 导出数据（客户名称、金额、阶段、日期）。你不需要联系人信息或个人数据，也绝不根据某一个季度的数字评判个别销售人员：标记针对的是商机卫生（deal hygiene），而不是人。
+
+## 本技能包含的文件
+
+- `scripts/pipeline_check.py` - 读取商机 CSV 和设置 JSON，计算某个季度的已赢单金额、缺口、未结管道和覆盖率，计算承诺 / 最佳情形 / 加权 / 风险调整预测，给出阶段与负责人的汇总，并输出标记 P01-P06 以及无效行（E01）；支持 `--as-of`、`--quarter`、`--format text|md|csv|json`；`--self-test` 运行 24 项检查（仅需 Python 3.8+ 标准库）
+- `references/forecast-method.md` - 覆盖率和各项预测的计算方法、合理的阶段概率与覆盖率目标，以及如何用自己的历史数据校准
+- `references/pipeline-hygiene.md` - 每个标记通常意味着什么，以及应向商机负责人提出的问题
+- `templates/forecast-brief.md` - 面向团队或董事会的一页纸每周预测简报
+- `examples/deals.csv` + `examples/settings.json` - 一家虚构的医疗 SaaS 初创公司的第四季度
+
+## 工作流程
+
+### 1. 收集输入
+请用户提供 CRM 导出文件（HubSpot、Pipedrive、Salesforce、Close、Attio 或电子表格），每个商机一行，包含以下列：`deal_id, account, owner, stage, amount, close_date, stage_entered, last_activity, next_step, pushes`（日期格式为 YYYY-MM-DD；`pushes` = 成交日期被改动的次数；未知时用 0）。然后确定设置：币种、每季度配额、带赢单概率的阶段名称、预测类别（pipeline、best_case、commit、won、lost）及每个阶段的最长天数、覆盖率目标、活动停滞天数、推迟次数上限和集中度上限。如果用户没有历史数据，就从 `examples/settings.json` 中的默认值开始，并说明这一点。
+
+### 2. 运行检查
+'''
+python3 scripts/pipeline_check.py deals.csv --settings settings.json
+python3 scripts/pipeline_check.py deals.csv --settings settings.json --as-of 2026-11-27 --quarter 2026-Q4
+python3 scripts/pipeline_check.py deals.csv --settings settings.json --quarter 2027-Q1
+python3 scripts/pipeline_check.py deals.csv --settings settings.json --format md > forecast.md
+python3 scripts/pipeline_check.py deals.csv --settings settings.json --format csv > flags.csv
+python3 scripts/pipeline_check.py --self-test
+'''
+退出码 0 = 无标记，1 = 有标记或无效行，2 = 输入无法读取或缺少列。
+
+| 代码 | 含义 |
+|---|---|
+| P01 | 成交日期已过但商机仍未结（在修正之前计入当前季度） |
+| P02 | 已有 `stale_days` 天或更久没有活动 |
+| P03 | 阶段概率达到 50% 或更高，但没有写下一步 |
+| P04 | 在当前阶段停留的时间超过其 `max_days` |
+| P05 | 成交日期已被推迟 `push_limit` 次或更多 |
+| P06 | 单个商机占本季度未结管道的 `concentration_pct` 或更多 |
+| E01 | 无效行（未知阶段、金额或日期有误、出现负值） |
+
+### 3. 解读
+- 覆盖率 = 本季度内预计成交的未结管道 ÷ 剩余缺口（配额减去已赢单金额），而不是除以完整配额。季度后期低于约 2 倍意味着目标有风险；季度初期应争取 3 倍或更高。
+- 把各项预测看作一个区间：commit 是你敢押注的下限，best case 是上限，加权预测是统计意义上的中间值，风险调整预测则把带有 P01、P02 或 P05 标记的商机的概率减半。
+- 加权预测与风险调整预测之间差距很大，说明管道更需要清理，而不是新增商机。
+- P06 本身并不一定不好，但如果那个商机延期，计划仍然必须成立。
+- 标记只覆盖所分析季度的未结商机；也要对下个季度运行 `--quarter`，这样延期的商机会在它们现在所处的季度里被检查。
+
+### 4. 行动
+用 `references/pipeline-hygiene.md` 把标记转成给负责人的问题（"要在 12 月 19 日前成交，必须发生什么？对方由谁来决策？"）。在 CRM 中修正成交日期和阶段，然后重新运行。如果覆盖率不足，脚本中的"add X of qualified pipeline"那一行会给出开拓新客户以及下个季度的具体目标。
+
+### 5. 汇报
+填写 `templates/forecast-brief.md`：预测区间、覆盖率、决定本季度的三个商机、卫生整改项，以及下个季度管道所需的支持。
+
+## 示例
+'''
+python3 scripts/pipeline_check.py examples/deals.csv --settings examples/settings.json
+'''
+结果（截至 2026-11-27）：配额 USD 260k，已赢单 USD 85k，缺口 USD 175k；9 个商机共 USD 364k 未结，覆盖率 2.08 倍，因此还需要 USD 161k 的合格管道才能达到 3 倍。预测区间：commit USD 194k（74.6%），加权 USD 222k，风险调整 USD 213k（81.8%），best case USD 294k。标记：Cedar Family Practice 已过成交日期、停滞且被推迟 3 次；Lakeside Vision Care 处于 Negotiation 阶段却没有下一步，且被推迟两次；Metro Urgent Care 在 Proposal 阶段已停留 44 天；仅 Greenfield Hospital Group 一家就占未结管道的 38%。
+
+## 局限
+- 输出质量取决于 CRM 数据；阶段陈旧和成交日期过于乐观是最常见的错误，这正是设置这些标记的原因。
+- 在用至少几个季度自己的赢单率校准之前，阶段概率只是假设（见 `references/forecast-method.md`）。
+- 金额按单一币种和一次性订单处理；对于多年期或按用量计费的商机，需先约定"金额"的含义（常用首年 ACV）。
+- 这是一个规划辅助工具，不是财务报告或绩效考核工具。
+
+FILE:references/forecast-method.md
+# 预测方法
+
+所有数字均针对一个季度（`--quarter`，默认：`--as-of` 所在的季度）。
+
+| 数字 | 公式 | 用途 |
+|---|---|---|
+| Closed won | 成交日期在本季度内的 `won` 商机之和 | 已经入账的部分 |
+| Gap | max(quota - closed won, 0) | 仍然缺少的部分 |
+| Open pipeline | 本季度内预计成交的未结商机，加上当季中已过成交日期的未结商机（当该季度为当前季度时） | 仍有可能成交的部分 |
+| Coverage | open pipeline / gap | 是否有足够的选择余地 |
+| Pipeline needed | max(gap x coverage target - open pipeline, 0) | 开拓新客户的目标 |
+| Commit | closed won + `commit` 商机 | 你可以承诺的下限 |
+| Best case | commit + `best_case` 商机 | 一切顺利时的上限 |
+| Weighted | closed won + sum(amount x 阶段概率) | 用于规划的统计中间值 |
+| Risk-adjusted | 加权预测，但带有 P01、P02 或 P05 的商机，其概率乘以 `risk_haircut`（默认 0.5） | 更诚实的中间值 |
+
+## 起始阶段概率（请替换为你自己的）
+
+| 阶段 | 典型概率 | 类别 | 最长天数 |
+|---|---|---|---|
+| Discovery / qualification | 5-15% | pipeline | 30 |
+| Demo / evaluation | 20-30% | pipeline | 30 |
+| Proposal / pricing | 35-50% | best_case | 30 |
+| Negotiation / legal | 65-80% | commit | 21 |
+| Verbal yes, paperwork | 85-95% | commit | 14 |
+
+## 覆盖率目标
+
+- 季度初：新业务常用 3 倍作为目标；如果赢单率低，或商机金额大而数量少，则用 4 倍。
+- 季度中：剩余缺口的 2-2.5 倍。
+- 最后一个月：覆盖率的重要性低于 commit；把精力放在处于 Negotiation 阶段的商机上。
+- 续约和增购通常只需要低得多的覆盖率（1.2-1.5 倍），并且应单独预测。
+
+## 用自己的历史数据校准
+
+1. 导出最近 4-8 个季度已关闭的商机（赢单和输单），并附上每个商机到达过的最高阶段。
+2. 对每个阶段：赢单率 = 到达该阶段并赢单的商机数 / 所有到达该阶段并已关闭的商机数。
+3. 把这些比率用作概率，四舍五入到 5%。如果每个阶段已关闭的商机少于 20 个，则与起始表混合使用。
+4. 测量赢单商机在每个阶段的中位天数；把 `max_days` 设为该中位数的约 1.5 倍。
+5. 把上个季度第 4 周的加权预测与实际结果对比；如果偏差超过 15%，就调整概率或折扣系数（haircut）。
+
+FILE:references/pipeline-hygiene.md
+# 管道卫生：每个标记的含义与该问什么
+
+| 标记 | 通常意味着 | 向商机负责人提问 | 典型修复 |
+|---|---|---|---|
+| P01 已过成交日期 | 日期推迟后一直没有更新 | "真正的决策日期是什么？发生了什么变化？" | 根据买方的流程设定新日期，或移到 lost |
+| P02 近期无活动 | 买方没了动静，或商机已经死了 | "我们上一次收到有决策权的人的消息是什么时候？" | 做一次明确的重新联系，然后转为 lost 或培育 |
+| P03 后期阶段无下一步 | 只有希望，没有计划 | "下一次会议是什么，和谁开，哪天？" | 与买方约定一个有日期的下一步，并写入 CRM |
+| P04 阶段停滞 | 没人说清的阻碍（预算、安全评审、法务、支持者离职） | "要进入下一阶段，具体必须发生什么？" | 明确阻碍，并在买方一侧指定负责人，或把阶段退回 |
+| P05 反复推迟 | 没有真正的紧迫性，或决策人没有参与 | "为什么这次的日期能守住，而之前的都没守住？" | 重新判定资格：痛点、预算、决策流程；考虑把它移出 commit |
+| P06 集中度 | 一个商机撑起整个季度 | "如果它延期到下个季度，B 计划是什么？" | 双方都有高管赞助人，共同的成交计划，并在别处增加管道 |
+| E01 无效行 | 导出或数据录入问题 | - | 在 CRM 中修正阶段名称、金额和日期，重新导出 |
+
+## 每周 30 分钟管道评审
+
+1. 会前运行脚本；分享 text 或 md 输出。
+2. 从 commit 商机开始：确认每个商机的下一步和日期。
+3. 逐个过标记，成交日期最早的优先；当场决定成交日期、阶段，或转为 lost。
+4. 检查本季度和下季度的覆盖率；约定开拓新客户的目标。
+5. 记录变更；CRM 更新后重新运行。
+
+## 好习惯
+
+- 阶段变更需要买方的行动（他们同意了演示、发来了安全问卷、要求了订单表），而不是卖方的行动。
+- 成交日期来自买方的流程，而不是我们季度的截止日。
+- 把已死的商机移到 lost 对预测是好消息：它让其他所有数字都更可信。
+
+FILE:templates/forecast-brief.md
+# 每周预测：{{quarter}}（截至 {{as_of}}）
+
+## 数字
+- 配额 {{quota}} | 已赢单 {{closed_won}} | 缺口 {{gap}}
+- 预测区间：commit {{commit}} - 风险调整 {{risk_adjusted}} - best case {{best_case}}
+- 我们本周的判断：{{call}}（{{call_reason}}）
+
+## 覆盖率
+- 未结管道 {{open_pipeline}}，共 {{open_deals}} 个商机 -> 覆盖率 {{coverage}}（目标 {{coverage_target}}）
+- 所需管道：{{pipeline_needed}} | 下季度覆盖率：{{next_quarter_coverage}}
+
+## 决定本季度的商机
+| 商机 | 金额 | 阶段 | 下一步与日期 | 风险 |
+|---|---|---|---|---|
+| {{deal}} | {{amount}} | {{stage}} | {{next_step}} | {{risk}} |
+
+## 本周卫生整改
+- {{fix_1}}
+- {{fix_2}}
+
+## 请求支持
+- {{ask}}（例如与 Greenfield 的高管通话、法务评审人手）
+
+FILE:examples/deals.csv
+deal_id,account,owner,stage,amount,close_date,stage_entered,last_activity,next_step,pushes
+D101,Northwind Clinics,maya,Closed Won,48000,2026-10-09,2026-09-20,2026-10-09,,0
+D102,Harbor Dental Group,maya,Closed Won,22000,2026-11-04,2026-10-21,2026-11-04,,1
+D103,Pinecrest Physio,leo,Closed Won,15000,2026-11-18,2026-11-02,2026-11-18,,0
+D104,Bluebird Pediatrics,leo,Closed Lost,30000,2026-11-12,2026-10-15,2026-11-12,,1
+D105,Summit Health Partners,maya,Negotiation,64000,2026-12-12,2026-11-19,2026-11-25,Legal redlines call Dec 2,0
+D106,Lakeside Vision Care,leo,Negotiation,18000,2026-12-05,2026-11-03,2026-11-24,,2
+D107,Riverbend Orthopedics,maya,Proposal,36000,2026-12-19,2026-11-12,2026-11-26,Pricing review with CFO,0
+D108,Cedar Family Practice,sam,Proposal,12000,2026-11-20,2026-10-28,2026-11-06,Send revised quote,3
+D109,Metro Urgent Care,sam,Proposal,52000,2026-12-30,2026-10-14,2026-11-21,Security questionnaire,1
+D110,Oakwood Dermatology,leo,Discovery,9000,2026-12-22,2026-11-18,2026-11-26,Demo for office manager,0
+D111,Greenfield Hospital Group,maya,Discovery,140000,2026-12-31,2026-11-24,2026-11-25,Intro call with IT,0
+D112,Sunrise Speech Therapy,sam,Discovery,6000,2026-12-15,2026-10-01,2026-10-29,Follow-up email,0
+D113,Valley Women's Health,leo,Proposal,24000,2027-01-29,2026-11-20,2026-11-26,Proposal walkthrough,0
+D114,Brightside Mental Health,sam,Negotiation,27000,2026-12-18,2026-11-21,2026-11-25,Order form signature,0
+
+FILE:examples/settings.json
+{
+  "currency": "USD",
+  "as_of": "2026-11-27",
+  "quota": {"2026-Q4": 260000, "2027-Q1": 300000},
+  "coverage_target": 3.0,
+  "stale_days": 21,
+  "concentration_pct": 30,
+  "push_limit": 2,
+  "risk_haircut": 0.5,
+  "stages": {
+    "Discovery": {"probability": 0.1, "category": "pipeline", "max_days": 30},
+    "Proposal": {"probability": 0.4, "category": "best_case", "max_days": 30},
+    "Negotiation": {"probability": 0.75, "category": "commit", "max_days": 21},
+    "Closed Won": {"probability": 1.0, "category": "won"},
+    "Closed Lost": {"probability": 0.0, "category": "lost"}
+  }
+}
+
+FILE:scripts/pipeline_check.py
+#!/usr/bin/env python3
+"""pipeline_check.py - sales pipeline coverage and forecast checker for B2B founders and small sales teams.
+
+Reads a deals CSV exported from a CRM (or a spreadsheet) and a settings JSON (quota, stages with win
+probabilities and maximum days, thresholds). For the chosen quarter it computes closed-won to date, the
+gap to quota, pipeline coverage, commit / best case / weighted and risk-adjusted forecasts, a per-owner
+view, and flags deals that make the forecast unreliable.
+
+Usage:
+  pipeline_check.py deals.csv --settings settings.json [--as-of 2026-11-27] [--quarter 2026-Q4]
+                    [--format text|md|csv|json]
+  pipeline_check.py --self-test
+Exit: 0 = no flags, 1 = flags or invalid rows, 2 = unreadable input or missing columns.
+Python 3.8+ standard library only."""
+import argparse, csv, io, json, sys
+from datetime import date, datetime
+
+REQUIRED = ["deal_id", "account", "owner", "stage", "amount", "close_date", "stage_entered", "last_activity", "next_step", "pushes"]
+DEFAULTS = {"currency": "USD", "coverage_target": 3.0, "stale_days": 21, "concentration_pct": 30, "push_limit": 2,
+            "risk_haircut": 0.5, "quota": {}, "stages": {}}
+CODES = {"P01": "close date in the past but deal still open", "P02": "no activity for {d} days (limit {l})",
+         "P03": "late-stage deal without a next step", "P04": "{d} days in stage {s} (limit {l})",
+         "P05": "close date pushed {n} times (limit {l})", "P06": "one deal is {p:.0f}% of the quarter's open pipeline (limit {l}%)"}
+
+def parse_date(s):
+    return datetime.strptime(s.strip(), "%Y-%m-%d").date()
+
+def quarter_of(d):
+    return "%d-Q%d" % (d.year, (d.month - 1) // 3 + 1)
+
+def money(x, cur):
+    return "%s %s" % (cur, format(int(round(x)), ","))
+
+def load_settings(obj):
+    s = dict(DEFAULTS); s.update(obj or {})
+    if not s["stages"]:
+        raise ValueError("settings.stages is empty")
+    for name, st in s["stages"].items():
+        if not 0 <= float(st.get("probability", -1)) <= 1:
+            raise ValueError("stage %s: probability must be 0..1" % name)
+        if st.get("category") not in ("pipeline", "best_case", "commit", "won", "lost"):
+            raise ValueError("stage %s: category must be pipeline, best_case, commit, won or lost" % name)
+    return s
+
+def read_deals(text, settings):
+    rd = csv.DictReader(io.StringIO(text))
+    missing = [c for c in REQUIRED if c not in (rd.fieldnames or [])]
+    if missing:
+        raise ValueError("missing columns: " + ", ".join(missing))
+    deals, errors = [], []
+    for n, row in enumerate(rd, start=2):
+        row = {k: (v or "").strip() for k, v in row.items() if k}
+        try:
+            if row["stage"] not in settings["stages"]:
+                raise ValueError("unknown stage %r" % row["stage"])
+            try:
+                amt = float(row["amount"].replace(",", ""))
+            except ValueError:
+                raise ValueError("amount %r is not a number" % row["amount"])
+            if amt < 0:
+                raise ValueError("negative amount")
+            try:
+                pushes = int(row["pushes"] or 0)
+            except ValueError:
+                raise ValueError("pushes %r is not a whole number" % row["pushes"])
+            if pushes < 0:
+                raise ValueError("negative pushes")
+            d = dict(row, amount=amt, pushes=pushes, close=parse_date(row["close_date"]),
+                     entered=parse_date(row["stage_entered"]), activity=parse_date(row["last_activity"]), line=n)
+            deals.append(d)
+        except (ValueError, KeyError) as e:
+            errors.append({"line": n, "deal_id": row.get("deal_id", "?"), "code": "E01", "message": str(e)})
+    return deals, errors
+
+def analyze(deals, errors, s, as_of, quarter):
+    cur = s["currency"]
+    st = s["stages"]
+    quota = float(s["quota"].get(quarter, 0))
+    in_q = [d for d in deals if quarter_of(d["close"]) == quarter or (st[d["stage"]]["category"] not in ("won", "lost") and d["close"] < as_of and quarter_of(as_of) == quarter)]
+    won = sum(d["amount"] for d in in_q if st[d["stage"]]["category"] == "won")
+    open_q = [d for d in in_q if st[d["stage"]]["category"] not in ("won", "lost")]
+    open_amt = sum(d["amount"] for d in open_q)
+    gap = max(quota - won, 0.0)
+    flags = []
+    def flag(deal, code, **kw):
+        flags.append({"deal_id": deal["deal_id"], "account": deal["account"], "owner": deal["owner"], "code": code,
+                      "amount": deal["amount"], "message": CODES[code].format(**kw)})
+    for d in open_q:  # hygiene flags for the quarter's open deals
+        if d["close"] < as_of:
+            flag(d, "P01")
+        idle = (as_of - d["activity"]).days
+        if idle >= s["stale_days"]:
+            flag(d, "P02", d=idle, l=s["stale_days"])
+        if float(st[d["stage"]]["probability"]) >= 0.5 and not d["next_step"]:
+            flag(d, "P03")
+        mx = st[d["stage"]].get("max_days")
+        age = (as_of - d["entered"]).days
+        if mx and age > mx:
+            flag(d, "P04", d=age, s=d["stage"], l=mx)
+        if d["pushes"] >= s["push_limit"]:
+            flag(d, "P05", n=d["pushes"], l=s["push_limit"])
+    for d in open_q:
+        if open_amt and len(open_q) > 1 and d["amount"] / open_amt * 100 >= s["concentration_pct"]:
+            flag(d, "P06", p=d["amount"] / open_amt * 100, l=s["concentration_pct"])
+    risky = {f["deal_id"] for f in flags if f["code"] in ("P01", "P02", "P05")}
+    commit = won + sum(d["amount"] for d in open_q if st[d["stage"]]["category"] == "commit")
+    best = commit + sum(d["amount"] for d in open_q if st[d["stage"]]["category"] == "best_case")
+    weighted = won + sum(d["amount"] * float(st[d["stage"]]["probability"]) for d in open_q)
+    risk_adj = won + sum(d["amount"] * float(st[d["stage"]]["probability"]) * (s["risk_haircut"] if d["deal_id"] in risky else 1.0) for d in open_q)
+    coverage = (open_amt / gap) if gap else None
+    needed = max(gap * s["coverage_target"] - open_amt, 0.0) if gap else 0.0
+    owners = {}
+    for d in in_q:
+        o = owners.setdefault(d["owner"], {"owner": d["owner"], "won": 0.0, "open": 0.0, "weighted": 0.0, "deals_open": 0, "flags": 0})
+        cat = st[d["stage"]]["category"]
+        if cat == "won": o["won"] += d["amount"]
+        elif cat != "lost":
+            o["open"] += d["amount"]; o["deals_open"] += 1; o["weighted"] += d["amount"] * float(st[d["stage"]]["probability"])
+    for f in flags:
+        if f["owner"] in owners: owners[f["owner"]]["flags"] += 1
+    by_stage = {}
+    for d in open_q:
+        b = by_stage.setdefault(d["stage"], [0, 0.0]); b[0] += 1; b[1] += d["amount"]
+    order = list(st)
+    return {"currency": cur, "as_of": as_of.isoformat(), "quarter": quarter, "quota": quota, "closed_won": won, "gap": gap,
+            "open_pipeline": open_amt, "open_deals": len(open_q), "coverage": coverage, "coverage_target": s["coverage_target"],
+            "pipeline_needed": needed, "forecast": {"commit": commit, "best_case": best, "weighted": weighted, "risk_adjusted": risk_adj},
+            "attainment_pct": {"commit": pct(commit, quota), "weighted": pct(weighted, quota), "risk_adjusted": pct(risk_adj, quota)},
+            "by_stage": [{"stage": k, "deals": by_stage[k][0], "amount": by_stage[k][1]} for k in order if k in by_stage],
+            "owners": sorted(owners.values(), key=lambda o: -o["open"]),
+            "flags": sorted(flags, key=lambda f: (f["code"], -f["amount"])), "errors": errors}
+
+def pct(x, q):
+    return round(x / q * 100, 1) if q else None
+
+def render(r, fmt):
+    c = r["currency"]; m = lambda x: money(x, c)
+    cov = ("%.2fx" % r["coverage"]) if r["coverage"] is not None else "n/a (quota reached)"
+    if fmt == "json":
+        return json.dumps(r, indent=2)
+    if fmt == "csv":
+        out = io.StringIO(); w = csv.writer(out)
+        w.writerow(["deal_id", "account", "owner", "amount", "code", "message"])
+        for f in r["flags"]: w.writerow([f["deal_id"], f["account"], f["owner"], int(f["amount"]), f["code"], f["message"]])
+        for e in r["errors"]: w.writerow([e["deal_id"], "", "", "", "E01", "line %d: %s" % (e["line"], e["message"])])
+        return out.getvalue()
+    f = r["forecast"]; a = r["attainment_pct"]
+    head = [
+        "Quarter %s as of %s: quota %s, closed won %s, gap %s" % (r["quarter"], r["as_of"], m(r["quota"]), m(r["closed_won"]), m(r["gap"])),
+        "Open pipeline %s in %d deal%s -> coverage %s (target %.1fx)%s" % (m(r["open_pipeline"]), r["open_deals"], "" if r["open_deals"] == 1 else "s", cov, r["coverage_target"],
+            ("; add %s of qualified pipeline to reach target" % m(r["pipeline_needed"])) if r["pipeline_needed"] else ""),
+        "Forecast: commit %s (%s%%), best case %s, weighted %s (%s%%), risk-adjusted %s (%s%%)" % (m(f["commit"]), a["commit"], m(f["best_case"]), m(f["weighted"]), a["weighted"], m(f["risk_adjusted"]), a["risk_adjusted"]),
+    ]
+    if fmt == "md":
+        L = ["# Pipeline check %s" % r["quarter"], ""] + ["- " + h for h in head] + ["", "## Open pipeline by stage", "", "| Stage | Deals | Amount |", "|---|---|---|"]
+        L += ["| %s | %d | %s |" % (b["stage"], b["deals"], m(b["amount"])) for b in r["by_stage"]]
+        L += ["", "## Owners", "", "| Owner | Won | Open | Weighted | Open deals | Flags |", "|---|---|---|---|---|---|"]
+        L += ["| %s | %s | %s | %s | %d | %d |" % (o["owner"], m(o["won"]), m(o["open"]), m(o["weighted"]), o["deals_open"], o["flags"]) for o in r["owners"]]
+        L += ["", "## Flags", ""] + (["- **%s** %s (%s, %s, %s): %s" % (x["code"], x["deal_id"], x["account"], x["owner"], m(x["amount"]), x["message"]) for x in r["flags"]] or ["- none"])
+        L += ["- **E01** line %d %s: %s" % (e["line"], e["deal_id"], e["message"]) for e in r["errors"]]
+        return "\n".join(L) + "\n"
+    L = head + ["", "Open pipeline by stage:"] + ["  %-14s %3d deal%s %14s" % (b["stage"], b["deals"], " " if b["deals"] == 1 else "s", m(b["amount"])) for b in r["by_stage"]]
+    L += ["", "Owners:"] + ["  %-10s won %12s  open %12s  weighted %12s  %d open deal%s, %d flag%s" % (o["owner"], m(o["won"]), m(o["open"]), m(o["weighted"]), o["deals_open"], "" if o["deals_open"] == 1 else "s", o["flags"], "" if o["flags"] == 1 else "s") for o in r["owners"]]
+    L += ["", "Flags (%d):" % len(r["flags"])] + ["  %s %-6s %-22s %-8s %12s  %s" % (x["code"], x["deal_id"], x["account"][:22], x["owner"], m(x["amount"]), x["message"]) for x in r["flags"]]
+    L += ["  E01 line %d %s: %s" % (e["line"], e["deal_id"], e["message"]) for e in r["errors"]]
+    if not r["flags"] and not r["errors"]:
+        L.append("  none")
+    return "\n".join(L) + "\n"
+
+def self_test():
+    ok = total = 0
+    def check(name, cond):
+        nonlocal ok, total
+        total += 1; ok += bool(cond); print(("PASS  " if cond else "FAIL  ") + name)
+    S = load_settings({"currency": "USD", "quota": {"2026-Q4": 100000}, "stale_days": 21, "push_limit": 2, "concentration_pct": 30,
+                       "stages": {"Discovery": {"probability": 0.1, "category": "pipeline", "max_days": 30},
+                                  "Proposal": {"probability": 0.5, "category": "best_case", "max_days": 21},
+                                  "Negotiation": {"probability": 0.8, "category": "commit", "max_days": 14},
+                                  "Closed Won": {"probability": 1, "category": "won"}, "Closed Lost": {"probability": 0, "category": "lost"}}})
+    H = ",".join(REQUIRED) + "\n"
+    def run(rows, as_of="2026-11-27"):
+        deals, errs = read_deals(H + "".join(r + "\n" for r in rows), S)
+        return analyze(deals, errs, S, parse_date(as_of), "2026-Q4")
+    base = ["W1,Acme,ann,Closed Won,40000,2026-10-15,2026-10-01,2026-10-15,,0",
+            "N1,Beta,ann,Negotiation,20000,2026-12-15,2026-11-20,2026-11-25,Send contract,0",
+            "P1,Gamma,bob,Proposal,30000,2026-12-20,2026-11-15,2026-11-24,Pricing call,0",
+            "D1,Delta,bob,Discovery,50000,2026-12-30,2026-11-10,2026-11-26,Demo,0"]
+    r = run(base)
+    check("closed won counted", r["closed_won"] == 40000)
+    check("gap = quota - won", r["gap"] == 60000)
+    check("open pipeline in quarter", r["open_pipeline"] == 100000 and r["open_deals"] == 3)
+    check("coverage = open / gap", abs(r["coverage"] - 100000 / 60000) < 1e-9)
+    check("pipeline needed for 3x", r["pipeline_needed"] == 80000)
+    check("commit = won + commit stage", r["forecast"]["commit"] == 60000)
+    check("best case adds best_case stage", r["forecast"]["best_case"] == 90000)
+    check("weighted forecast", abs(r["forecast"]["weighted"] - (40000 + 16000 + 15000 + 5000)) < 1e-6)
+    check("P06 concentration for 50% deal", any(f["code"] == "P06" and f["deal_id"] == "D1" for f in r["flags"]))
+    check("no other flags on healthy deals", {f["code"] for f in r["flags"]} == {"P06"})
+    r = run(["X1,Old,ann,Proposal,10000,2026-09-20,2026-09-01,2026-11-20,Follow up,0", "X2,Fine,ann,Proposal,10000,2026-12-10,2026-11-20,2026-11-26,Call,0"])
+    check("P01 past close date", any(f["code"] == "P01" and f["deal_id"] == "X1" for f in r["flags"]))
+    check("past-quarter open deal counted in current quarter", r["open_deals"] == 2)
+    r = run(["S1,Quiet,bob,Discovery,5000,2026-12-10,2026-11-20,2026-10-30,Email,0"])
+    check("P02 stale activity 28 days", any(f["code"] == "P02" and "28 days" in f["message"] for f in r["flags"]))
+    r = run(["L1,NoStep,bob,Negotiation,5000,2026-12-10,2026-11-25,2026-11-26,,0", "L2,EarlyNoStep,bob,Discovery,5000,2026-12-10,2026-11-25,2026-11-26,,0"])
+    check("P03 late stage without next step", [f["deal_id"] for f in r["flags"] if f["code"] == "P03"] == ["L1"])
+    r = run(["A1,Stuck,ann,Proposal,5000,2026-12-10,2026-10-20,2026-11-26,Call,0"])
+    check("P04 stuck in stage 38 > 21 days", any(f["code"] == "P04" and "38 days" in f["message"] for f in r["flags"]))
+    r = run(["R1,Slipper,ann,Negotiation,10000,2026-12-10,2026-11-20,2026-11-26,Call,3", "R2,Other,ann,Negotiation,10000,2026-12-10,2026-11-20,2026-11-26,Call,0"])
+    check("P05 pushed 3 times", any(f["code"] == "P05" and f["deal_id"] == "R1" for f in r["flags"]))
+    check("risk-adjusted halves risky deal", abs(r["forecast"]["risk_adjusted"] - (4000 + 8000)) < 1e-6)
+    r = run(["E1,Bad,ann,Prospecting,100,2026-12-10,2026-11-20,2026-11-26,Call,0", "E2,Bad2,ann,Proposal,abc,2026-12-10,2026-11-20,2026-11-26,Call,0", "E3,Bad3,ann,Proposal,10,2026-13-10,2026-11-20,2026-11-26,Call,0"])
+    check("E01 unknown stage, bad amount, bad date", [e["deal_id"] for e in r["errors"]] == ["E1", "E2", "E3"])
+    r = run(["W1,Acme,ann,Closed Won,120000,2026-10-15,2026-10-01,2026-10-15,,0"])
+    check("quota reached: no coverage, nothing needed", r["coverage"] is None and r["pipeline_needed"] == 0 and r["gap"] == 0)
+    r = run(["N1,NextQ,ann,Negotiation,20000,2027-01-15,2026-11-20,2026-11-25,Call,0"])
+    check("next-quarter deal excluded", r["open_deals"] == 0)
+    r = run(["N2,NextQStale,ann,Negotiation,20000,2027-01-15,2026-09-01,2026-09-02,,5"])
+    check("flags only for the analyzed quarter", r["flags"] == [])
+    try:
+        read_deals("deal_id,amount\n1,2\n", S); check("missing columns rejected", False)
+    except ValueError as e:
+        check("missing columns rejected", "missing columns" in str(e))
+    try:
+        load_settings({"stages": {"X": {"probability": 2, "category": "pipeline"}}}); check("bad probability rejected", False)
+    except ValueError:
+        check("bad probability rejected", True)
+    r = run(base)
+    check("csv and md render", render(r, "csv").startswith("deal_id,") and "| Stage | Deals | Amount |" in render(r, "md"))
+    print("%d/%d checks passed" % (ok, total))
+    return 0 if ok == total else 1
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("deals", nargs="?"); ap.add_argument("--settings")
+    ap.add_argument("--as-of"); ap.add_argument("--quarter")
+    ap.add_argument("--format", choices=["text", "md", "csv", "json"], default="text")
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
+    if not a.deals or not a.settings:
+        ap.error("deals CSV and --settings are required")
+    try:
+        s = load_settings(json.load(open(a.settings, encoding="utf-8")))
+        deals, errors = read_deals(open(a.deals, encoding="utf-8-sig").read(), s)
+        as_of = parse_date(a.as_of or s.get("as_of") or date.today().isoformat())
+    except (OSError, ValueError, json.JSONDecodeError) as e:
+        print("error: %s" % e, file=sys.stderr); return 2
+    q = a.quarter or quarter_of(as_of)
+    r = analyze(deals, errors, s, as_of, q)
+    sys.stdout.write(render(r, a.format))
+    return 1 if r["flags"] or r["errors"] else 0
+
+if __name__ == "__main__":
+    sys.exit(main())
 ```
 
 </details>

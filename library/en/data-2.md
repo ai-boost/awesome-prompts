@@ -1,6 +1,6 @@
 # Data & Analysis (2/2)
 
-70 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+71 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/data.md) · [中文](../zh/data.md)
 

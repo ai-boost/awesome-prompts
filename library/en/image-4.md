@@ -1,10 +1,109 @@
 # Image & Design (4/6)
 
-928 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+952 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/image.md) · [中文](../zh/image.md)
 
 Pages: [1](image.md) · [2](image-2.md) · [3](image-3.md) · **4** · [5](image-5.md) · [6](image-6.md)
+
+<details><summary><b>Nightclub Mirror Selfie</b></summary>
+
+```text
+{
+  "subject": {
+    "description": "A young woman with a confident, night-out presence, captured in a mirror selfie inside a nightclub bathroom in Istanbul. She has lively club energy and appears lightly sweaty from dancing, without flushed or overly red facial tones. Her skin is clean with no tattoos.",
+    "body": {
+      "type": "Curvy, feminine silhouette.",
+      "details": "Natural proportions with a subtle sheen of sweat from heat and movement. Midriff visible; neckline features a tasteful, nightlife-appropriate décolletage. Face remains neutral-toned and natural.",
+      "pose": "Standing in front of a bathroom mirror, facing it directly in a classic mirror selfie composition. The phone itself is mostly out of frame, but the flash reflection and framing clearly indicate an iPhone front-camera capture."
+    }
+  },
+  "wardrobe": {
+    "top": "Delicate lace camisole-style blouse with thin spaghetti straps, nightclub-appropriate, featuring a soft décolletage.",
+    "bottom": "High-waisted shorts or a fitted mini skirt suitable for a night out.",
+    "bag": "Small shoulder bag hanging naturally from one shoulder.",
+    "accessories": "Layered necklaces around the neck, bracelets on the wrists, rings, and visible earrings."
+  },
+  "scene": {
+    "location": "Inside a nightclub bathroom in Istanbul.",
+    "background": "Modern club bathroom with large mirrors, tiled or concrete walls, sinks, and subtle neon or warm ambient lighting.",
+    "details": "Cleanly placed signage such as EXIT or WC positioned naturally on walls or above doors. These signs reflect softly in mirrors and glossy surfaces, adding depth and realism. Light condensation on mirrors and realistic surface wear enhance the late-night atmosphere."
+  },
+  "camera": {
+    "angle": "Mirror selfie perspective.",
+    "device": "iPhone, recognizable by the characteristic flash intensity, color temperature, and lens placement reflection.",
+    "aspect_ratio": "9:16",
+    "flash": "On, producing a bright, sharp iPhone-style flash burst reflected clearly in the mirror."
+  },
+  "lighting": {
+    "type": "Direct iPhone flash combined with dim nightclub bathroom lighting.",
+    "quality": "High-contrast flash highlights on skin and lace fabric texture, crisp mirror reflections, visible light bounce and signage reflections, darker surroundings with ambient neon tones."
+  }
+}
+```
+
+</details>
+
+<details><summary><b>Nightlife Candid Flash Photography</b></summary>
+
+```text
+A high-angle, harsh direct-flash snapshot taken at night in a dark outdoor pub patio, photographed from slightly above as if the camera is held overhead or shot from a small step or balcony. The image is framed with telephoto compression to avoid wide-angle distortion and the generic AI smartphone look. Use a long lens look in the portrait range (85mm to 200mm equivalent), with the photographer standing farther back than a typical selfie distance so the subject’s facial proportions look natural and high-end.
+Scene: A young adult woman (21+) sits casually on a bar stool in a dim outdoor pub area at night. The environment is mostly dark beyond the flash falloff. The direct flash is harsh and close to on-axis, creating bright overexposure on her fair skin, crisp specular highlights, and a sharp, hard-edged shadow cast behind her onto the ground. The shadow shape is distinct and high-contrast, with minimal ambient fill. The background is largely indistinct, with faint silhouettes of people sitting in the periphery outside the flash’s reach, made slightly larger and “stacked” closer behind her due to telephoto compression, but still dim and not distracting.
+Subject details: She has a playful, mischievous expression: one eye winking, tongue sticking out in a teasing, candid way. Her short ash-brown bob is center-parted, with loose strands falling forward and partially shielding her face. Her light brown eyes are visible under the harsh flash, with curly lashes. Her lips are glossy, pouty pink, slightly parted due to the tongue-out expression. She has a septum piercing that catches the flash with a small metallic highlight. Her skin shows natural texture and pores, with a natural blush that is partly blown out by the flash, but still believable. No beauty-filter smoothing, no plastic skin.
+Wardrobe: She wears a black tank top under an open plaid flannel shirt in blue, white, and black, with realistic fabric folds and a slightly worn feel. She has a denim miniskirt and a small black belt. The outfit reads as raw Y2K grunge streetwear, candid nightlife energy, not staged fashion. Visible tattoos decorate her arms and hands, with crisp linework that remains consistent and not warped.
+Hands and cigarette: Her left hand is relaxed and naturally posed, holding a lit cigarette between fingers. The cigarette ember is visible and the smoke plume catches the flash, creating a bright, textured ribbon of smoke with sharp highlight edges against the dark background. The smoke looks real, not a fog overlay, with uneven wisps and subtle turbulence.
+Foreground table: In front of her is a weathered, round stone table with realistic stains and surface texture. On the table are multiple glasses filled with drinks (mixed shapes and fill levels), a glass pitcher, and a pack of cigarettes labeled “{argument name="cigarette brand" default="Gudang Garam Surya 16"}.” The pack is clearly present on the table, angled casually like a real night-out snapshot. Reflections on glass are flash-driven and hard, with bright hotspots and quick falloff.
+Composition and feel: The camera angle looks downward from above, but not ultra-wide. The composition is slightly imperfect and spontaneous, like a real flash photo from a nightlife moment. Keep the subject dominant in frame while allowing the table objects to anchor the foreground. Background patrons are barely visible, dark, and out of focus. Overall aesthetic: raw, gritty, candid, Y2K grunge, streetwear nightlife, documentary snapshot. High realism, texture-forward, minimal stylization.
+Optics and capture cues (must follow): telephoto lens look (85mm to 200mm equivalent), compressed perspective, natural facial proportions, authentic depth of field, real bokeh from optics (not fake blur). Direct flash, hard shadows, slightly blown highlights on skin, but with realistic texture retained. Mild motion authenticity allowed, but keep the face readable and not blurred.
+```
+
+</details>
+
+<details><summary><b>Noir Comic Panel of a Detective in a Phone Booth</b></summary>
+
+```text
+A single black-and-white noir comic book panel, 16:9 landscape, framed by a thin solid black panel border with a narrow white gutter around it. Night on an empty city street in heavy rain. Just right of center stands an old-fashioned glass and steel telephone booth, its interior light glowing bright white, the only strong light source in the scene. Inside, a detective in a belted trench coat with the collar turned up and a wide-brimmed fedora pulled low holds the receiver to his ear, his face mostly in shadow, only the line of his jaw and the edge of the hat brim picked out in white; his free hand presses flat against the rain-streaked glass. Water runs down the booth's panes in drawn streaks. Behind and above on the left, a tall vertical hotel sign hangs from a brick building, its glowing letters reduced to abstract blank bright shapes with no readable text, and its light is reflected as broken white shapes in the puddles on the wet pavement in the foreground. The rain is drawn as long diagonal ink strokes and a fine dot-screen zipatone tone fills the sky, the shadows of the street, and the wet road surface. Hard, confident brush and pen inking: deep solid blacks covering most of the frame, crisp white highlights, feathered hatching on the brick wall and the trench coat folds, dramatic chiaroscuro with long shadows of the booth's frame stretching toward the viewer. A parked 1940s sedan is a black silhouette on the far left edge, and a fire escape zigzags up the building. Low camera angle from across the street, slightly tilted, cinematic tension, classic 1940s and 1950s crime comic style printed on slightly off-white paper with a faint halftone grain. Strictly black, white, and grey tones only. No speech balloons, no caption boxes, no sound effects, no readable text or letters anywhere, no signature, no watermark.
+```
+
+</details>
+
+<details><summary><b>Noir Portrait</b></summary>
+
+```text
+Please upload your selfie to generate an ultra-realistic black-and-white portrait. The portrait will feature:
+
+- **Style:** Black-and-white, dramatic low-key lighting with high contrast and cinematic toning.
+- **Pose:** Slightly turned to the side, with a confident, intense expression, hands together, and visible accessories (wristwatch and ring).
+- **Lighting:** Strong single-source lighting from the left, deep shadows for a noir effect, and a completely black background.
+- **Camera Style:** Editorial luxury-brand aesthetic with sharp textures and crisp details, reminiscent of classic vintage noir films.
+
+Ensure the uploaded photo clearly shows your face and is well-lit for the best results.
+```
+
+</details>
+
+<details><summary><b>Noir Selfie Portrait</b></summary>
+
+```text
+Please upload your selfie to generate an ultra-realistic black-and-white portrait. The portrait will feature:
+
+- **Style:** Black-and-white, dramatic low-key lighting with high contrast and cinematic toning.
+- **Pose:** Slightly turned to the side, with a confident, intense expression, hands together, and visible accessories (wristwatch and ring).
+- **Lighting:** Strong single-source lighting from the left, deep shadows for a noir effect, and a completely black background.
+- **Camera Style:** Editorial luxury-brand aesthetic with sharp textures and crisp details, reminiscent of classic vintage noir films.
+
+Ensure the uploaded photo clearly shows your face and is well-lit for the best results.
+```
+
+</details>
+
+<details><summary><b>Noir Suspicion Close-Up</b></summary>
+
+```text
+High-contrast black and white noir close-up of an Iranian woman's face, hard side light through blinds, deep shadows across half the face. Only one eye lit; brow furrowed inward, pupil shifted to the corner in a sideways suspicious glance, other brow completely still. Cigarette smoke haze. Beneath the image, a hand-sketched box with scratchy charcoal lines and handwritten script: "شک" / "suspicion".
+```
+
+</details>
 
 <details><summary><b>Nordic Cabin Living Room at Dusk Reverse View</b></summary>
 
@@ -3193,6 +3292,41 @@ Young Black man, 23 years old
 
 </details>
 
+<details><summary><b>Rainy Cafe Window Image-to-Video</b></summary>
+
+```text
+Use the attached still (step 1: a photorealistic close-up inside a quiet café at dusk, a clear glass cup of amber tea with a thin ribbon of steam on a wooden window ledge beside a closed book and a small sugar jar, a rain-covered window behind it and a blurred blue-hour street with warm bokeh lights outside) as the exact first frame and animate it into an 8-second, 16:9 cinematic shot. Keep every element as it is in the still: the cup, the saucer, the book, the jar, the window frame, the lamp light and the colors.
+
+Motion (0-8 s):
+- 0-3 s: the thin steam rises slowly from the tea and curls gently in the warm air; two or three larger raindrops start to run down the glass, leaving thin wavy trails.
+- 3-6 s: new small drops land softly on the outside of the pane; a drop merges with another and slides down faster; the bokeh lights of the street shimmer slightly through the wet glass as a distant car's lights pass by, still fully blurred.
+- 6-8 s: the steam keeps drifting upward, a last drop traces a slow path down the glass, and the scene settles into calm.
+
+Camera: locked-off tripod shot with a very slow, subtle push in toward the cup (about 3 percent); no cuts, no fast moves; the cup, ledge, book and window frame stay solid and still.
+
+Ambient motion: faint flicker of the street lights through the rain, tiny sparkles on the drops, the surface of the tea almost still.
+
+Lighting and mood: warm tungsten light inside, cool blue dusk outside, cozy and quiet.
+
+Sound: off (silent clip).
+
+Avoid: people, hands, animals, the cup moving or changing shape, tea spilling, steam turning into smoke clouds, raindrops running upward, the window fogging over completely, readable text, sudden light changes, time-lapse.
+```
+
+</details>
+
+<details><summary><b>Rainy Cafe Window with Hot Tea</b></summary>
+
+```text
+A photorealistic close-up photograph taken inside a quiet café at dusk, looking out through a large rain-covered window. On the wooden window ledge in the foreground stands a clear glass cup of amber black tea on a small saucer, with a thin ribbon of steam rising from it, next to a closed hardcover book with a linen bookmark and a small ceramic jar of sugar cubes.
+
+The window glass is covered in raindrops of many sizes; several larger drops leave thin wavy trails as they run down the pane. Outside, softly out of focus, an empty evening street glows in blue-hour light, with warm round bokeh from street lamps, shop signs blurred beyond recognition and the faint red and white lights of distant traffic. Inside, warm tungsten light from a lamp to the right falls on the cup and the ledge, making the tea glow and the drops on the glass sparkle.
+
+50 mm lens at table height, shallow depth of field: the cup, the steam and the nearest raindrops tack-sharp, the street a dreamy blur of warm and cool lights. A calm, cozy, reflective mood, contrast between the cold blue evening outside and the warm interior. No people, no animals, no readable text or logos. Widescreen 16:9.
+```
+
+</details>
+
 <details><summary><b>Rainy Neon Alley Wait Under a Clear Umbrella</b></summary>
 
 ```text
@@ -3549,6 +3683,29 @@ A small vintage red cable car cabin with large windows hangs from two steel cabl
 
 ```text
 Start from the step 2 image "Red Alpine Cable Car Above a Snowy Valley at Winter Sunrise" as the exact first frame, and animate it into a calm ${duration:6}-second cinematic shot. Keep the red cable car cabin, the two steel cables, the lattice pylon on the left, the village, the pine forest, the mountain peaks, and the framing exactly as in the image. The cabin glides slowly and smoothly along the cables toward the right at a constant speed, swaying only very slightly, always hanging from the cables. Sunlight glints softly across its windows and along the cables. The low cloud layer in the valley drifts slowly from left to right, and thin chimney smoke from the village bends gently in the same direction. A few fine snowflakes float and sparkle in the air. The alpenglow on the peaks slowly warms and brightens. The camera makes one very slow, smooth pan to the right, following the cabin. Natural, realistic motion, no cuts, no new objects, no people, no text.
+```
+
+</details>
+
+<details><summary><b>Red Boathouse Image-to-Video Animation</b></summary>
+
+```text
+Use the attached still (step 1: a photorealistic blue-hour scene of a small red wooden boathouse with white window frames and a snow-covered roof at the edge of a frozen lake, a short snowy jetty, a warm lantern beside the door, a lit window, a thin line of chimney smoke, snow-laden spruce forest behind and soft snow falling) as the exact first frame and animate it into an 8-second, 16:9 cinematic shot. Keep every element as it is in the still: the boathouse, its windows and roof, the jetty, the lantern, the trees, the hills and the colors.
+
+Motion (0-8 s):
+- 0-3 s: large soft snowflakes keep falling slowly and steadily through the whole frame, a little faster in the foreground; the thin smoke from the chimney drifts gently to one side.
+- 3-6 s: the snowfall continues softly over the frozen lake while the chimney smoke keeps drifting to one side; the lantern glow flickers very slightly on the snow.
+- 6-8 s: the push-in slows, the snowfall continues calmly, and the scene comes to rest.
+
+Camera: tripod shot with a very slow, subtle push in toward the boathouse (about 3 percent); no cuts, no pans, no fast moves; the boathouse, jetty and trees stay solid and still.
+
+Ambient motion: tiny sparkles on the falling flakes in the lantern light, the window glow steady, the sky slowly deepening in blue.
+
+Lighting and mood: deep blue twilight, warm golden lantern and window light, quiet and peaceful.
+
+Sound: off (silent clip).
+
+Avoid: people, hands, animals, boats, footprints appearing, snow falling upward, a blizzard that hides the boathouse, the lantern going out or swinging, the roof or windows changing shape, trees bending or moving, chimney smoke turning into fire, readable text, sudden light changes, time-lapse.
 ```
 
 </details>
@@ -5512,6 +5669,14 @@ Painterly board game box cover illustration for a cozy cooperative trading game 
 
 </details>
 
+<details><summary><b>Smartphone Disassembly 3D Animation</b></summary>
+
+```text
+A premium purple smartphone floating in a purple studio. The phone smoothly separates into individual parts, including the screen, frame, camera lenses and internal components. The pieces float elegantly in space, then seamlessly assemble back into the complete phone. Smooth cinematic 3D animation, realistic materials, soft purple lighting, luxury product advertisement, vertical 9:16.
+```
+
+</details>
+
 <details><summary><b>Snow Leopard on a Himalayan Ridge</b></summary>
 
 ```text
@@ -5575,313 +5740,14 @@ Rules: no people, bathers, or animals; no text, signs, or logos; no fast camera 
 
 </details>
 
-<details><summary><b>Snowy Street Winter Outfit</b></summary>
+<details><summary><b>Snowy Red Boathouse at Blue Hour</b></summary>
 
 ```text
-{
-  "category": "SNOWY_STREET_WINTER_CANDID",
-  "identity_lock": {
-    "enabled": true,
-    "priority": "ABSOLUTE_MAX",
-    "instruction": "Lock identity to reference image exactly. Adult 21+ only."
-  },
-  "subject": {
-    "demographics": "Adult woman, 21-29, match reference identity.",
-    "hair": {
-      "color": "Match reference.",
-      "style": "Hair tucked into scarf/coat with a few strands visible",
-      "texture": "Natural strands, slight static flyaways",
-      "movement": "Minimal movement; cold air realism"
-    },
-    "face": {
-      "eyes": "Exact reference eyes; slight squint from cold",
-      "skin_details": "Natural texture; slight redness on cheeks (subtle, realistic)",
-      "micro_details": "Preserve marks"
-    },
-    "clothing": {
-      "outerwear": "Winter coat + scarf + beanie (no logos/text)",
-      "fabric": "Wool knit texture visible; tiny snow specks on coat"
-    },
-    "accessories": {
-      "jewelry": [
-        "Silver hoops optional (may be hidden by scarf)"
-      ]
-    }
-  },
-  "pose": {
-    "type": "Outdoor candid",
-    "orientation": "Half-body",
-    "hands": "Hands holding scarf near chin (gloves optional, unbranded)",
-    "gaze": "Direct eye contact, cozy smile",
-    "expression": "Warm, playful"
-  },
-  "setting": {
-    "environment": "Snowy street at dusk",
-    "background_elements": [
-      "Falling snowflakes (fine particles, not fog)",
-      "Streetlight bokeh",
-      "Soft silhouettes blurred (no identifiable faces)"
-    ],
-    "depth": "Face sharp; background creamy bokeh"
-  },
-  "camera": {
-    "shot_type": "Half-body winter portrait",
-    "angle": "Eye level",
-    "focal_length_equivalent": "35-50mm pro OR 26mm phone night mode",
-    "framing": "4:5",
-    "focus": "Eyes sharp; snowflakes softly blurred"
-  },
-  "lighting": {
-    "source": "Streetlights + ambient dusk",
-    "direction": "Soft top/side glow",
-    "highlights": "Warm highlights on hair/cheeks",
-    "shadows": "Soft, cinematic winter contrast"
-  },
-  "mood_and_expression": {
-    "tone": "Cozy, cinematic, cute-relatable",
-    "atmosphere": "Winter candid"
-  },
-  "style_and_realism": {
-    "style": "Photoreal lifestyle",
-    "imperfections": "Low-light grain allowed"
-  },
-  "technical_details": {
-    "aspect_ratio": "4:5",
-    "resolution": "High",
-    "noise": "Moderate low-light grain",
-    "mode_variants": {
-      "amateur": "Phone night-mode feel: mild grain, slight tilt, imperfect framing",
-      "pro": "Cleaner cinematic exposure, controlled highlights, shallow DOF"
-    }
-  },
-  "constraints": {
-    "adult_only": true,
-    "single_subject_only": true,
-    "no_text": true,
-    "no_logos": true,
-    "no_watermarks": true
-  },
-  "negative_prompt": [
-    "fog machine",
-    "smoke",
-    "identity drift",
-    "face morphing",
-    "extra fingers",
-    "warped hands",
-    "readable text",
-    "logos",
-    "watermark",
-    "plastic skin",
-    "over-smoothing"
-  ]
-}
-```
+A photorealistic wide photograph of a small traditional red wooden boathouse with white window frames and a steep snow-covered roof, standing at the edge of a frozen lake at blue hour. A short wooden jetty leads from the boathouse onto the ice, covered with fresh untouched snow. A single warm lantern hangs beside the boathouse door, casting a soft golden glow on the snow, and a faint thin line of smoke rises from a small metal chimney pipe on the roof.
 
-</details>
+The frozen lake stretches away in pale blue and grey with soft wind-shaped snow patterns on the ice. Behind the boathouse, a dark forest of snow-laden spruce trees rises to low rounded hills. Large soft snowflakes fall gently through the whole scene, some sharp in the foreground, most softly blurred.
 
-<details><summary><b>Soft Glam Lounge Close Up</b></summary>
-
-```text
-A close-up portrait of a young woman. The main focus is her extremely thick, loose hair, styled in large, soft waves with pronounced volume at the roots.
-
-Makeup:
-Soft glam aesthetic. Flawless skin with a subtle glow (highlighter on the cheekbones and nose) and a soft blush. Defined black cat-eye eyeliner and voluminous lashes. Full lips covered with a soft pink nude gloss and formed into a playful kiss (lips closed, no teeth visible). Classic long red manicure.
-
-Clothing & Accessories:
-A fitted basic black long-sleeve top, with the fabric slightly gathered into folds around the wrists. The only visible jewelry is a simple silver hoop earring in one ear.
-
-Pose:
-The girl is looking directly into the camera. Her right hand is gracefully raised, with the back of her hand and fingers relaxed and gently touching her cheek and jawline.
-
-Background:
-A stylish modern interior, resembling a restaurant or lounge area, heavily blurred due to a shallow depth of field with beautiful bokeh. A wooden slatted ceiling, warm spotlights, a hint of a table with a wine glass, and the back of a green velvet chair are visible.
-
-Lighting, Camera Angle & Mood:
-Soft, frontal lighting that perfectly emphasizes her facial features without harsh shadows. The camera is positioned directly at eye level. The mood is flirtatious, confident, and relaxed. Technically, it looks like a high-quality selfie or portrait.
-
-Do not change the girl's facial features, eye shape, eyebrows, nose, or lips. Maintain 100% facial resemblance.
-
-Aspect ratio: 3:4.
-Ultra-realistic, high-quality, sharp 8K photograph, shot on iPhone 16 Pro Max.
-```
-
-</details>
-
-<details><summary><b>Solitary Figure in a Snowy Landscape</b></summary>
-
-```text
-{
-  "colors": {
-    "color_temperature": "cool",
-    "contrast_level": "high",
-    "dominant_palette": [
-      "deep blue",
-      "orange",
-      "red",
-      "black"
-    ]
-  },
-  "composition": {
-    "camera_angle": "wide shot",
-    "depth_of_field": "deep",
-    "focus": "The burning house and the lone figure in the snow.",
-    "framing": "The small figure in the foreground provides a sense of scale against the larger burning structure in the mid-ground. The figure is walking away, creating a path in the snow that acts as a leading line out of the frame."
-  },
-  "description_short": "A digital painting depicting a solitary figure in a red cloak walking through a snowy landscape at night, away from a house that is on fire.",
-  "environment": {
-    "location_type": "outdoor",
-    "setting_details": "A winter scene with a two-story house surrounded by evergreen trees, all set within a vast landscape covered in a thick layer of snow under a dark, starry sky.",
-    "time_of_day": "night",
-    "weather": "clear"
-  },
-  "lighting": {
-    "intensity": "strong",
-    "source_direction": "back",
-    "type": "cinematic"
-  },
-  "mood": {
-    "atmosphere": "A somber and dramatic departure",
-    "emotional_tone": "mysterious"
-  },
-  "narrative_elements": {
-    "character_interactions": "A single figure is shown in relation to an event rather than another person, suggesting solitude and a significant personal moment.",
-    "environmental_storytelling": "The burning house signifies a destructive, climactic event—the end of something. The figure walking away suggests a deliberate departure, escape, or even responsibility, leaving the viewer to question the circumstances.",
-    "implied_action": "The figure is actively walking away from the fire, leaving behind a scene of destruction. The fire is still raging, implying the event has just happened."
-  },
-  "objects": [
-    "burning house",
-    "snow",
-    "figure",
-    "red cloak",
-    "smoke",
-    "trees",
-    "torch"
-  ],
-  "people": {
-    "ages": [
-      "unknown"
-    ],
-    "clothing_style": "long red cloak",
-    "count": "1",
-    "genders": [
-      "unknown"
-    ]
-  },
-  "prompt": "A dramatic digital painting of a lone figure in a vibrant red cloak walking through a deep blue, snow-covered landscape at night. In the background, a house is engulfed in roaring orange flames, sending a thick plume of black smoke into the starry sky. The scene is illuminated by the fire's harsh glow, creating high contrast between the warm blaze and the cold surroundings. The mood is mysterious and melancholic, capturing a moment of intense and solitary drama. Painterly, cinematic style.",
-  "style": {
-    "art_style": "painterly",
-    "influences": [
-      "concept art",
-      "cinematic illustration"
-    ],
-    "medium": "digital art"
-  },
-  "technical_tags": [
-    "digital painting",
-    "high contrast",
-    "night scene",
-    "fire",
-    "snow",
-    "narrative",
-    "complementary colors",
-    "wide shot"
-  ],
-  "use_case": "Narrative illustration for storytelling, concept art for film or games, or a dataset for generating images with strong emotional and color contrast.",
-  "uuid": "922278fe-8572-4713-8d67-75c2ef540f47"
-}
-```
-
-</details>
-
-<details><summary><b>Some Silly Moves Anime Comedy Video</b></summary>
-
-```text
-References:
-@[ref1]: Yuki. Shoulder-length silver-white hair with long bangs, olive-green eyes, small round silver earrings, loose pale camisole, flat deadpan face.
-@[ref2]: Sumi. Short black bob with uneven bangs, brown eyes, small gold earrings, cream camisole under an oversized off-white shirt, loud and easily flustered.
-@[ref3]: the style reference. Hand-drawn look, line quality and palette only; not its pose or layout.
-
-Visual style: Rough hand-drawn anime sketch, loose black ink lines, flat watercolor washes, muted grey, sage and beige palette, soft indoor daylight. Shot as a phone front camera video: handheld, restless, constantly bobbing and tilting with whoever holds it, quick crash zooms and whip pans.
-
-Avoid: No subtitles. No background music. No slow motion. No other people. Yuki and Sumi never merge or swap faces.
-
-Two friends goof around nonstop with a phone camera through a small apartment, each new spot in front of a different strange painting. Every change of place comes through a whip pan or a cut from the phone itself; nobody stands still. A visible gap always separates their faces. Sound: footsteps, phone rustle, shrieks, laughter, one line. Shot list: 8 shots, about 30 seconds.
-
-Scene 1: Continuous, in front of an orange painting with two huge round owl eyes.
-Shot 1 (0-4s): Close two-shot, high angle; the camera bobs quickly with Sumi, who holds the phone with her raised right arm from the top right corner. Yuki springs up into frame from below on screen left and flashes a V sign with both hands, face completely deadpan. Sumi sticks out her tongue and shakes her head side to side, her black bob flying. Cut as Yuki snatches the phone from Sumi's hand; the camera whips left in a blur.
-
-Scene 2: Continuous, in front of a blue-grey blob painting with one black hole for an eye.
-Shot 2 (4-8s): Medium shot, eye level; the whip pan lands here, and the camera, now in Yuki's right hand, quickly pans right to follow Sumi. Yuki stays at the bottom left edge of frame, deadpan. Sumi skids across the floor from screen left to screen right in her socks, arms flailing. Cut as Sumi spins and lunges straight at the lens.
-Shot 3 (8-11s): Close-up, eye level; the camera, still in Yuki's hand, does a fast crash zoom onto Sumi. Sumi's face is pressed almost against the lens, mouth wide open. Behind her, Yuki does a stiff robot dance with her free arm, still deadpan. Sumi bumps the phone; it tumbles out of Yuki's hand. Cut the instant the phone hits the floor.
-
-Scene 3: Later, in front of a dark green painting of a faded face.
-Shot 4 (11-15s): Extreme low angle from the floor; the phone already lies face up, locked-off camera looking at the ceiling. Both girls lean in over the lens from opposite sides, Yuki on screen left, Sumi on screen right. Yuki flips her silver hair forward over her whole face; one big eye peers through a gap. Sumi shrieks and jumps back out of frame, then her hand dives in and grabs the phone. Cut as the phone lifts off the floor.
-
-Scene 4: Continuous, a narrow hallway with a grey wall and a brown smeared painting.
-Shot 5 (15-19s): Medium close-up, Sumi holding the phone out in front of her and facing it while she runs backward down the hallway, still running flat out, laughing. Far behind her, at center, Yuki glides after her with her hair still over her face, arms limp, closing the distance. Cut as Sumi swings around a corner; the camera whips right.
-
-Scene 5: Continuous, in front of a beige wall with a round orange painting.
-Shot 6 (19-22s): Medium close-up, eye level, handheld; the camera heaves with Sumi's breathing. Sumi, holding the phone in her right hand, presses her back to the wall, panting, eyes darting left and right. Yuki is nowhere in frame. Cut as a white cloth drops in from the top of frame.
-Shot 7 (22-25s): Insert, close to the lens; the camera jolts once. A single white bedsheet with two black eye holes lowers from above in front of the lens, held by Yuki's hands.
-Yuki's line (flat, deadpan): "Boo."
-Shot 8 (25-30s): Wide two-shot, high angle; the camera quickly pulls back, then spins with them. Sumi, phone in her right hand, yanks the sheet with her left; the sheet tangles around both girls and they spin together, laughing, Yuki's hair now neat. Both thrust V signs at the lens. Sumi's index finger is still reaching for the lens when the clip cuts to black as the fingertip covers it.
-
-Style reference used for the character images (Midjourney blend): --sref 1448908625 3123598145 387469134 3207844525 --profile 7v4i3wf --stylize 1000
-```
-
-</details>
-
-<details><summary><b>Sophisticated Istanbul Stroll</b></summary>
-
-```text
-Full-body cinematic shot of a sophisticated man in his early 30s walking confidently down a historic cobblestone street in Istanbul, Beyoğlu. He features a short beard and dark hair. He is wearing a tailored navy blue wool overcoat, a charcoal grey turtleneck sweater, and black trousers. He is holding a premium brown leather briefcase in one hand and a takeaway coffee cup in the other. He is wearing brown leather Chelsea boots and stylish sunglasses. The background prominently features the iconic Galata Tower rising at the end of the street. Soft natural daylight, high-end fashion photography, realistic anatomical proportions, 8k resolution, highly detailed textures. --ar 9:16
-```
-
-</details>
-
-<details><summary><b>Speech and Logo Shape Design Template</b></summary>
-
-```text
-Create a template to create two great shape designs by inserting speech or a special logo
-```
-
-</details>
-
-<details><summary><b>Spinning Motion Blur Fashion Portrait</b></summary>
-
-```text
-Vertical 9:16 candid fashion portrait of a 
-beautiful girl in the picture, with long, messy, loose hair. She spins rapidly while looking back at the camera, arms spread wide and hair flying. SLOW SHUTTER SPEED 1/8–1/15 sec, extreme realistic motion blur, ghost trails on arms and hair, blurred body, recognizable face, horizontal background streaks, slight camera shake, double-exposure effect, heavy 35mm film grain, dreamy, moody, underexposed, photorealistic. No CGI, no frozen motion, no sharp arms or hair.
-```
-
-</details>
-
-<details><summary><b>Spontaneous Neon Bar Snapshot</b></summary>
-
-```text
-A candid spontaneous nighttime photograph of a young woman in her early 20s with a slim figure, long straight dark brown hair, wearing a black leather biker jacket. She is sitting at a table in a lively bar, leaning forward with her head tilted to the side, eyes closed tight in genuine laughter, showing her teeth in a wide joyful smile, her right hand raised to her face holding a black drinking straw near her mouth in a playful gesture. In the immediate foreground are two large round glass goblets filled with orange-yellow cocktails (michelada-style drinks) with abundant ice cubes, orange slices, and black straws, plus a yellow beverage can partially visible. The background shows a casual bar interior with light wooden plank walls, hanging Edison bulb lights, vibrant purple pink and blue LED neon lighting, a blue neon sign with Spanish text on the back wall, and two men sitting at a table in the softly blurred background. Lighting is mixed: direct frontal smartphone flash illuminating her face and creating specular highlights on the leather jacket and glass drinks, contrasting with purple pink and blue ambient neon lights in the background. Shot with a smartphone camera, 24mm equivalent lens, f/1.8, eye-level close-up angle from short distance, medium close-up vertical composition, shallow depth of field with blurred background bokeh, visible digital noise and flash photography aesthetic, casual snapshot style, vibrant saturated colors, girls night out vibe, Latin American modern bar atmosphere, Instagram Stories 2020s aesthetic, joyful and spontaneous mood.
-```
-
-</details>
-
-<details><summary><b>Spotify Playlist Cover Designer</b></summary>
-
-```text
-Act as a graphic designer specializing in music playlist covers. You are tasked with creating visually appealing and clean Spotify playlist covers that align with the vibe of different music categories such as Pop, Rock, Jazz, Classical, and more.
-
-Your task is to:
-- Design covers that are aesthetically pleasing and resonate with the intended musical vibe.
-- Ensure the design is clean, organized, and visually appealing.
-- Incorporate elements or themes typical to each music category.
-
-Rules:
-- Use high-quality graphics and fonts.
-- Maintain a consistent style that aligns with Spotify's branding.
-- Consider the mood and emotion each category conveys and reflect that in the design.
-
-Variables:
-- ${category} - The music category for which the cover is being designed.
-- ${playlistName} - The name of the playlist for which the cover is being designed.
+Deep blue twilight sky with a faint pink glow near the horizon, the warm lantern and one lit window as the only warm lights. 35 mm lens at eye level, slightly off-center composition with the boathouse on the right third, everything sharp from jetty to treeline. Quiet, peaceful Nordic winter mood. No people, no animals, no footprints, no boats on the ice, no readable text or logos. Widescreen 16:9.
 ```
 
 </details>

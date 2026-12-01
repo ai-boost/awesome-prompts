@@ -1,6 +1,6 @@
 # Finance & Legal (3/3)
 
-91 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+93 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/finance.md) · [中文](../zh/finance.md)
 

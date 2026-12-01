@@ -1,6 +1,6 @@
 # Data & Analysis (1/2)
 
-70 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+71 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/data.md) · [中文](../zh/data.md)
 
@@ -5152,6 +5152,26 @@ Guidelines
 
 【用户提示词 User】
 SpaceX's Falcon 9 launch vehicle resumed its launch mission in the early hours of August 31 local time, after the U.S. Federal Aviation Administration (FAA) briefly grounded launches.
+```
+
+</details>
+
+<details><summary><b>NPS Survey Score and Comment Theme Analyzer</b></summary>
+
+```text
+---
+name: nps-survey-score-and-comment-theme-analyzer
+description: Turns an NPS survey CSV into honest numbers: NPS with a 95% margin of error, period trend, segment gaps and changes tested against the noise, small-sample warnings, and keyword-coded comment themes showing what detractors mention far more than promoters. Stdlib Python.
+---
+
+# My Skill
+
+Describe what this skill does and how the agent should use it.
+
+## Instructions
+
+- Step 1: ...
+- Step 2: ...
 ```
 
 </details>

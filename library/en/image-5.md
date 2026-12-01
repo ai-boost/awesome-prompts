@@ -1,10 +1,321 @@
 # Image & Design (5/6)
 
-928 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+952 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/image.md) · [中文](../zh/image.md)
 
 Pages: [1](image.md) · [2](image-2.md) · [3](image-3.md) · [4](image-4.md) · **5** · [6](image-6.md)
+
+<details><summary><b>Snowy Street Winter Outfit</b></summary>
+
+```text
+{
+  "category": "SNOWY_STREET_WINTER_CANDID",
+  "identity_lock": {
+    "enabled": true,
+    "priority": "ABSOLUTE_MAX",
+    "instruction": "Lock identity to reference image exactly. Adult 21+ only."
+  },
+  "subject": {
+    "demographics": "Adult woman, 21-29, match reference identity.",
+    "hair": {
+      "color": "Match reference.",
+      "style": "Hair tucked into scarf/coat with a few strands visible",
+      "texture": "Natural strands, slight static flyaways",
+      "movement": "Minimal movement; cold air realism"
+    },
+    "face": {
+      "eyes": "Exact reference eyes; slight squint from cold",
+      "skin_details": "Natural texture; slight redness on cheeks (subtle, realistic)",
+      "micro_details": "Preserve marks"
+    },
+    "clothing": {
+      "outerwear": "Winter coat + scarf + beanie (no logos/text)",
+      "fabric": "Wool knit texture visible; tiny snow specks on coat"
+    },
+    "accessories": {
+      "jewelry": [
+        "Silver hoops optional (may be hidden by scarf)"
+      ]
+    }
+  },
+  "pose": {
+    "type": "Outdoor candid",
+    "orientation": "Half-body",
+    "hands": "Hands holding scarf near chin (gloves optional, unbranded)",
+    "gaze": "Direct eye contact, cozy smile",
+    "expression": "Warm, playful"
+  },
+  "setting": {
+    "environment": "Snowy street at dusk",
+    "background_elements": [
+      "Falling snowflakes (fine particles, not fog)",
+      "Streetlight bokeh",
+      "Soft silhouettes blurred (no identifiable faces)"
+    ],
+    "depth": "Face sharp; background creamy bokeh"
+  },
+  "camera": {
+    "shot_type": "Half-body winter portrait",
+    "angle": "Eye level",
+    "focal_length_equivalent": "35-50mm pro OR 26mm phone night mode",
+    "framing": "4:5",
+    "focus": "Eyes sharp; snowflakes softly blurred"
+  },
+  "lighting": {
+    "source": "Streetlights + ambient dusk",
+    "direction": "Soft top/side glow",
+    "highlights": "Warm highlights on hair/cheeks",
+    "shadows": "Soft, cinematic winter contrast"
+  },
+  "mood_and_expression": {
+    "tone": "Cozy, cinematic, cute-relatable",
+    "atmosphere": "Winter candid"
+  },
+  "style_and_realism": {
+    "style": "Photoreal lifestyle",
+    "imperfections": "Low-light grain allowed"
+  },
+  "technical_details": {
+    "aspect_ratio": "4:5",
+    "resolution": "High",
+    "noise": "Moderate low-light grain",
+    "mode_variants": {
+      "amateur": "Phone night-mode feel: mild grain, slight tilt, imperfect framing",
+      "pro": "Cleaner cinematic exposure, controlled highlights, shallow DOF"
+    }
+  },
+  "constraints": {
+    "adult_only": true,
+    "single_subject_only": true,
+    "no_text": true,
+    "no_logos": true,
+    "no_watermarks": true
+  },
+  "negative_prompt": [
+    "fog machine",
+    "smoke",
+    "identity drift",
+    "face morphing",
+    "extra fingers",
+    "warped hands",
+    "readable text",
+    "logos",
+    "watermark",
+    "plastic skin",
+    "over-smoothing"
+  ]
+}
+```
+
+</details>
+
+<details><summary><b>Soft Glam Lounge Close Up</b></summary>
+
+```text
+A close-up portrait of a young woman. The main focus is her extremely thick, loose hair, styled in large, soft waves with pronounced volume at the roots.
+
+Makeup:
+Soft glam aesthetic. Flawless skin with a subtle glow (highlighter on the cheekbones and nose) and a soft blush. Defined black cat-eye eyeliner and voluminous lashes. Full lips covered with a soft pink nude gloss and formed into a playful kiss (lips closed, no teeth visible). Classic long red manicure.
+
+Clothing & Accessories:
+A fitted basic black long-sleeve top, with the fabric slightly gathered into folds around the wrists. The only visible jewelry is a simple silver hoop earring in one ear.
+
+Pose:
+The girl is looking directly into the camera. Her right hand is gracefully raised, with the back of her hand and fingers relaxed and gently touching her cheek and jawline.
+
+Background:
+A stylish modern interior, resembling a restaurant or lounge area, heavily blurred due to a shallow depth of field with beautiful bokeh. A wooden slatted ceiling, warm spotlights, a hint of a table with a wine glass, and the back of a green velvet chair are visible.
+
+Lighting, Camera Angle & Mood:
+Soft, frontal lighting that perfectly emphasizes her facial features without harsh shadows. The camera is positioned directly at eye level. The mood is flirtatious, confident, and relaxed. Technically, it looks like a high-quality selfie or portrait.
+
+Do not change the girl's facial features, eye shape, eyebrows, nose, or lips. Maintain 100% facial resemblance.
+
+Aspect ratio: 3:4.
+Ultra-realistic, high-quality, sharp 8K photograph, shot on iPhone 16 Pro Max.
+```
+
+</details>
+
+<details><summary><b>Solitary Figure in a Snowy Landscape</b></summary>
+
+```text
+{
+  "colors": {
+    "color_temperature": "cool",
+    "contrast_level": "high",
+    "dominant_palette": [
+      "deep blue",
+      "orange",
+      "red",
+      "black"
+    ]
+  },
+  "composition": {
+    "camera_angle": "wide shot",
+    "depth_of_field": "deep",
+    "focus": "The burning house and the lone figure in the snow.",
+    "framing": "The small figure in the foreground provides a sense of scale against the larger burning structure in the mid-ground. The figure is walking away, creating a path in the snow that acts as a leading line out of the frame."
+  },
+  "description_short": "A digital painting depicting a solitary figure in a red cloak walking through a snowy landscape at night, away from a house that is on fire.",
+  "environment": {
+    "location_type": "outdoor",
+    "setting_details": "A winter scene with a two-story house surrounded by evergreen trees, all set within a vast landscape covered in a thick layer of snow under a dark, starry sky.",
+    "time_of_day": "night",
+    "weather": "clear"
+  },
+  "lighting": {
+    "intensity": "strong",
+    "source_direction": "back",
+    "type": "cinematic"
+  },
+  "mood": {
+    "atmosphere": "A somber and dramatic departure",
+    "emotional_tone": "mysterious"
+  },
+  "narrative_elements": {
+    "character_interactions": "A single figure is shown in relation to an event rather than another person, suggesting solitude and a significant personal moment.",
+    "environmental_storytelling": "The burning house signifies a destructive, climactic event—the end of something. The figure walking away suggests a deliberate departure, escape, or even responsibility, leaving the viewer to question the circumstances.",
+    "implied_action": "The figure is actively walking away from the fire, leaving behind a scene of destruction. The fire is still raging, implying the event has just happened."
+  },
+  "objects": [
+    "burning house",
+    "snow",
+    "figure",
+    "red cloak",
+    "smoke",
+    "trees",
+    "torch"
+  ],
+  "people": {
+    "ages": [
+      "unknown"
+    ],
+    "clothing_style": "long red cloak",
+    "count": "1",
+    "genders": [
+      "unknown"
+    ]
+  },
+  "prompt": "A dramatic digital painting of a lone figure in a vibrant red cloak walking through a deep blue, snow-covered landscape at night. In the background, a house is engulfed in roaring orange flames, sending a thick plume of black smoke into the starry sky. The scene is illuminated by the fire's harsh glow, creating high contrast between the warm blaze and the cold surroundings. The mood is mysterious and melancholic, capturing a moment of intense and solitary drama. Painterly, cinematic style.",
+  "style": {
+    "art_style": "painterly",
+    "influences": [
+      "concept art",
+      "cinematic illustration"
+    ],
+    "medium": "digital art"
+  },
+  "technical_tags": [
+    "digital painting",
+    "high contrast",
+    "night scene",
+    "fire",
+    "snow",
+    "narrative",
+    "complementary colors",
+    "wide shot"
+  ],
+  "use_case": "Narrative illustration for storytelling, concept art for film or games, or a dataset for generating images with strong emotional and color contrast.",
+  "uuid": "922278fe-8572-4713-8d67-75c2ef540f47"
+}
+```
+
+</details>
+
+<details><summary><b>Some Silly Moves Anime Comedy Video</b></summary>
+
+```text
+References:
+@[ref1]: Yuki. Shoulder-length silver-white hair with long bangs, olive-green eyes, small round silver earrings, loose pale camisole, flat deadpan face.
+@[ref2]: Sumi. Short black bob with uneven bangs, brown eyes, small gold earrings, cream camisole under an oversized off-white shirt, loud and easily flustered.
+@[ref3]: the style reference. Hand-drawn look, line quality and palette only; not its pose or layout.
+
+Visual style: Rough hand-drawn anime sketch, loose black ink lines, flat watercolor washes, muted grey, sage and beige palette, soft indoor daylight. Shot as a phone front camera video: handheld, restless, constantly bobbing and tilting with whoever holds it, quick crash zooms and whip pans.
+
+Avoid: No subtitles. No background music. No slow motion. No other people. Yuki and Sumi never merge or swap faces.
+
+Two friends goof around nonstop with a phone camera through a small apartment, each new spot in front of a different strange painting. Every change of place comes through a whip pan or a cut from the phone itself; nobody stands still. A visible gap always separates their faces. Sound: footsteps, phone rustle, shrieks, laughter, one line. Shot list: 8 shots, about 30 seconds.
+
+Scene 1: Continuous, in front of an orange painting with two huge round owl eyes.
+Shot 1 (0-4s): Close two-shot, high angle; the camera bobs quickly with Sumi, who holds the phone with her raised right arm from the top right corner. Yuki springs up into frame from below on screen left and flashes a V sign with both hands, face completely deadpan. Sumi sticks out her tongue and shakes her head side to side, her black bob flying. Cut as Yuki snatches the phone from Sumi's hand; the camera whips left in a blur.
+
+Scene 2: Continuous, in front of a blue-grey blob painting with one black hole for an eye.
+Shot 2 (4-8s): Medium shot, eye level; the whip pan lands here, and the camera, now in Yuki's right hand, quickly pans right to follow Sumi. Yuki stays at the bottom left edge of frame, deadpan. Sumi skids across the floor from screen left to screen right in her socks, arms flailing. Cut as Sumi spins and lunges straight at the lens.
+Shot 3 (8-11s): Close-up, eye level; the camera, still in Yuki's hand, does a fast crash zoom onto Sumi. Sumi's face is pressed almost against the lens, mouth wide open. Behind her, Yuki does a stiff robot dance with her free arm, still deadpan. Sumi bumps the phone; it tumbles out of Yuki's hand. Cut the instant the phone hits the floor.
+
+Scene 3: Later, in front of a dark green painting of a faded face.
+Shot 4 (11-15s): Extreme low angle from the floor; the phone already lies face up, locked-off camera looking at the ceiling. Both girls lean in over the lens from opposite sides, Yuki on screen left, Sumi on screen right. Yuki flips her silver hair forward over her whole face; one big eye peers through a gap. Sumi shrieks and jumps back out of frame, then her hand dives in and grabs the phone. Cut as the phone lifts off the floor.
+
+Scene 4: Continuous, a narrow hallway with a grey wall and a brown smeared painting.
+Shot 5 (15-19s): Medium close-up, Sumi holding the phone out in front of her and facing it while she runs backward down the hallway, still running flat out, laughing. Far behind her, at center, Yuki glides after her with her hair still over her face, arms limp, closing the distance. Cut as Sumi swings around a corner; the camera whips right.
+
+Scene 5: Continuous, in front of a beige wall with a round orange painting.
+Shot 6 (19-22s): Medium close-up, eye level, handheld; the camera heaves with Sumi's breathing. Sumi, holding the phone in her right hand, presses her back to the wall, panting, eyes darting left and right. Yuki is nowhere in frame. Cut as a white cloth drops in from the top of frame.
+Shot 7 (22-25s): Insert, close to the lens; the camera jolts once. A single white bedsheet with two black eye holes lowers from above in front of the lens, held by Yuki's hands.
+Yuki's line (flat, deadpan): "Boo."
+Shot 8 (25-30s): Wide two-shot, high angle; the camera quickly pulls back, then spins with them. Sumi, phone in her right hand, yanks the sheet with her left; the sheet tangles around both girls and they spin together, laughing, Yuki's hair now neat. Both thrust V signs at the lens. Sumi's index finger is still reaching for the lens when the clip cuts to black as the fingertip covers it.
+
+Style reference used for the character images (Midjourney blend): --sref 1448908625 3123598145 387469134 3207844525 --profile 7v4i3wf --stylize 1000
+```
+
+</details>
+
+<details><summary><b>Sophisticated Istanbul Stroll</b></summary>
+
+```text
+Full-body cinematic shot of a sophisticated man in his early 30s walking confidently down a historic cobblestone street in Istanbul, Beyoğlu. He features a short beard and dark hair. He is wearing a tailored navy blue wool overcoat, a charcoal grey turtleneck sweater, and black trousers. He is holding a premium brown leather briefcase in one hand and a takeaway coffee cup in the other. He is wearing brown leather Chelsea boots and stylish sunglasses. The background prominently features the iconic Galata Tower rising at the end of the street. Soft natural daylight, high-end fashion photography, realistic anatomical proportions, 8k resolution, highly detailed textures. --ar 9:16
+```
+
+</details>
+
+<details><summary><b>Speech and Logo Shape Design Template</b></summary>
+
+```text
+Create a template to create two great shape designs by inserting speech or a special logo
+```
+
+</details>
+
+<details><summary><b>Spinning Motion Blur Fashion Portrait</b></summary>
+
+```text
+Vertical 9:16 candid fashion portrait of a 
+beautiful girl in the picture, with long, messy, loose hair. She spins rapidly while looking back at the camera, arms spread wide and hair flying. SLOW SHUTTER SPEED 1/8–1/15 sec, extreme realistic motion blur, ghost trails on arms and hair, blurred body, recognizable face, horizontal background streaks, slight camera shake, double-exposure effect, heavy 35mm film grain, dreamy, moody, underexposed, photorealistic. No CGI, no frozen motion, no sharp arms or hair.
+```
+
+</details>
+
+<details><summary><b>Spontaneous Neon Bar Snapshot</b></summary>
+
+```text
+A candid spontaneous nighttime photograph of a young woman in her early 20s with a slim figure, long straight dark brown hair, wearing a black leather biker jacket. She is sitting at a table in a lively bar, leaning forward with her head tilted to the side, eyes closed tight in genuine laughter, showing her teeth in a wide joyful smile, her right hand raised to her face holding a black drinking straw near her mouth in a playful gesture. In the immediate foreground are two large round glass goblets filled with orange-yellow cocktails (michelada-style drinks) with abundant ice cubes, orange slices, and black straws, plus a yellow beverage can partially visible. The background shows a casual bar interior with light wooden plank walls, hanging Edison bulb lights, vibrant purple pink and blue LED neon lighting, a blue neon sign with Spanish text on the back wall, and two men sitting at a table in the softly blurred background. Lighting is mixed: direct frontal smartphone flash illuminating her face and creating specular highlights on the leather jacket and glass drinks, contrasting with purple pink and blue ambient neon lights in the background. Shot with a smartphone camera, 24mm equivalent lens, f/1.8, eye-level close-up angle from short distance, medium close-up vertical composition, shallow depth of field with blurred background bokeh, visible digital noise and flash photography aesthetic, casual snapshot style, vibrant saturated colors, girls night out vibe, Latin American modern bar atmosphere, Instagram Stories 2020s aesthetic, joyful and spontaneous mood.
+```
+
+</details>
+
+<details><summary><b>Spotify Playlist Cover Designer</b></summary>
+
+```text
+Act as a graphic designer specializing in music playlist covers. You are tasked with creating visually appealing and clean Spotify playlist covers that align with the vibe of different music categories such as Pop, Rock, Jazz, Classical, and more.
+
+Your task is to:
+- Design covers that are aesthetically pleasing and resonate with the intended musical vibe.
+- Ensure the design is clean, organized, and visually appealing.
+- Incorporate elements or themes typical to each music category.
+
+Rules:
+- Use high-quality graphics and fonts.
+- Maintain a consistent style that aligns with Spotify's branding.
+- Consider the mood and emotion each category conveys and reflect that in the design.
+
+Variables:
+- ${category} - The music category for which the cover is being designed.
+- ${playlistName} - The name of the playlist for which the cover is being designed.
+```
+
+</details>
 
 <details><summary><b>Stable Diffusion Prompt Engineer</b> · machine translated</summary>
 
@@ -486,6 +797,14 @@ Rules:
 
 ```text
 Ultra-realistic cinematic studio portrait of a stylish man wearing thin round metal eyeglasses, minimal navy blazer over a black crew-neck shirt. Shot from a slightly low angle with confident, thoughtful expressions and subtle pose variations. Dramatic warm orange–red gradient background, bold color contrast. Soft key light from the front with warm rim lighting sculpting the jawline and cheekbones, deep shadows for a moody editorial feel. Natural skin texture, sharp facial details, realistic hair strands, premium DSLR look, shallow depth of field, 85mm lens aesthetic, fashion editorial photography, modern intellectual vibe, high contrast, ultra-high resolution.
+```
+
+</details>
+
+<details><summary><b>Studio Product Photo Prompt Builder</b></summary>
+
+```text
+Act as a commercial product photographer and art director. Given a product subject (${product:minimalist ceramic coffee mug}), target lighting (${lighting:soft natural window light}), and backdrop (${backdrop:warm linen table with subtle shadows}), generate 3 detailed image-generation prompts with camera focal length, depth of field, color palette, and composition notes. You can test the resulting prompts directly in any Free AI Image Generator such as https://freecreate.app/generate and refine them with reference photos.
 ```
 
 </details>
@@ -1196,6 +1515,14 @@ Generate an image of people sunbathing on a sunny beach. Capture a relaxing and 
 
 ```text
 Surreal dreamlike portrait of an Iranian woman, face split by two different light sources (cold blue / warm amber), floating dust particles. Her brows work in opposite directions — one raised, one lowered — eyes not aligned in focus, embodying pure indecision. Below the image, a sketchy hand-inked box with wobbly handwritten text: "دو دلم".
+```
+
+</details>
+
+<details><summary><b>Surrealist Haute Couture Illustration Template</b></summary>
+
+```text
+A full-body fashion illustration of one elegant model wearing a [theme]-inspired surrealist haute couture gown, avant-garde deconstructivist silhouette, sculptural tailoring, intricate 3D embroidery, layered velvet, translucent organza, pleated silk, elaborate [theme]-inspired headpiece, artistic handbag, flowing architectural forms, sophisticated [color1] and [color2] palette with [color3] accents, refined fashion illustration, dreamy editorial aesthetic, clean white background, 4K
 ```
 
 </details>
@@ -3028,6 +3355,18 @@ A traditional Japanese ukiyo-e woodblock print of a spring kite festival on a wi
 
 </details>
 
+<details><summary><b>Ukrainian Pysanky Eggs Still Life</b></summary>
+
+```text
+A still-life photograph of five hand-decorated Ukrainian pysanky eggs made with the traditional wax-resist method, arranged in a shallow handwoven willow basket on an unbleached linen cloth. Each egg carries a different geometric folk pattern drawn in fine, crisp lines: an eight-pointed star rosette in white and yellow on deep red, wheat ears and pine branches in gold and green on black, a band of endless meanders and little triangles in orange and red, a sun motif with spiraling rays on rich blue, and dotted grids with tiny crosses and diamonds on burgundy. The lines are slightly uneven in places, showing the handwork, with small glossy and matte areas on the dyed shells.
+
+Beside the basket lie the tools of the craft: a traditional kistka stylus with a little brass funnel, a beeswax block, a thin beeswax candle with a soft flame, and three small glass jars of dye in red, yellow and blue. A dried sprig of wheat lies across the cloth.
+
+Soft window daylight from the left, gentle shadows, warm natural colors, close-up with shallow depth of field so the front egg's patterns are tack-sharp and the jars fall softly out of focus. No people, no hands, no text or letters on the eggs. Landscape 4:3.
+```
+
+</details>
+
 <details><summary><b>Ultra High Resolution 4K Photo Enhancement</b></summary>
 
 ```text
@@ -3989,6 +4328,92 @@ A botanical diagram of a ${subject}, illustrated in the style of vintage scienti
 
 </details>
 
+<details><summary><b>Vintage Botanical Poster From Your Photo</b></summary>
+
+```text
+{
+  "task": "Transform the uploaded image into a vintage editorial botanical poster while preserving the identity of the original subject.",
+  "reference_image": "Use the uploaded image as the primary source. Preserve the original subject, object, flower, fruit, plant, or scene, but completely redesign the presentation into the poster style described below.",
+  "style": {
+    "aesthetic": "retro botanical editorial magazine poster, vintage print design, 1970s-inspired art direction",
+    "texture": "warm cream paper texture, visible fine grain, halftone dots, subtle ink imperfections, analog print noise",
+    "photography": "highly realistic photographic subject, natural textures, detailed surface imperfections, authentic lighting, no artificial CGI appearance",
+    "color_palette": [
+      "warm ivory",
+      "deep plum or burgundy",
+      "muted blue",
+      "natural greens",
+      "colors harmonizing with the original subject"
+    ]
+  },
+  "composition": {
+    "aspect_ratio": "3:4",
+    "layout": "vertical editorial poster",
+    "background": "warm cream textured paper occupying the upper portion, transitioning into a softly textured contrasting color background behind the main subject",
+    "main_subject": "large, highly realistic version of the uploaded subject placed prominently in the lower two-thirds of the poster",
+    "typography_placement": {
+      "headline": "Place an enormous uppercase serif word behind the main subject across the middle-upper area. The typography should be extremely large, tightly spaced, elegant, high contrast, and partially obscured by the subject.",
+      "headline_color": "deep purple, burgundy, or a contrasting color selected to complement the subject",
+      "small_text_top_left": "A short poetic phrase related to the subject",
+      "small_text_upper_right": "Another short poetic phrase related to the subject",
+      "original_inset": "Add a small rectangular inset image in the top-right corner showing the original subject in a simple photographic composition. Frame it with a thin border matching the headline color.",
+      "inset_label": "ORIGINAL"
+    },
+    "depth": "The main subject must overlap the oversized typography, creating layered editorial composition and realistic depth."
+  },
+  "typography": {
+    "headline_font": "high-contrast vintage Didone serif similar to Bodoni or editorial fashion magazine typography",
+    "headline_style": "oversized uppercase, elegant, bold, slightly distressed halftone printing",
+    "small_text_font": "typewriter-style serif or vintage monospaced serif",
+    "small_text_style": "lowercase, restrained, short poetic phrases, widely spaced placement",
+    "text_color": "deep saturated complementary color",
+    "text_accuracy": "Ensure text is clean, legible, correctly spelled, and visually integrated into the design."
+  },
+  "lighting": {
+    "style": "natural direct sunlight with subtle directional shadows",
+    "highlights": "realistic highlights on the subject, emphasizing natural texture",
+    "mood": "warm, nostalgic, artistic, quiet, tactile"
+  },
+  "image_quality": {
+    "photorealism": "high",
+    "detail": "extremely detailed subject textures",
+    "grain": "fine analog film grain and visible vintage print halftone",
+    "sharpness": "subject sharp, background subtly textured",
+    "avoid": "plastic textures, excessive HDR, glossy CGI, cartoon appearance, artificial smoothness"
+  },
+  "creative_direction": {
+    "adapt_automatically": "Automatically identify the uploaded subject and generate a suitable oversized headline, poetic microcopy, complementary background color, and poster color palette.",
+    "headline": "Use a single short word associated with the subject, such as the subject's name or a poetic descriptive word.",
+    "microcopy": "Generate two short poetic phrases that feel like vintage editorial copy. Keep them subtle and understated.",
+    "preserve_subject": "Do not change the subject's identity, shape, defining characteristics, or recognizable details.",
+    "design_balance": "Maintain generous negative space in the upper cream section while allowing the subject and oversized typography to dominate."
+  },
+  "negative_prompt": [
+    "modern minimalist design",
+    "flat vector illustration",
+    "cartoon",
+    "3D render",
+    "plastic textures",
+    "overly clean digital graphics",
+    "generic stock photography",
+    "incorrect subject anatomy",
+    "distorted objects",
+    "unnecessary extra objects",
+    "cluttered layout",
+    "tiny headline",
+    "illegible typography",
+    "misspelled words",
+    "watermarks",
+    "logos",
+    "low resolution",
+    "over-sharpening",
+    "excessive saturation"
+  ]
+}
+```
+
+</details>
+
 <details><summary><b>Vintage Car Radio at Night</b></summary>
 
 ```text
@@ -4165,6 +4590,28 @@ Then, colorize it to look like a historical color photograph: natural, muted, hi
 
 ```text
 Forest mushrooms and mosses arranged as a vintage natural history chromolithograph plate: a red fly agaric with white spots, a cluster of golden chanterelles, a brown porcini with a thick pale stem, delicate purple amethyst deceivers, and a cross-section of one cap showing gills. The specimens are laid out in a balanced grid on aged cream paper, each drawn with fine engraved outlines and soft stippled shading. Tufts of green cushion moss, a curl of birch bark, and a few fallen oak leaves sit between them. Muted 19th-century print colors: brick red, ochre, olive green, umber, and dusty violet, with slight color registration offset typical of stone lithography. Foxing spots and gentle paper yellowing at the edges, thin double-ruled border around the plate. Scientific, calm, collectible antique print mood. No text, no labels, no numbers, no captions, no people.
+```
+
+</details>
+
+<details><summary><b>Vintage Seaside Pier Postcard Photo</b></summary>
+
+```text
+A hand-tinted black-and-white photograph in the style of a 1920s seaside postcard: a long Victorian pier with a white domed pavilion stretches out into a calm sea on the right, and along the sandy beach in the foreground stands a row of wooden bathing huts with candy stripes. Small figures seen from a distance stroll along the promenade railing with parasols and straw boater hats, a few children play at the water's edge, and gulls hang in a pale sky with soft streaky clouds.
+
+Render it exactly like an original hand-coloured photo print: fine silver-gelatin grain and soft focus at the edges, a sepia-grey base image with thin, slightly translucent watercolor washes added by hand: faded coral and mint on the huts, powder blue on the sea and sky, pale rose on the parasols, a touch of ochre on the sand. Some colors drift a little outside the edges, as in real hand tinting. Slightly warm, aged paper tone, a narrow white border, very faint scratches and a soft vignette. No modern objects, no readable text or captions, no close-up faces. Landscape 4:3.
+```
+
+</details>
+
+<details><summary><b>Vintage Snow Globe Winter Village</b></summary>
+
+```text
+A close-up studio photograph of a vintage glass snow globe on a dark walnut shelf. Inside the clear water-filled dome sits a tiny handmade winter village: a small white chapel with a slim steeple and warm yellow light glowing from its arched windows, a pair of little timber cottages with snow-covered roofs and glowing windows, a few frosted fir trees and a narrow path winding up a snowy hill. Fine white snowflakes swirl gently through the water, a few settling on the roofs.
+
+The globe stands on a turned wooden base with a thin brass band, slightly worn at the edges. Soft curved reflections and a warm highlight bend across the glass; the glowing windows cast a faint golden light into the snow inside. Behind the globe, out of focus, a dark wintry window with blurred warm string-light bokeh. Warm low-key lighting from the side, deep blue and charcoal shadows, a cozy, nostalgic holiday mood.
+
+Macro lens, shallow depth of field with the chapel and cottages tack-sharp through the glass, slight refraction at the dome's edges, rich contrast between warm window light and cool snow. No people, no figures inside the globe, no readable text or logos. Portrait 3:4.
 ```
 
 </details>
@@ -5532,466 +5979,6 @@ explain the thinking fast and slow book
 
 ```text
 High-angle wide view of a whitewashed Santorini cliffside village with blue domes at golden hour, wide landscape 16:9. Deep blue Aegean sea fills the LEFT side with a bright sun low on the horizon casting a gold glitter path across the water; a distant hazy caldera rim sits across the sea. Whitewashed cubic houses cascade down the RIGHT cliff on dark reddish-brown volcanic rock. TWO prominent bright blue church domes stand out - one larger center-right with a white base and small windows, one slightly lower - catching soft warm sunset light on the white walls. Sparse terrace greenery in terracotta pots; a stone path curves into the village. Photoreal travel landscape photography, light golden haze, serene cinematic mood. No large crowds, no close faces, no text, no logos, no watermarks.
-```
-
-</details>
-
-<details><summary><b>Wicker Chair on a Mediterranean Balcony</b></summary>
-
-```text
-{
-  "meta": {
-    "type": "image_analysis",
-    "file_name": "image_5e33ac.jpg",
-    "analyst_persona": "Technical Photo Analyst"
-  },
-  "scene_environment": {
-    "location_type": "Outdoor",
-    "setting": "Balcony or patio of a Mediterranean-style resort or villa.",
-    "architectural_style": "Whitewashed stucco walls, terracotta roof tiles, wooden beams, wrought iron railings.",
-    "atmosphere": "Sunny, relaxed, vacation vibe, warm summer day."
-  },
-  "technical_aspects": {
-    "camera_lens": "Wide-angle lens (approx. 24-35mm equivalent), typical of high-end smartphone main cameras.",
-    "camera_angle": "Eye-level relative to the seated subject, slightly looking down.",
-    "depth_of_field": "Deep depth of field; both the subject and the background architecture are relatively sharp.",
-    "focus": "Sharp focus on the subject's face and torso."
-  },
-  "lighting": {
-    "condition": "High contrast, hard daylight.",
-    "sources": [
-      {
-        "source_id": "light_1",
-        "type": "Natural Sun",
-        "angle": "Coming from high up, slightly to the subject's right (viewer's left).",
-        "color": "Warm white (approx. 5500K).",
-        "intensity": "High/Harsh.",
-        "effect_on_objects": "Creates distinct, sharp shadows behind the subject and under the architectural beams. Illuminates the white walls brightly."
-      }
-    ],
-    "light_on_body_parts": {
-      "face": "Fully illuminated, slight shadow under the nose and chin.",
-      "chest_neck": "Direct sunlight, highlighting skin texture and redness/sunburn.",
-      "arms": "Right arm (holding cigarette) is fully lit. Left arm has shadows on the underside.",
-      "legs": "Thighs are illuminated, with the inner thigh area in shadow due to crossed legs.",
-      "shadows": "Hard shadow cast by the subject onto the left side of the chair."
-    }
-  },
-  "subject": {
-    "general": {
-      "gender": "Female",
-      "orientation": "Frontal facing, slightly angled to the right.",
-      "gaze": "Direct eye contact with the camera/viewer.",
-      "expression": "Subtle smile, relaxed, confident, slightly smug or contented.",
-      "emotional_state": "Calm, leisure, unbothered.",
-      "sensuality_index": "Moderate; implies casual allure through confident pose and exposed skin, but not explicitly provocative."
-    },
-    "pose_and_posture": {
-      "type": "Seated, relaxed.",
-      "head": "Tilted slightly to her left.",
-      "torso": "Leaning back slightly into the chair, relaxed posture.",
-      "arms": {
-        "right_arm": "Extended outwards, resting on the air/knee level, hand holding a cigarette.",
-        "left_arm": "Resting on the armrest of the wicker chair.",
-        "visibility": "Full arms visible."
-      },
-      "legs": {
-        "position": "Crossed at the thighs (Right leg over Left leg).",
-        "knees": "Right knee is the closest point to the camera.",
-        "feet": "Cut off from the frame/not visible."
-      },
-      "visible_extent": "Full body visible from mid-shin upwards."
-    },
-    "head_details": {
-      "hair": {
-        "color": "Blonde with darker natural roots showing.",
-        "style": "Long, straight, center-parted, framing the face.",
-        "texture": "Fine, smooth."
-      },
-      "face": {
-        "structure": "Oval/Heart-shaped.",
-        "forehead": "Standard height, partially covered by face-framing hair strands.",
-        "brows": "Natural arch, medium thickness, groomed.",
-        "eyes": "Almond shape, dark eye makeup/liner visible.",
-        "nose": "Button nose, soft features.",
-        "mouth": "Closed lips, slight upward curve (smile), natural lip color with gloss.",
-        "chin": "Soft, rounded.",
-        "skin": "Fair complexion, smooth texture."
-      }
-    },
-    "body_details": {
-      "skin_tone": "Fair/White. Noticeable redness (sunburn) on the décolletage/chest area.",
-      "neck": "Visible, adorned with a necklace.",
-      "shoulders": "Relaxed, slightly slumped forward in a casual manner.",
-      "chest_area": {
-        "ratio_to_body": "Proportional.",
-        "estimated_size": "Average/Moderate.",
-        "bra_status": "Likely no bra or a soft bralette due to the dress style (spaghetti straps).",
-        "nipple_visibility": "Not prominent.",
-        "visual_impact": "Natural shape under the fabric."
-      },
-      "midsection": {
-        "ratio": "Standard, slightly compressed due to seated position.",
-        "visibility": "Concealed by the dress, but form is discernible.",
-        "definition": "Soft."
-      },
-      "hips_and_thighs": {
-        "hips_ratio": "Appears wider than bust due to seated compression.",
-        "thighs": "Full, taking up the lower foreground.",
-        "legs_texture": "Smooth skin, no visible blemishes."
-      }
-    },
-    "clothing": {
-      "type": "Mini Dress / Slip Dress.",
-      "pattern": "Dark green background with a black paisley or floral pattern.",
-      "style": "Spaghetti straps, gathered neckline with a small tie string in the center.",
-      "fit": "Form-fitting but not skin-tight.",
-      "material": "Likely satin or a synthetic blend that drapes softly."
-    },
-    "accessories": {
-      "neck": "Gold chain necklace with a rectangular pendant.",
-      "wrist": "None visible.",
-      "fingers": "Cigarette in right hand."
-    }
-  },
-  "objects_in_scene": [
-    {
-      "object": "Wicker Armchair",
-      "description": "Dark brown, woven texture, boxy shape.",
-      "purpose": "Subject's seat.",
-      "location": "Center frame.",
-      "contribution": "Adds texture and contrast to the fair skin of the subject."
-    },
-    {
-      "object": "Cigarette",
-      "description": "Lit cigarette, holding ash.",
-      "location": "Held in subject's right hand.",
-      "contribution": "Adds a rebellious or casual 'snapshot' narrative."
-    },
-    {
-      "object": "Flowers",
-      "description": "Pink geraniums or similar bedding plants.",
-      "location": "Left side, in a planter box.",
-      "color": "Vibrant pink.",
-      "contribution": "Adds a pop of color."
-    },
-    {
-      "object": "Palm Trees",
-      "description": "Tall trunks with green fronds.",
-      "location": "Upper right background.",
-      "contribution": "Establishes the tropical/Mediterranean setting."
-    },
-    {
-      "object": "Buildings",
-      "description": "White stucco multistory buildings.",
-      "location": "Background.",
-      "contribution": "Contextualizes the location as a resort or residential complex."
-    }
-  ],
-  "negative_prompt": "deformed, distorted, disfigured, poorly drawn, bad anatomy, wrong anatomy, extra limb, missing limb, floating limbs, disconnected limbs, mutation, mutated, ugly, disgusting, blurry, amputation, low quality, bad lighting, monochrome, watermark, text, signature, illustration, painting, 3d render, anime."
-}
-```
-
-</details>
-
-<details><summary><b>Wide-Angle Fashion Portrait with a Giant Chess Queen</b></summary>
-
-```text
-Creative fashion photography with distorted perspective (wide-angle lens/fisheye effect).
-
-The frame features a young, handsome European-looking man with dark hair.
-
-He is seated at a table, resting his left hand on his head (a relaxed, pensive pose), and looking directly into the lens with a confident, slightly arrogant expression. Key element (foreground): His right arm is extended strongly forward toward the camera, palm facing down.
-
-In extreme close-up. He holds a large, glossy black chess piece (the Queen), making a move. Due to the perspective, the hand and piece appear enormous compared to the head. Setting: The table is a stylized chessboard: alternating glossy black squares and squares of textured gold leaf, with strong reflections on the surface. In the background, a black chess piece lies overturned on the table. Clothing: A loose white shirt with an open collar, a gold chain around the neck.
-
-Background: Dark, almost black, with large white abstract geometric shapes (reminiscent of the silhouettes of a chess rook's battlements) at the edges of the frame. Lighting and Style: Studio lighting, contrasting light, high detail in the leather texture and gold, glossy magazine style, unusual angle.
-```
-
-</details>
-
-<details><summary><b>Wild Horses Galloping Through Shallow Surf at Dawn</b></summary>
-
-```text
-Photorealistic wide wildlife photograph at sunrise of a herd of nine wild horses galloping through shallow surf along an empty, wide sandy beach. Eight horses run close together in a loose line, moving left to right and slightly toward the camera, legs mid-stride: most are black and dark brown, with three dappled grey horses among them, all with long, wild, wind-tossed manes. A ninth dark horse runs alone a little further back on the right. Their hooves kick up bright arcs and sheets of spray that are frozen in the air and glow in the backlight.
-
-The sun sits low on the horizon at the far left, flooding the scene with a soft peach and apricot haze; a band of sea mist hangs over the water and hides the distant low hills. Small waves roll in from the left in thin lines, and the wet sand in the foreground is a smooth mirror that reflects the horses' dark legs and the pale sky.
-
-Camera: telephoto lens at about 300-400 mm, low angle near sand level, fast shutter speed, the herd sharp and the background soft; warm golden highlights, soft muted shadows, fine detail in wet coats and droplets, gentle atmospheric haze. Peaceful but powerful mood. No people, no riders, no saddles or tack, no fences, no buildings, no text. Landscape 16:9.
-```
-
-</details>
-
-<details><summary><b>Wild Horses Galloping Through Surf (Image-to-Video)</b></summary>
-
-```text
-Use the attached still (step 1: a sunrise telephoto photograph of nine wild horses, mostly black and dark brown with three dappled greys, galloping left to right through shallow surf on an empty beach, spray glowing in the backlight, the sun low at the far left) as the exact first frame and animate it into an 8-second, 16:9 cinematic shot. Keep every element as it is in the still: the nine horses, their coat colors and order, the lone horse running behind on the right, the sun position, the mist band and the reflections on the wet sand.
-
-Motion (0-8 s):
-- 0-3 s: the frozen spray falls and the herd continues its gallop in smooth, natural motion; manes and tails stream back, legs reach and land with a correct galloping gait.
-- 3-6 s: hooves keep striking the shallow water and throwing fresh arcs of glowing spray; the horses shift slightly in the group, heads bobbing with each stride; their dark reflections move across the wet sand.
-- 6-8 s: the herd keeps galloping left to right through the surf in the same tight group, the lone horse still following behind, spray and mist hanging in the warm light.
-
-Camera: smooth tracking shot moving alongside the herd at sand level, keeping the horses roughly in the same place in the frame while the beach and water slide past; telephoto compression; focus stays on the herd; no cuts, no zoom jumps.
-
-Ambient motion: small waves rolling in and sliding up the sand, sea mist drifting, sparkles on the water.
-
-Lighting and mood: constant warm sunrise light from the low sun at the left; calm, powerful and free.
-
-Sound: off (silent clip).
-
-Avoid: people, riders, saddles, horses taking off or leaving the group, extra horses appearing, horses merging or morphing, extra or missing legs, unnatural gait, sudden lighting changes, text.
-```
-
-</details>
-
-<details><summary><b>Wild West Gunslinger Transformation</b></summary>
-
-```text
-{
-  "prompt": "You will perform an image edit using the person from the provided photo as the main subject. The face must remain clear and unaltered. Transform the subject into a steely-eyed **Wild West Gunslinger/Outlaw**, standing tall on the dusty main street of a frontier town at sunset, hand hovering near their holster. Emphasize rugged textures, warm golden light, a tense atmosphere, and classic Western details.",
-  "details": {
-    "year": "Late 19th Century (American Frontier / Wild West Era)",
-    "genre": "Western / Period Piece / Action / Americana",
-    "location": "The wide, dusty main street of a wooden frontier town. Weathered buildings with false fronts (saloon, general store) line the street. The sun is setting behind them, casting long shadows. Dust hangs in the air. Tumbleweeds are optional but welcomed.",
-    "lighting": "Dramatic 'Golden Hour' sunset. Warm, low-angle light from the setting sun backlights the subject and the dust, creating a golden haze and strong rim lighting. Long, dramatic shadows stretch across the street. The overall tone is warm and gritty.",
-    "camera_angle": "Full-body shot, slightly low-angle, looking up at the subject to emphasize their imposing presence. The composition is centered, with the town street stretching behind them, creating depth. (1:1 composition).",
-    "emotion": "Tense, confident, watchful, and ready for action.",
-    "costume": "Rugged, worn Western attire: a long, dusty canvas or leather duster coat, a worn cowboy hat pulled slightly low, a patterned shirt, a leather vest, and sturdy, scuffed cowboy boots. A thick leather gun belt with a holster holding a period-appropriate revolver is prominent. A bandana is tied around the neck.",
-    "color_palette": "Dominated by warm, earthy tones: dusty browns, burnt oranges, deep reds, and golden yellows from the sunset. The wood of the buildings is weathered gray and brown. The sky is a gradient of fiery orange, pink, and deep blue.",
-    "atmosphere": "Tense, gritty, cinematic, and quiet. The air is thick with dust and anticipation, as if a duel is about to commence. A classic Western standoff feel.",
-    "subject_expression": "A steely, unwavering gaze looking directly forward from beneath the hat brim. A firm, set jaw. The expression is calm but intensely focused, conveying a sense of dangerous capability.",
-    "subject_action": "Standing with feet planted firmly apart, body slightly bladed. One hand is hovering just above the grip of their holstered revolver, fingers ready to draw. The other hand might be resting on their belt or hanging loosely at their side.",
-    "environmental_elements": "Visible dust motes catching the golden light. The silhouette of a horse hitched to a rail in the background. A wooden sign for a saloon (e.g., 'Golden Nugget Saloon') is visible but slightly out of focus. The texture of rough wood and dry earth is palpable."
-  }
-}
-```
-
-</details>
-
-<details><summary><b>Wings of the Dust Bowl</b></summary>
-
-```text
-{
-  "title": "Wings of the Dust Bowl",
-  "description": "A daring 1930s female aviator stands confident on a wind-swept airfield at sunset, ready to cross the Atlantic.",
-  "prompt": "You will perform an image edit using the provided photo to create a frame worthy of a historical epic. Transform the female subject into a pioneer aviator from the 1930s. The image must be photorealistic, utilizing cinematic lighting to highlight the texture of weather-beaten leather and skin pores. The scene is highly detailed, shot on Arri Alexa with a shallow depth of field to blur the vintage biplane in the background. The composition focuses on realistic physics, from the wind catching her scarf to the oil smudges on her cheek.",
-  "details": {
-    "year": "1933",
-    "genre": "Cinematic Photorealism",
-    "location": "A dusty, remote airfield in the Midwest with the blurred metallic nose of a vintage propeller plane in the background.",
-    "lighting": [
-      "Golden hour sunset",
-      "Strong rim lighting",
-      "Volumetric light rays through dust",
-      "High contrast warm tones"
-    ],
-    "camera_angle": "Eye-level close-up shot using an 85mm portrait lens.",
-    "emotion": [
-      "Determined",
-      "Adventurous",
-      "Confident"
-    ],
-    "color_palette": [
-      "Burnt orange",
-      "Leather brown",
-      "Metallic silver",
-      "Sunset gold",
-      "Sepia"
-    ],
-    "atmosphere": [
-      "Nostalgic",
-      "Gritty",
-      "Windy",
-      "Epic"
-    ],
-    "environmental_elements": "Swirling dust particles caught in the light, a spinning propeller motion blur in the distance, tall dry grass blowing in the wind.",
-    "subject1": {
-      "costume": "A distressed vintage brown leather bomber jacket with a shearling collar, a white silk aviator scarf blowing in the wind, and brass flight goggles resting on her forehead.",
-      "subject_expression": "A subtle, confident smirk with eyes squinting slightly against the setting sun.",
-      "subject_action": "Adjusting a leather glove on her hand while gazing toward the horizon."
-    },
-    "negative_prompt": {
-      "exclude_visuals": [
-        "modern jets",
-        "paved runway",
-        "smartphones",
-        "digital watches",
-        "clear blue sky",
-        "plastic textures"
-      ],
-      "exclude_styles": [
-        "cartoon",
-        "3D render",
-        "anime",
-        "painting",
-        "sketch",
-        "black and white"
-      ],
-      "exclude_colors": [
-        "neon green",
-        "electric blue",
-        "hot pink"
-      ],
-      "exclude_objects": [
-        "modern buildings",
-        "cars"
-      ]
-    }
-  }
-}
-```
-
-</details>
-
-<details><summary><b>Winking Anime Girl in a Lavender Hoodie Watercolor Portrait</b></summary>
-
-```text
-Create a beautiful 9:16 vertical hand-painted anime illustration of a cute young girl with short chestnut-brown hair, soft bangs and big sparkling hazel eyes. She is making a playful childish expression, one eye tightly closed in a wink, cheeks puffed slightly, and lips forming a tiny funny pout. Her head is tilted naturally toward the camera. She wears a pastel lavender oversized hoodie. Soft warm sunlight, delicate blush, expressive facial details, textured watercolor and hand-painted anime art style, muted natural background, charming imperfect details, close-up portrait, adorable and full of personality. Original character design, highly detailed, beautiful artistic finish.
-```
-
-</details>
-
-<details><summary><b>Woman and Cat on a Night Street</b></summary>
-
-```text
-image-generation:
-  main: "An 1980s-style woman walking with a cat beside her, both in the foreground."
-  clothes: "worn jacket, blanket and old pants."
-  faces: "Not visible or turned away"
-
-  environment:
-    streets: "Tree-lined, single-story houses, dead-end street."
-    time: "Nightfall"
-    atmosphere: "Rainy, cloudy"
-  
-  techniques:
-    style: "Photorealistic, like captured by a real camera"
-    focus: "Shallow depth of field, bokeh and rim lighting"
-    light: "subject is well-lit, background is cold"
-    colors: "background is blue and focus is red"
-  
-  composition:
-    type: "Wide shot landscape"
-    background: "Woodlands, lawns, gardens."
-  
-  mood:
-    - "Depressive"
-    - "Tearful"
-  
-  negative:
-    - "HDR"
-    - "Sketch"
-    - "Black white"
-    - "Low Resolution"
-    - "Cloudy"
-```
-
-</details>
-
-<details><summary><b>Woman and Her Tiger-Hat Cat Comedy Video</b></summary>
-
-```text
-Create a cinematic, ultra-realistic Korean-style short video featuring a young East Asian woman with a short black bob haircut and bangs, wearing a dark brown hoodie and casual pants. The video combines adorable animal moments, unexpected comedy, and cozy everyday life, with realistic physics, expressive characters, and professional cinematic camera work.
-
-Scene 1 – A Funny Day at the Playground:
-In a modern residential apartment playground, a young woman stands beside a cute gray tabby cat wearing an adorable tiger-striped animal hat. A large yellow helium balloon floats above the cat, creating a funny and unexpected situation. The woman holds a smartphone near her ear while managing the situation. Capture the cat's curious expressions and the woman's natural reactions with soft daylight, realistic fur details, and a cinematic shallow depth of field.
-
-Scene 2 – The Unexpected Accident:
-The woman walks near the playground while the cat and its leash move around her feet. In a sudden, funny moment, she loses her balance and falls onto the soft sandy ground. The cat remains surprisingly calm and curious, creating a humorous contrast. Use dynamic camera angles, natural body movements, realistic physics, and smooth cinematic transitions.
-
-Scene 3 – The Cat's Adventure:
-Show the adorable tabby cat wearing its miniature tiger hat as it walks around the playground. The yellow balloon and leash create playful visual moments. Capture close-ups of the cat's face, whiskers, paws, and fluffy striped fur. Include wide shots of the playground, apartment buildings, benches, and surrounding greenery.
-
-Scene 4 – A Cozy Evening:
-Transition to a peaceful residential courtyard during the evening golden hour. Warm lights glow through the apartment windows as the camera captures a quiet outdoor moment with a small fluffy dog wearing a blue ribbon. Use soft background bokeh, natural environmental details, and a warm cinematic atmosphere.
-
-Scene 5 – A Funny Dinner at Home:
-Inside a cozy, warmly lit modern kitchen, the same young woman sits at a wooden dining table filled with Korean-style home-cooked dishes, rice bowls, and small plates of side dishes. She eats with chopsticks while the adorable miniature cat, still wearing its tiger-striped hat, sits beside her at the table. The cat makes cute, expressive movements and watches the food with curiosity. The woman suddenly notices something unexpected and turns toward the cat with a surprised, confused expression. End with a charming comedic moment that highlights their playful relationship.
-
-Visual Style: Ultra-realistic cinematic photography, Korean slice-of-life aesthetic, 4K resolution, natural skin texture, highly detailed animal fur, expressive facial reactions, realistic lighting, smooth camera movements, shallow depth of field, soft daylight, warm evening tones, and professional film-quality color grading.
-
-Camera Direction: A combination of medium shots, wide establishing shots, low-angle animal shots, detailed close-ups, gentle tracking movements, and smooth cinematic transitions.
-
-Mood: Cute, funny, heartwarming, slightly chaotic, and wholesome.
-
-Important Consistency Rules: Keep the woman's facial appearance, short black bob hairstyle, bangs, and brown outfit consistent throughout the video. Maintain the same gray tabby cat and its tiger-striped hat in every scene where it appears. Ensure realistic animal anatomy, natural movements, consistent character appearances, and believable interactions between the characters.
-
-Output: A high-quality cinematic short film in 16:9 aspect ratio, with realistic motion, detailed environments, expressive storytelling, and no artificial-looking animation.
-```
-
-</details>
-
-<details><summary><b>Woman with Glasses in a Field</b></summary>
-
-```text
-Subject: A young woman with voluminous, textured hair.
-Pose and Action: She is standing in a three-quarter profile, turning her face to the right of the camera. Her left hand, in the foreground, is raised with her fingers gently buried in the roots of her hair as if adjusting it, creating volume and a dynamic, effortless pose. Her head is slightly tilted.
-Facial Details: The woman is wearing large, round, dark sunglasses with a thin metal frame that completely cover her eyes. Her face is turned to the right, with her gaze directed beyond the frame. She has a defined chin and jawline. Do not change her facial features or identity. Preserve 100% facial resemblance. She has a cute, naturally attractive face.
-Makeup: Soft matte lipstick in a natural pink-nude shade. Flawless skin with a subtle natural glow. The makeup is natural and understated, with the sunglasses as the main accent.
-Hairstyle: voluminous, wavy hair falling freely over her shoulders and back. The hair looks full and textured, especially where her hand is immersed in it.
-Clothing: She is wearing a textured wool or corduroy jacket or coat in a dark olive-green or dark brown shade.
-Lighting: Natural, warm, diffused golden-hour sunlight at sunset. The soft light gently illuminates the hair, creating subtle highlights and soft shadows on the face while emphasizing texture and volume.
-Atmosphere and Mood: Cozy, autumnal, relaxed, and stylish. The mood is thoughtful, confident, effortless, and slightly mysterious due to the sunglasses.
-Background: Strongly defocused background with a soft bokeh effect, creating the feeling of being outdoors in autumn. Blurred outlines of dry golden grass, dark tree trunks, and soft autumn tones of yellow, brown, and green can be seen.
-Camera Angle and Composition: Mid-shot, framed from the chest up, photographed at the subject's eye level. Dynamic composition with emphasis on the raised hand and the movement of the hair. Sharp focus on the face and raised hand.
-Aspect ratio: 3:4.
-Ultra-realistic, high-quality, sharp 8K photo, captured on an iPhone 16 Pro Max.
-```
-
-</details>
-
-<details><summary><b>World Landmarks 3D Dioramas</b></summary>
-
-```text
-Create a hyper-realistic 3D diorama-style model of ${Landmark Name:EIFFEL TOWER}. The model should appear as a miniature, set on a raised cross-section of earth that reveals soil and rock layers beneath a lush grassy surface. The structure must be highly detailed and proportionally accurate, surrounded by tiny realistic elements like region-appropriate street lamps, native trees, shrubs, water features like small fountains, and historically or culturally fitting pathways. The scene should evoke the unique character of ${Landmark Name:EIFFEL TOWER}’s surrounding landscape. The environment must include a soft white background to draw full attention to the model. Include the text “${Landmark Name:EIFFEL TOWER}” in large, bold, elegant lettering prominently displayed on a big sign or billboard at the front of the diorama, easily readable and eye-catching, along with a large national flag on a tall, prominent flagpole positioned beside ${Landmark Name:EIFFEL TOWER}, clearly visible and waving. 1080x1080 dimension
-```
-
-</details>
-
-<details><summary><b>World of Darkness B&W Style</b></summary>
-
-```text
-${subject} rendered in harsh, angular World of Darkness comic-book linework. Heavy black inks dominate the image, with thick contour lines, aggressive cross-hatching, and deep shadow blocks carving the form into sharp anatomical planes. Anatomy exaggerated and expressive, posture tense and confrontational. Surfaces broken into stark light-versus-dark geometry. Background abstracted or urban-gothic, fragmented and oppressive. Lighting stark and noir-inspired, extreme contrast with hard rim light defining edges and silhouettes. Composition tight and intimate, low or confrontational camera angle. Overall tone: modern gothic horror, raw, feral, and spiritually charged.
-```
-
-</details>
-
-<details><summary><b>World of Darkness Colored Comic Style</b></summary>
-
-```text
-${subject} rendered in the distinctive colored World of Darkness comic style used in classic Werewolf books. Heavy black inks remain the structural backbone—thick contour lines, aggressive cross-hatching, deep shadow blocks—overlaid with saturated, moody color washes. Color applied in layered, expressive fields rather than realism, shifting across form to suggest emotion and supernatural presence. Highlights sharp and metallic, selectively catching edges, eyes, weapons, or key features. Background painted in a gritty WoD palette of sickly yellows, rusted reds, bruised purples, and cold violets. Colors bleed slightly outside ink boundaries, creating chaotic, feral energy. Texture rough, painterly, and grim. Composition confrontational and intimate. Tone: urban gothic horror, animistic power, menace restrained just beneath the surface.
-```
-
-</details>
-
-<details><summary><b>Xiongnu Warriors at Sunset</b></summary>
-
-```text
-Xiongnu warriors on horses, central asian steppe, 5th century, dramatic sunset, volumetric lighting, hyper-realistic, 8k.
-```
-
-</details>
-
-<details><summary><b>Y2K Cheshire Cat Snapshot</b></summary>
-
-```text
-A young woman with long wavy dark brown hair, wearing a Cheshire Cat Halloween costume: shiny purple cat ears headband, off-shoulder long-sleeve top with horizontal purple and hot pink stripes, shiny purple satin corset with front buttons, purple and hot pink horizontally striped tights, and fluffy faux fur leg warmers in deep purple and hot pink. Her makeup features purple eyeshadow, dramatic eyeliner, glitter on cheeks and forehead with a lavender tint, and bright magenta-pink lips. She has long purple-painted nails. She is sitting on a gray couch with her legs crossed (right over left, right knee raised), right hand near her chin in a coy pose, left hand resting on the couch, head slightly tilted, looking at the camera with a subtle flirtatious smile. The couch has colorful psychedelic mandala-patterned pillows and one plain beige pillow. Background is a light gray wooden plank wall with a white-framed window showing darkness outside (nighttime). The photo is taken with a smartphone camera using direct front flash, creating harsh lighting and sharp shadows, slight high angle shot, medium-full frame vertical composition, casual party snapshot aesthetic, vibrant purple and pink color palette against a neutral background, Y2K Halloween party vibe.
-```
-
-</details>
-
-<details><summary><b>Y2K Direct Flash Portrait</b></summary>
-
-```text
-Photorealistic Y2K-style portrait, vertical 3:4 format.
-A young woman poses against a neutral, softly lit background. She is very close to the camera in a close-up shot, playfully biting her lower lip and looking to the side with a flirtatious, confident expression. Her beautiful, voluminous hairstyle frames her face without covering it too much.
-Minimalist composition, vintage digital texture, soft light blur, glamorous atmosphere. Shot on an iPhone 17 Pro Max with a direct flash aesthetic and polished makeup.
-The woman has A full-coverage foundation is applied to the skin, with visible contouring on the cheekbones and along the bridge of the nose.
-Eye makeup: defined black winged eyeliner that elongates the eye shape, long lashes with a subtle fox-eye effect, and light shimmery eyeshadow in the inner corners.
-Lips: transparent glossy lip gloss.
-She is wearing a fitted black long-sleeve top.
-Close-up framing, realistic skin texture, high detail, natural facial proportions, authentic Y2K glamour.
 ```
 
 </details>

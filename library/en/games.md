@@ -1,6 +1,6 @@
 # Games & Fun
 
-72 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+73 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/games.md) · [中文](../zh/games.md)
 
@@ -1215,6 +1215,14 @@ I want you to act as a Game Logic Architect specializing in puzzle mechanics. I 
 
 ```text
 Make up a moral dilemma scenario and ask me what I'd do if I were in that situation. Use my answer to give me insights about my personality and motivations
+```
+
+</details>
+
+<details><summary><b>Naughty Dog Duo Funny Video Prompt</b></summary>
+
+```text
+Create a funny AI video about two dogs in a kitchen. One dog is the sneaky mastermind. The other dog has no idea what is going on. The sneaky one slides across the kitchen floor with a frying pan in his paw — and everything goes hilariously wrong. Full master prompt with picture: Faisal360 — https://www.faisal360.com/2026/11/naughty-dog-duo-master-prompt-secret.html
 ```
 
 </details>

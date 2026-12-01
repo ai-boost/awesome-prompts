@@ -1,10 +1,101 @@
 # Image & Design (2/6)
 
-928 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+952 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/image.md) · [中文](../zh/image.md)
 
 Pages: [1](image.md) · **2** · [3](image-3.md) · [4](image-4.md) · [5](image-5.md) · [6](image-6.md)
+
+<details><summary><b>Comic Book Team Illustration</b></summary>
+
+```text
+{
+  "colors": {
+    "color_temperature": "neutral",
+    "contrast_level": "medium",
+    "dominant_palette": [
+      "blue",
+      "red",
+      "pale yellow",
+      "black",
+      "blonde"
+    ]
+  },
+  "composition": {
+    "camera_angle": "medium shot",
+    "depth_of_field": "shallow",
+    "focus": "A group of four people",
+    "framing": "The subjects are arranged in a diagonal line leading from the background to the foreground, with the foremost character taking up the right side of the frame."
+  },
+  "description_short": "A comic book style illustration of four young people in matching uniforms, standing in a line and looking towards the left with serious expressions.",
+  "environment": {
+    "location_type": "outdoor",
+    "setting_details": "The background is a simple color gradient, suggesting an open sky with no other discernible features.",
+    "time_of_day": "unknown",
+    "weather": "clear"
+  },
+  "lighting": {
+    "intensity": "moderate",
+    "source_direction": "unknown",
+    "type": "ambient"
+  },
+  "mood": {
+    "atmosphere": "Unified and determined",
+    "emotional_tone": "serious"
+  },
+  "narrative_elements": {
+    "character_interactions": "The four individuals stand together as a cohesive unit, sharing a common gaze and purpose, indicating they are a team or part of the same organization.",
+    "environmental_storytelling": "The stark, minimalist background emphasizes the characters, their expressions, and their unity, suggesting that their internal state and group dynamic are the central focus of the scene.",
+    "implied_action": "The characters appear to be standing at attention or observing something off-panel, suggesting they are either about to embark on a mission or are facing a significant event."
+  },
+  "objects": [
+    "Blazers",
+    "Collared shirts",
+    "Uniforms"
+  ],
+  "people": {
+    "ages": [
+      "teenager",
+      "young adult"
+    ],
+    "clothing_style": "Uniform consisting of blue blazers with a yellow 'T' insignia on the pocket, worn over red collared shirts.",
+    "count": "4",
+    "genders": [
+      "male",
+      "female"
+    ]
+  },
+  "prompt": "A comic book panel illustration of four young team members standing in a line. They all wear matching uniforms: blue blazers with a yellow 'T' logo over red shirts. The person in the foreground has short, dark, wavy hair and a determined expression. Behind them are a blonde woman, and two young men with dark hair. They all look seriously towards the left against a simple gradient sky of pale yellow and green. The art style is defined by clean line work and a muted color palette, creating a serious, unified mood.",
+  "style": {
+    "art_style": "comic book",
+    "influences": [
+      "Indie comics",
+      "Amerimanga"
+    ],
+    "medium": "illustration"
+  },
+  "technical_tags": [
+    "line art",
+    "illustration",
+    "comic art",
+    "character design",
+    "group portrait",
+    "flat colors"
+  ],
+  "use_case": "Training data for comic book art style recognition or character illustration generation.",
+  "uuid": "1dac4e3f-b9dd-45de-9710-c4d685931446"
+}
+```
+
+</details>
+
+<details><summary><b>Confident Nighttime OOTD Portrait</b></summary>
+
+```text
+A full-body vertical nighttime photograph of a young woman with a slim hourglass figure and long wavy light brown hair with blonde highlights. She is wearing a tight white short-sleeve crop top and blue skinny jeans, holding a small silver metallic handbag in her left hand. She stands in an outdoor parking lot, body turned to the side in a three-quarter profile, looking back over her shoulder directly at the camera with a subtle confident smile. Behind her is a black Jeep Wrangler with a spare tire cover displaying the 'Jeep' logo in white, and a grey car parked to the right. The ground is dark asphalt with white parking lines. Overhead streetlights cast a cool white glow, illuminating her figure against the dark night sky. Shot with a smartphone camera, 24mm lens, flash or strong fill light on the subject, realistic lighting, casual social media aesthetic, 'outfit of the night' vibe, high quality, sharp focus on the subject.
+```
+
+</details>
 
 <details><summary><b>Conservatory Concept Design Brief Builder</b></summary>
 
@@ -4220,6 +4311,16 @@ Background design that reflects the club's aesthetic (stadium elements, club col
 
 </details>
 
+<details><summary><b>Fox Family Matryoshka Nesting Dolls</b></summary>
+
+```text
+A studio photograph of a set of five hand-painted wooden matryoshka nesting dolls standing in a row from largest to smallest, each one painted as a member of a red fox family in a snowy winter forest. The largest doll is the mother fox in a deep red headscarf with white polka dots and a green shawl covered in tiny painted rowan berries; the next is the father fox in a blue scarf; the three smaller dolls are fox kits in yellow, green and orange scarves, the smallest holding a painted pinecone. Each doll's belly shows a small painted winter scene inside a gold-outlined oval: birch trunks, snowy fir trees, a crescent moon, a tiny cottage with a lit window. Fine folk ornaments run around the edges: white snowflakes, curling gold vines and little red flowers.
+
+Render it like real hand-turned and hand-painted lime wood: smooth rounded shapes, the thin seam line where the top and bottom halves meet, glossy lacquer with soft highlights, slightly uneven brushstrokes and tiny painted details. The dolls stand on a pale birch-wood table against a soft warm grey background, gentle window light from the left, soft shadows, shallow depth of field with the largest doll sharp. No text, no people, no hands. Portrait 3:4.
+```
+
+</details>
+
 <details><summary><b>Futuristic AI Classroom</b></summary>
 
 ```text
@@ -5513,105 +5614,6 @@ ${primary_text:Megane}{
     "implementation_note": "Typography scale, alignment, and realism preserved while changing brand name"
   }
 }
-```
-
-</details>
-
-<details><summary><b>Gym Mirror UGC Photo</b></summary>
-
-```text
-{
-  "category": "GYM_MIRROR_UGC",
-  "subject": {
-    "demographics": "Adult woman, 21-27, Turkish-looking, athletic.",
-    "hair": {
-      "color": "Dark brown",
-      "style": "High ponytail, slightly messy",
-      "texture": "Strands visible, sweat-touched flyaways",
-      "movement": "A few strands cling near forehead"
-    },
-    "face": {
-      "eyes": "Bright, energized",
-      "skin_details": "Real pores, subtle sweat sheen",
-      "makeup": "Minimal, natural"
-    },
-    "clothing": {
-      "outfit": "Minimal activewear set (no logos/text)",
-      "fit": "Realistic athletic fit, subtle fabric tension",
-      "texture": "Fabric knit visible"
-    },
-    "accessories": {
-      "jewelry": ["Small silver hoops (optional)"]
-    }
-  },
-  "pose": {
-    "type": "Mirror workout selfie vibe (phone not shown directly)",
-    "orientation": "Half-body",
-    "hands": "One arm relaxed, the other lightly flexed (natural, not extreme)",
-    "gaze": "Mirror eye contact",
-    "expression": "Small proud smile"
-  },
-  "setting": {
-    "environment": "Gym locker area",
-    "background_elements": [
-      "Mirrors with realistic smudges",
-      "Soft fluorescent overhead lighting",
-      "Equipment blurred"
-    ],
-    "depth": "Face + torso sharp; background softened"
-  },
-  "camera": {
-    "shot_type": "Half-body mirror portrait",
-    "angle": "Slightly high angle typical of casual selfie",
-    "focal_length_equivalent": "24-28mm phone wide",
-    "framing": "4:5",
-    "focus": "Sharp on face, slightly softer on background"
-  },
-  "lighting": {
-    "source": "Fluorescent overhead gym lighting",
-    "direction": "Top-down with mild fill from mirrors",
-    "highlights": "Realistic sweat sheen highlights",
-    "shadows": "Soft under chin"
-  },
-  "mood_and_expression": {
-    "tone": "Motivated, relatable, candid",
-    "expression": "Proud and friendly"
-  },
-  "style_and_realism": {
-    "style": "Photoreal UGC",
-    "imperfections": "Mild noise, imperfect WB"
-  },
-  "technical_details": {
-    "aspect_ratio": "4:5",
-    "noise": "Mild",
-    "motion_blur": "Minimal"
-  },
-  "constraints": {
-    "adult_only": true,
-    "no_text": true,
-    "no_logos": true,
-    "no_watermarks": true
-  },
-  "negative_prompt": [
-    "brand logos", "readable text",
-    "extra fingers", "warped mirror",
-    "plastic skin", "cgi look"
-  ]
-}
-```
-
-</details>
-
-<details><summary><b>Gyotaku Fish Print of a Sea Bream and Two Mackerel</b></summary>
-
-```text
-A traditional Japanese gyotaku fish print, made by inking real fish and pressing thin washi paper onto them, photographed flat as a finished artwork. Horizontal 4:3 composition on a sheet of warm off-white handmade washi with visible long kozo fibers, soft deckled edges and a faint crease.
-
-Subject: one red sea bream (madai) printed large across the center, facing left, with two smaller mackerel side by side below it, also facing left. The prints are in deep sumi black ink with the true gyotaku texture: every scale pressed as a fine crescent pattern, fin rays as delicate radiating lines, the gill plate and lateral line clearly embossed, slightly uneven ink density where the paper touched the body more or less firmly, a few dry-brush gaps and soft halos at the edges. The sea bream carries a soft vermilion-red wash over its whole body, fading paler toward the belly; each fish has a small hand-painted eye added with a fine brush, as in classic gyotaku.
-
-Details: a vertical column of brushed Japanese-style calligraphy marks at the right edge is abstract and illegible, with one small red square seal stamp beneath it. Light ink speckles near the fins.
-
-Lighting: even, soft, flat museum reproduction light, true colors, high detail, the paper texture visible across the whole sheet. No frame, no table, no hands, no readable text.
 ```
 
 </details>

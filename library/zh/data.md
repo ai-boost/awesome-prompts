@@ -1,6 +1,6 @@
 # 数据与分析
 
-共 70 条。复制后把方括号里的内容换成你的，粘贴进任意对话模型即可。
+共 71 条。复制后把方括号里的内容换成你的，粘贴进任意对话模型即可。
 
 [English](../en/data.md) · [中文](../zh/data.md)
 
@@ -1375,6 +1375,26 @@ x(n) = [1, 2, 3, 4]
 3. 明确显示余弦值
 4. 展示逐步计算表格
 5. 给出最终系数
+```
+
+</details>
+
+<details><summary><b>NPS 调查得分与评论主题分析</b> · 机器翻译</summary>
+
+```text
+---
+name: nps-survey-score-and-comment-theme-analyzer
+description: 将 NPS 调查 CSV 转化为可信的数字:带 95% 误差范围的 NPS、时段趋势、分群差距及对照噪声检验的变化、小样本警告,以及按关键词编码的评论主题,展示贬损者比推荐者提及频率高得多的内容。标准库 Python。
+---
+
+# My Skill
+
+描述此技能的作用以及智能体应如何使用它。
+
+## Instructions
+
+- Step 1: ...
+- Step 2: ...
 ```
 
 </details>

