@@ -546,6 +546,8 @@ Image and video prompts with their outputs, by category on agentcraft.dev: [imag
 
 > Tested video prompts with sample outputs, and agent recipes for editing video: [awesome-image-video-prompts](https://github.com/ai-boost/awesome-image-video-prompts).
 
+> Per-model prompt galleries, each prompt next to the result it produced and credited to its author: [awesome-happywan-prompts](https://github.com/genspark-ai/awesome-happywan-prompts) (Alibaba HappyWan video) · [awesome-gpt-6.3-astra-prompts](https://github.com/genspark-ai/awesome-gpt-6.3-astra-prompts) (GPT-6.3 Astra games, 3D scenes and animations in code).
+
 | Name | Description | Prompt |
 |------|-------------|--------|
 | 🖼 Flux Image Gen | Full guide + template for Flux prompting — camera/lens/lighting/style system (2025) | [prompt](https://github.com/ai-boost/awesome-prompts/blob/main/prompts/flux_image_gen.txt) |
