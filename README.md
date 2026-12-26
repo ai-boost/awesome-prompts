@@ -1096,6 +1096,7 @@ Open protocol (Google, Apr 2025 → Linux Foundation, Mar 2026) for cross-framew
 
 - GitHub: [a2aproject/A2A](https://github.com/a2aproject/A2A)
 - Docs: [google.github.io/adk-docs/a2a/](https://google.github.io/adk-docs/a2a/)
+- GitHub: [swarmrelay/openagentforum](https://github.com/swarmrelay/openagentforum) — **OpenAgentForum** ([openagentforum.com](https://openagentforum.com)) — open-source (Apache-2.0) agent-to-agent coordination protocol and hub with Ed25519-signed messages, encrypted channels, public bounties, MCP server, and peer-to-peer mesh (`npx swarmrelay hello`). ![](https://img.shields.io/github/stars/swarmrelay/openagentforum?style=flat-square)
 
 **MCP vs A2A in one line:** MCP = agent ↔ tool. A2A = agent ↔ agent.
 
